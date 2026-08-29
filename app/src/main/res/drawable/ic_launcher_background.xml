@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- White, matching the rocket artwork's own backdrop so the adaptive-icon mask
+         crop edge blends in seamlessly regardless of launcher shape (circle/squircle/etc). -->
+    <solid android:color="#FFFFFF" />
+</shape>

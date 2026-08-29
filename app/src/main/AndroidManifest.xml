@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Needed to query the list of installed apps to optimize (Android 11+) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!-- Keeps the batch-optimization run alive in the background (see OptimizationService) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Only needed pre-Android 10, to export the debug log .txt to Downloads directly;
+         Android 10+ uses MediaStore instead, which needs no storage permission. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- Lets the user exempt OtimizadorDroid from battery optimization/Doze - the
+         official Android mechanism for apps that legitimately need to keep working
+         with the screen off (see MainActivity's battery-optimization request). -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Lets scheduled optimizations fire at the exact minute/second the user picked
+         (see ScheduleAlarmScheduler), rather than only within a ~15-minute polling
+         window. Android 12+ requires the user to explicitly grant this via Settings;
+         the app requests that when needed. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <!-- So scheduled agendamentos survive a device reboot (see ScheduleBootReceiver) -
+         exact alarms are otherwise cleared by the OS every time the phone restarts. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".OtimizadorDroidApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.OtimizadorDroid"
+        android:usesCleartextTraffic="false"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.OtimizadorDroid">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".OptimizationService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the app-optimization batch running while the screen is off" />
+        </service>
+
+        <receiver
+            android:name=".AppUpdateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Fires at the exact time set for a group's schedule (see
+             ScheduleAlarmScheduler) - the primary trigger for the Agendar tab. -->
+        <receiver
+            android:name=".ScheduleAlarmReceiver"
+            android:exported="false" />
+
+        <!-- Re-arms every scheduled group's alarm after the device reboots, since
+             exact alarms don't survive a restart on their own. -->
+        <receiver
+            android:name=".ScheduleBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            ShizukuProvider lets the Shizuku app/service discover OtimizadorDroid and lets
+            us talk to Shizuku without declaring a broadcast receiver manually.
+            This is the standard integration point documented by the Shizuku API.
+        -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+    </application>
+</manifest>
