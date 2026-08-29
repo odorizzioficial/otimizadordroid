@@ -25,15 +25,24 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build debug APK
-        run: ./gradlew assembleDebug
+      - name: Decodificar keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+
+      - name: Build release APK
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew assembleRelease
 
       - name: Renomear APK
         run: |
           mkdir -p dist
           VERSAO="${{ github.ref_name }}"
           if [ "${{ github.ref_type }}" != "tag" ]; then VERSAO="dev"; fi
-          cp app/build/outputs/apk/debug/app-debug.apk \
+          cp app/build/outputs/apk/release/app-release.apk \
              "dist/OtimizadorDroid-${VERSAO}.apk"
 
       - name: Upload APK as build artifact
@@ -42,7 +51,6 @@ jobs:
           name: OtimizadorDroid-apk
           path: dist/*.apk
 
-      # Só roda em tag "v*" - cria a Release com o APK anexado
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
