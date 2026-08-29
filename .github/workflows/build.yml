@@ -28,19 +28,25 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
+      - name: Renomear APK
+        run: |
+          mkdir -p dist
+          VERSAO="${{ github.ref_name }}"
+          if [ "${{ github.ref_type }}" != "tag" ]; then VERSAO="dev"; fi
+          cp app/build/outputs/apk/debug/app-debug.apk \
+             "dist/OtimizadorDroid-${VERSAO}.apk"
+
       - name: Upload APK as build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OtimizadorDroid-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: OtimizadorDroid-apk
+          path: dist/*.apk
 
-      # Only runs when you push a tag like "v1.2" - creates/updates a GitHub Release
-      # with the APK attached, so people can download it directly from the Releases
-      # page instead of digging through Actions artifacts.
+      # Só roda em tag "v*" - cria a Release com o APK anexado
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: dist/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
