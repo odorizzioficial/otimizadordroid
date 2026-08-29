@@ -70,6 +70,16 @@ Sem servidor, sem coleta de dados, sem anúncios, sem SDKs de analytics. Veja o 
 completo da Política de Privacidade dentro do próprio app (Configurações > Sobre >
 Política de Privacidade).
 
+## Créditos
+
+Este app depende do [Shizuku](https://github.com/RikkaApps/Shizuku),
+criado por [RikkaW](https://github.com/RikkaW) e mantido pela
+[RikkaApps](https://github.com/RikkaApps). É o Shizuku que permite ao
+OtimizadorDroid executar comandos privilegiados (`pm compile`) sem root.
+Licenciado sob Apache License 2.0.
+
+O OtimizadorDroid não é afiliado ao projeto Shizuku nem endossado por ele.
+
 ## Licença
 
-Veja [LICENSE](LICENSE).
+MIT — veja o arquivo [LICENSE](LICENSE).
