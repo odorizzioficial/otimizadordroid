@@ -2,8 +2,6 @@
 
 # OtimizadorDroid
 
-![Demonstração do OtimizadorDroid](docs/demo.png)
-
 App Android nativo (Kotlin + Jetpack Compose) que otimiza o desempenho dos seus apps
 recompilando-os via ART (`pm compile`), usando o **Shizuku** para permissões
 privilegiadas sem precisar de root no aparelho. Você escolhe quais apps otimizar, com
