@@ -1308,6 +1308,7 @@ private fun StatusIcon(status: OptimizationStatus, needsOptimization: Boolean, a
 private fun modeDisplayName(flag: String?, strings: Strings): String = when (flag) {
     CompileMode.SPEED_PROFILE.flag -> strings.modeSpeedNormalTitle
     CompileMode.SPEED.flag -> strings.modeSpeedCompleteTitle
+    CompileMode.EVERYTHING.flag -> strings.modeExtremeTitle
     else -> "-"
 }
 

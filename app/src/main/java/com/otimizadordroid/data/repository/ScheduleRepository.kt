@@ -72,17 +72,22 @@ class ScheduleRepository(context: Context) {
         groupDao.setScheduleEnabled(groupId, enabled)
     }
 
-    /** Records the outcome of one scheduled batch run - called by ScheduleCheckWorker
-     *  right after it finishes compiling a group's apps. */
-    suspend fun recordHistory(groupName: String, successCount: Int, errorCount: Int) = withContext(Dispatchers.IO) {
+    /** Records the outcome of one scheduled batch run - called by ScheduleRunner right
+     *  after it finishes compiling a group's apps. */
+    suspend fun recordHistory(groupName: String, successCount: Int, errorCount: Int, mode: String) = withContext(Dispatchers.IO) {
         historyDao.insert(
             ScheduleHistoryEntity(
                 groupName = groupName,
                 timestamp = System.currentTimeMillis(),
                 successCount = successCount,
-                errorCount = errorCount
+                errorCount = errorCount,
+                mode = mode
             )
         )
         historyDao.trimOldEntries()
+    }
+
+    suspend fun clearHistory() = withContext(Dispatchers.IO) {
+        historyDao.clearAll()
     }
 }

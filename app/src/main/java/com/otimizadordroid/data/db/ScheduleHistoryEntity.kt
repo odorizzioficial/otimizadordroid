@@ -14,5 +14,7 @@ data class ScheduleHistoryEntity(
     val groupName: String,
     val timestamp: Long,
     val successCount: Int,
-    val errorCount: Int
+    val errorCount: Int,
+    val mode: String = "speed-profile" // CompileMode.flag used for this run - shown as
+                                        // a small badge next to each history entry
 )

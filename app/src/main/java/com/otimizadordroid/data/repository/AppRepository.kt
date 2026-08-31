@@ -20,7 +20,13 @@ import kotlinx.coroutines.withContext
  */
 enum class CompileMode(val flag: String) {
     SPEED_PROFILE("speed-profile"),
-    SPEED("speed")
+    SPEED("speed"),
+    // ART's most aggressive compiler filter - forces AOT compilation of literally
+    // every method, including ones "speed" itself normally skips (e.g. very large
+    // methods). Slower to compile than "speed" and rarely needed, but squeezes out
+    // the last bit of runtime performance for people who want to push it as far as
+    // it goes.
+    EVERYTHING("everything")
 }
 
 class AppRepository(context: Context) {

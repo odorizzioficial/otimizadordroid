@@ -30,7 +30,16 @@ data class AppSettings(
     // null = export logs to the default Downloads location. Non-null = a persisted
     // SAF tree URI (as a string) the user picked instead - see LogExporter.
     val exportFolderUri: String? = null,
-    val exportFolderName: String? = null
+    val exportFolderName: String? = null,
+    // Off by default - most phones handle background optimization fine with the
+    // screen off. Recommended specifically for phones that fail/stall an
+    // optimization batch when the screen locks (see Configurações).
+    val keepScreenOnDuringOptimization: Boolean = false,
+    // How many seconds to wait, once an optimization starts, before manually dimming
+    // the screen to black (see MainActivity) - the device stays fully awake the whole
+    // time (no lock, no deep sleep), this only fakes the visual "screen off" look to
+    // save battery instead of leaving it lit and bright the entire batch.
+    val screenDimDelaySeconds: Int = 3
 )
 
 class SettingsRepository(private val context: Context) {
@@ -45,6 +54,8 @@ class SettingsRepository(private val context: Context) {
         val HAS_ACCEPTED_TERMS = booleanPreferencesKey("has_accepted_terms")
         val EXPORT_FOLDER_URI = stringPreferencesKey("export_folder_uri")
         val EXPORT_FOLDER_NAME = stringPreferencesKey("export_folder_name")
+        val KEEP_SCREEN_ON = booleanPreferencesKey("keep_screen_on_during_optimization")
+        val SCREEN_DIM_DELAY_SECONDS = androidx.datastore.preferences.core.intPreferencesKey("screen_dim_delay_seconds")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { prefs ->
@@ -57,7 +68,9 @@ class SettingsRepository(private val context: Context) {
             glassOpacity = prefs[Keys.GLASS_OPACITY] ?: 0.35f,
             hasAcceptedTerms = prefs[Keys.HAS_ACCEPTED_TERMS] ?: false,
             exportFolderUri = prefs[Keys.EXPORT_FOLDER_URI],
-            exportFolderName = prefs[Keys.EXPORT_FOLDER_NAME]
+            exportFolderName = prefs[Keys.EXPORT_FOLDER_NAME],
+            keepScreenOnDuringOptimization = prefs[Keys.KEEP_SCREEN_ON] ?: false,
+            screenDimDelaySeconds = prefs[Keys.SCREEN_DIM_DELAY_SECONDS] ?: 3
         )
     }
 
@@ -99,5 +112,13 @@ class SettingsRepository(private val context: Context) {
                 it[Keys.EXPORT_FOLDER_NAME] = displayName ?: uri
             }
         }
+    }
+
+    suspend fun setKeepScreenOnDuringOptimization(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.KEEP_SCREEN_ON] = enabled }
+    }
+
+    suspend fun setScreenDimDelaySeconds(seconds: Int) {
+        context.dataStore.edit { it[Keys.SCREEN_DIM_DELAY_SECONDS] = seconds.coerceIn(1, 30) }
     }
 }

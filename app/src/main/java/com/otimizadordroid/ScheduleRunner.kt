@@ -74,7 +74,7 @@ object ScheduleRunner {
         OptimizationService.stop(context)
 
         groupDao.markRan(group.id, todayEpochDay)
-        scheduleRepository.recordHistory(group.name, successCount, errorCount)
+        scheduleRepository.recordHistory(group.name, successCount, errorCount, group.mode)
         DebugLog.log("ScheduleRunner: finished '${group.name}' - $successCount ok, $errorCount erro(s)")
     }
 

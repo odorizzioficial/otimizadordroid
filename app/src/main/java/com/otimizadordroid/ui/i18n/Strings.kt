@@ -31,6 +31,9 @@ data class Strings(
     val modeSpeedCompleteTitle: String,
     val modeSpeedCompleteDesc: String,
     val aboutSpeedCompleteDesc: String,
+    val modeExtremeTitle: String,
+    val modeExtremeDesc: String,
+    val aboutExtremeDesc: String,
     val optimizeNow: String,
 
     // Progress
@@ -126,6 +129,7 @@ data class Strings(
     val scheduleHistorySection: String,
     val scheduleHistoryEmpty: String,
     val scheduleHistoryResult: (Int, Int) -> String,
+    val scheduleClearHistoryButton: String,
     val appearance: String,
     val darkMode: String,
     val lightMode: String,
@@ -169,6 +173,12 @@ data class Strings(
     val batteryOptimizationActive: String,
     val batteryOptimizationInactive: String,
     val batteryOptimizationActivate: String,
+    val keepScreenOnToggle: String,
+    val keepScreenOnDesc: String,
+    val keepScreenOnMenuDesc: String,
+    val screenDimDelayLabel: (Int) -> String,
+    val screenDimDelayDesc: String,
+    val screenDimOnlyWhileOptimizingWarning: String,
     val exportLogsButton: String,
     val openLogFolderButton: String,
     val logsSavedMessage: (String) -> String,
@@ -207,6 +217,9 @@ val PortugueseStrings = Strings(
     modeSpeedCompleteTitle = "Otimização Completa",
     modeSpeedCompleteDesc = "Otimização máxima, com maior tempo de compilação e melhor desempenho na execução.",
     aboutSpeedCompleteDesc = "Usa o modo speed: compilação AOT completa e agressiva, recompila o app inteiro de uma vez (não depende de perfil de uso). Demora mais, mas maximiza o desempenho porque nada fica interpretado/just-in-time depois.",
+    modeExtremeTitle = "Otimização Extrema",
+    modeExtremeDesc = "O máximo que o Android consegue extrair de performance - compila absolutamente tudo, sem exceção.",
+    aboutExtremeDesc = "Usa o modo everything: o filtro de compilação mais agressivo do ART, força a compilação AOT de literalmente todos os métodos, inclusive os que o próprio modo speed normalmente pula (métodos muito grandes, por exemplo). Demora mais que o modo Completo, mas espreme o último pouco de desempenho possível.",
     optimizeNow = "Otimizar Agora",
 
     globalStatus = "STATUS GLOBAL",
@@ -300,6 +313,7 @@ val PortugueseStrings = Strings(
     scheduleHistorySection = "Histórico",
     scheduleHistoryEmpty = "Nenhuma execução programada ainda.",
     scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erro(s)" else "$ok ok" },
+    scheduleClearHistoryButton = "Limpar",
     appearance = "Aparência",
     darkMode = "Modo Escuro",
     lightMode = "Modo Claro",
@@ -329,7 +343,7 @@ val PortugueseStrings = Strings(
     termsMenuDesc = "Riscos, limitações e responsabilidade do usuário",
     termsBody = """O OtimizadorDroid executa operações reais no sistema Android através do Shizuku, incluindo recompilação de aplicativos (pm compile) com privilégios elevados de shell. Ao usar este aplicativo, você reconhece que:
 
-• A Otimização Completa pode levar bastante tempo e consumir bateria e processamento durante a recompilação.
+• As Otimizações Completa e Extrema podem levar bastante tempo e consumir bateria e processamento durante a recompilação - a Extrema especialmente, por recompilar literalmente tudo, sem exceção.
 • Embora o Android trate essas operações de forma segura, interromper o processo no meio pode deixar um app temporariamente com a otimização incompleta (sem causar dano permanente).
 • Excluir um app de sistema por engano da lista de exceção não afeta o funcionamento dele - a exceção só impede a recompilação, nunca desinstala ou desativa nada.
 • Este aplicativo não é afiliado ao Google, à Android Open Source Project nem ao projeto Shizuku.
@@ -349,6 +363,12 @@ val PortugueseStrings = Strings(
     batteryOptimizationActive = "Ativada",
     batteryOptimizationInactive = "Desativada",
     batteryOptimizationActivate = "Ativar",
+    keepScreenOnToggle = "Manter tela ligada durante a otimização",
+    keepScreenOnDesc = "A tela pode escurecer e parecer desligada depois de alguns segundos, só para economizar bateria - mas o aparelho não trava nem dorme de verdade, então a otimização continua rodando normalmente. Recomendado para celulares que não funcionam direito com a tela bloqueada. A maioria não precisa disso.",
+    keepScreenOnMenuDesc = "Evitar que a otimização pare com a tela apagada",
+    screenDimDelayLabel = { s -> "Escurecer depois de $s segundos" },
+    screenDimDelayDesc = "Depois desse tempo, a tela fica preta na hora - mas o aparelho continua acordado, sem travar nem dormir de verdade.",
+    screenDimOnlyWhileOptimizingWarning = "Atenção: esse recurso só funciona enquanto o app está de fato otimizando - não mantém a tela ligada fora disso.",
     exportLogsButton = "Exportar log de depuração e erro",
     openLogFolderButton = "Abrir pasta do log",
     logsSavedMessage = { filename -> "Log salvo em $filename" },
@@ -441,6 +461,9 @@ val EnglishStrings = Strings(
     modeSpeedCompleteTitle = "Full Optimization",
     modeSpeedCompleteDesc = "Maximum optimization, with longer compile time and better runtime performance.",
     aboutSpeedCompleteDesc = "Uses the speed mode: full, aggressive AOT compilation, recompiling the whole app at once (not usage-profile dependent). Takes longer, but maximizes performance since nothing stays interpreted/just-in-time afterward.",
+    modeExtremeTitle = "Extreme Optimization",
+    modeExtremeDesc = "The absolute most performance Android can squeeze out - compiles everything, no exceptions.",
+    aboutExtremeDesc = "Uses the everything mode: ART's most aggressive compiler filter, forcing AOT compilation of literally every method, including ones the speed mode itself normally skips (very large methods, for example). Takes longer than Complete mode, but squeezes out the last bit of possible performance.",
     optimizeNow = "Optimize Now",
 
     globalStatus = "GLOBAL STATUS",
@@ -534,6 +557,7 @@ val EnglishStrings = Strings(
     scheduleHistorySection = "History",
     scheduleHistoryEmpty = "No scheduled runs yet.",
     scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err error(s)" else "$ok ok" },
+    scheduleClearHistoryButton = "Clear",
     appearance = "Appearance",
     darkMode = "Dark Mode",
     lightMode = "Light Mode",
@@ -563,7 +587,7 @@ val EnglishStrings = Strings(
     termsMenuDesc = "Risks, limitations and user responsibility",
     termsBody = """OtimizadorDroid performs real operations on your Android system through Shizuku, including recompiling apps (pm compile) with elevated shell privileges. By using this app, you acknowledge that:
 
-• Full Optimization can take a while and use battery/CPU during recompilation.
+• Complete and Extreme Optimization can take a while and use battery/CPU during recompilation - Extreme especially, since it recompiles literally everything, no exceptions.
 • Although Android handles these operations safely, interrupting the process mid-way may leave an app's optimization temporarily incomplete (no permanent damage).
 • Excluding a system app by mistake doesn't affect how it works - exclusion only prevents recompilation, it never uninstalls or disables anything.
 • This app isn't affiliated with Google, the Android Open Source Project, or the Shizuku project.
@@ -583,6 +607,12 @@ val EnglishStrings = Strings(
     batteryOptimizationActive = "Active",
     batteryOptimizationInactive = "Inactive",
     batteryOptimizationActivate = "Activate",
+    keepScreenOnToggle = "Keep screen on during optimization",
+    keepScreenOnDesc = "The screen may dim and look off after a few seconds, just to save battery - but the phone doesn't actually lock or go to deep sleep, so the optimization keeps running normally. Recommended for phones that don't work properly with the screen locked. Most phones don't need this.",
+    keepScreenOnMenuDesc = "Avoid the optimization stopping with the screen off",
+    screenDimDelayLabel = { s -> "Dim after $s seconds" },
+    screenDimDelayDesc = "After that time, the screen turns black right away - but the device stays awake, without actually locking or sleeping.",
+    screenDimOnlyWhileOptimizingWarning = "Warning: this feature only works while the app is actually optimizing - it doesn't keep the screen on outside of that.",
     exportLogsButton = "Export debug and error log",
     openLogFolderButton = "Open log folder",
     logsSavedMessage = { filename -> "Log saved to $filename" },
@@ -675,6 +705,9 @@ val SpanishStrings = Strings(
     modeSpeedCompleteTitle = "Optimización Completa",
     modeSpeedCompleteDesc = "Optimización máxima, con mayor tiempo de compilación y mejor rendimiento en ejecución.",
     aboutSpeedCompleteDesc = "Usa el modo speed: compilación AOT completa y agresiva, recompila toda la app de una vez (no depende del perfil de uso). Tarda más, pero maximiza el rendimiento porque nada queda interpretado/just-in-time después.",
+    modeExtremeTitle = "Optimización Extrema",
+    modeExtremeDesc = "El máximo rendimiento que Android puede exprimir - compila absolutamente todo, sin excepciones.",
+    aboutExtremeDesc = "Usa el modo everything: el filtro de compilación más agresivo del ART, fuerza la compilación AOT de literalmente todos los métodos, incluso los que el propio modo speed normalmente omite (métodos muy grandes, por ejemplo). Tarda más que el modo Completo, pero exprime el último poco de rendimiento posible.",
     optimizeNow = "Optimizar Ahora",
 
     globalStatus = "ESTADO GLOBAL",
@@ -768,6 +801,7 @@ val SpanishStrings = Strings(
     scheduleHistorySection = "Historial",
     scheduleHistoryEmpty = "Aún no hay ejecuciones programadas.",
     scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err error(es)" else "$ok ok" },
+    scheduleClearHistoryButton = "Borrar",
     appearance = "Apariencia",
     darkMode = "Modo Oscuro",
     lightMode = "Modo Claro",
@@ -797,7 +831,7 @@ val SpanishStrings = Strings(
     termsMenuDesc = "Riesgos, limitaciones y responsabilidad del usuario",
     termsBody = """OtimizadorDroid realiza operaciones reales en tu sistema Android a través de Shizuku, incluyendo la recompilación de apps (pm compile) con privilegios elevados de shell. Al usar esta aplicación, reconoces que:
 
-• La Optimización Completa puede tardar bastante y consumir batería/CPU durante la recompilación.
+• Las Optimizaciones Completa y Extrema pueden tardar bastante y consumir batería/CPU durante la recompilación - la Extrema especialmente, ya que recompila literalmente todo, sin excepciones.
 • Aunque Android maneja estas operaciones de forma segura, interrumpir el proceso a la mitad puede dejar la optimización de una app temporalmente incompleta (sin daño permanente).
 • Excluir una app del sistema por error no afecta su funcionamiento - la exclusión solo impide la recompilación, nunca desinstala ni desactiva nada.
 • Esta app no está afiliada a Google, al Android Open Source Project ni al proyecto Shizuku.
@@ -817,6 +851,12 @@ val SpanishStrings = Strings(
     batteryOptimizationActive = "Activada",
     batteryOptimizationInactive = "Desactivada",
     batteryOptimizationActivate = "Activar",
+    keepScreenOnToggle = "Mantener la pantalla encendida durante la optimización",
+    keepScreenOnDesc = "La pantalla puede oscurecerse y parecer apagada después de unos segundos, solo para ahorrar batería - pero el teléfono no se bloquea ni entra en reposo profundo de verdad, así que la optimización sigue funcionando normalmente. Recomendado para teléfonos que no funcionan bien con la pantalla bloqueada. La mayoría no necesita esto.",
+    keepScreenOnMenuDesc = "Evitar que la optimización se detenga con la pantalla apagada",
+    screenDimDelayLabel = { s -> "Oscurecer después de $s segundos" },
+    screenDimDelayDesc = "Después de ese tiempo, la pantalla se pone negra de inmediato - pero el dispositivo sigue despierto, sin bloquearse ni dormir de verdad.",
+    screenDimOnlyWhileOptimizingWarning = "Atención: esta función solo funciona mientras la app está optimizando de verdad - no mantiene la pantalla encendida fuera de eso.",
     exportLogsButton = "Exportar log de depuración y error",
     openLogFolderButton = "Abrir carpeta del log",
     logsSavedMessage = { filename -> "Log guardado en $filename" },
@@ -909,6 +949,9 @@ val RomanianStrings = Strings(
     modeSpeedCompleteTitle = "Optimizare Completă",
     modeSpeedCompleteDesc = "Optimizare maximă, cu timp de compilare mai mare și performanță mai bună la execuție.",
     aboutSpeedCompleteDesc = "Folosește modul speed: compilare AOT completă și agresivă, recompilează întreaga aplicație deodată (nu depinde de profilul de utilizare). Durează mai mult, dar maximizează performanța deoarece nimic nu rămâne interpretat/just-in-time ulterior.",
+    modeExtremeTitle = "Optimizare Extremă",
+    modeExtremeDesc = "Performanța maximă pe care Android o poate extrage - compilează absolut totul, fără excepții.",
+    aboutExtremeDesc = "Folosește modul everything: cel mai agresiv filtru de compilare al ART, forțează compilarea AOT a literalmente fiecărei metode, inclusiv cele pe care modul speed le omite în mod normal (metode foarte mari, de exemplu). Durează mai mult decât modul Complet, dar stoarce ultima bucată posibilă de performanță.",
     optimizeNow = "Optimizează Acum",
 
     globalStatus = "STARE GLOBALĂ",
@@ -1002,6 +1045,7 @@ val RomanianStrings = Strings(
     scheduleHistorySection = "Istoric",
     scheduleHistoryEmpty = "Nicio execuție programată încă.",
     scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err eroare/erori" else "$ok ok" },
+    scheduleClearHistoryButton = "Șterge",
     appearance = "Aspect",
     darkMode = "Mod Întunecat",
     lightMode = "Mod Luminos",
@@ -1031,7 +1075,7 @@ val RomanianStrings = Strings(
     termsMenuDesc = "Riscuri, limitări și responsabilitatea utilizatorului",
     termsBody = """OtimizadorDroid efectuează operațiuni reale asupra sistemului Android prin Shizuku, inclusiv recompilarea aplicațiilor (pm compile) cu privilegii shell ridicate. Prin utilizarea acestei aplicații, recunoști că:
 
-• Optimizarea Completă poate dura mult și poate consuma baterie/procesor în timpul recompilării.
+• Optimizările Completă și Extremă pot dura mult și pot consuma baterie/procesor în timpul recompilării - Extrema în special, deoarece recompilează literalmente totul, fără excepții.
 • Deși Android gestionează aceste operațiuni în siguranță, întreruperea procesului la jumătate poate lăsa optimizarea unei aplicații temporar incompletă (fără daune permanente).
 • Excluderea din greșeală a unei aplicații de sistem nu îi afectează funcționarea - excluderea doar împiedică recompilarea, nu dezinstalează și nu dezactivează nimic.
 • Această aplicație nu este afiliată cu Google, Android Open Source Project sau proiectul Shizuku.
@@ -1051,6 +1095,12 @@ val RomanianStrings = Strings(
     batteryOptimizationActive = "Activată",
     batteryOptimizationInactive = "Dezactivată",
     batteryOptimizationActivate = "Activează",
+    keepScreenOnToggle = "Menține ecranul aprins în timpul optimizării",
+    keepScreenOnDesc = "Ecranul se poate întuneca și părea oprit după câteva secunde, doar pentru a economisi bateria - dar telefonul nu se blochează și nici nu intră cu adevărat în repaus profund, așa că optimizarea continuă normal. Recomandat pentru telefoanele care nu funcționează corect cu ecranul blocat. Majoritatea nu au nevoie de asta.",
+    keepScreenOnMenuDesc = "Evită oprirea optimizării cu ecranul stins",
+    screenDimDelayLabel = { s -> "Întunecă după $s secunde" },
+    screenDimDelayDesc = "După acest timp, ecranul devine negru imediat - dar dispozitivul rămâne treaz, fără să se blocheze sau să adoarmă cu adevărat.",
+    screenDimOnlyWhileOptimizingWarning = "Atenție: această funcție funcționează doar în timp ce aplicația optimizează efectiv - nu menține ecranul pornit în afara acestei situații.",
     exportLogsButton = "Exportă jurnal de depanare și erori",
     openLogFolderButton = "Deschide folderul jurnalului",
     logsSavedMessage = { filename -> "Jurnal salvat in $filename" },
@@ -1143,6 +1193,9 @@ val FrenchStrings = Strings(
     modeSpeedCompleteTitle = "Optimisation Complète",
     modeSpeedCompleteDesc = "Optimisation maximale, avec un temps de compilation plus long et de meilleures performances.",
     aboutSpeedCompleteDesc = "Utilise le mode speed : compilation AOT complète et agressive, recompile toute l'application en une fois (indépendant du profil d'usage). Prend plus de temps, mais maximise les performances car rien ne reste interprété/just-in-time ensuite.",
+    modeExtremeTitle = "Optimisation Extrême",
+    modeExtremeDesc = "Le maximum de performance qu'Android peut extraire - compile absolument tout, sans exception.",
+    aboutExtremeDesc = "Utilise le mode everything : le filtre de compilation le plus agressif de l'ART, forçant la compilation AOT de littéralement toutes les méthodes, y compris celles que le mode speed lui-même ignore normalement (méthodes très volumineuses, par exemple). Prend plus de temps que le mode Complet, mais extrait le dernier peu de performance possible.",
     optimizeNow = "Optimiser Maintenant",
 
     globalStatus = "STATUT GLOBAL",
@@ -1236,6 +1289,7 @@ val FrenchStrings = Strings(
     scheduleHistorySection = "Historique",
     scheduleHistoryEmpty = "Aucune exécution programmée pour l'instant.",
     scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erreur(s)" else "$ok ok" },
+    scheduleClearHistoryButton = "Effacer",
     appearance = "Apparence",
     darkMode = "Mode Sombre",
     lightMode = "Mode Clair",
@@ -1265,7 +1319,7 @@ val FrenchStrings = Strings(
     termsMenuDesc = "Risques, limitations et responsabilité de l'utilisateur",
     termsBody = """OtimizadorDroid effectue de véritables opérations sur votre système Android via Shizuku, y compris la recompilation d'applications (pm compile) avec des privilèges shell élevés. En utilisant cette application, vous reconnaissez que :
 
-• L'Optimisation Complète peut prendre du temps et utiliser la batterie/le processeur pendant la recompilation.
+• Les optimisations Complète et Extrême peuvent prendre du temps et utiliser la batterie/le processeur pendant la recompilation - l'Extrême en particulier, car elle recompile littéralement tout, sans exception.
 • Bien qu'Android gère ces opérations en toute sécurité, interrompre le processus en cours de route peut laisser l'optimisation d'une application temporairement incomplète (aucun dommage permanent).
 • Exclure une application système par erreur n'affecte pas son fonctionnement - l'exclusion empêche seulement la recompilation, elle ne désinstalle ni ne désactive jamais rien.
 • Cette application n'est affiliée ni à Google, ni à l'Android Open Source Project, ni au projet Shizuku.
@@ -1285,6 +1339,12 @@ val FrenchStrings = Strings(
     batteryOptimizationActive = "Activée",
     batteryOptimizationInactive = "Désactivée",
     batteryOptimizationActivate = "Activer",
+    keepScreenOnToggle = "Garder l'écran allumé pendant l'optimisation",
+    keepScreenOnDesc = "L'écran peut s'assombrir et paraître éteint après quelques secondes, juste pour économiser la batterie - mais le téléphone ne se verrouille pas et n'entre pas vraiment en veille profonde, donc l'optimisation continue normalement. Recommandé pour les téléphones qui ne fonctionnent pas correctement avec l'écran verrouillé. La plupart n'en ont pas besoin.",
+    keepScreenOnMenuDesc = "Éviter que l'optimisation s'arrête avec l'écran éteint",
+    screenDimDelayLabel = { s -> "Assombrir après $s secondes" },
+    screenDimDelayDesc = "Après ce délai, l'écran devient noir immédiatement - mais l'appareil reste éveillé, sans se verrouiller ni s'endormir vraiment.",
+    screenDimOnlyWhileOptimizingWarning = "Attention : cette fonctionnalité ne fonctionne que pendant que l'application optimise réellement - elle ne garde pas l'écran allumé en dehors de ça.",
     exportLogsButton = "Exporter le journal de débogage et d'erreurs",
     openLogFolderButton = "Ouvrir le dossier du journal",
     logsSavedMessage = { filename -> "Journal enregistré sous $filename" },
@@ -1377,6 +1437,9 @@ val ChineseStrings = Strings(
     modeSpeedCompleteTitle = "完整优化",
     modeSpeedCompleteDesc = "最大化优化，编译时间更长，运行性能更好。",
     aboutSpeedCompleteDesc = "使用 speed 模式：完整、彻底的 AOT 编译，一次性重新编译整个应用（不依赖使用配置文件）。耗时更长，但由于之后不再需要解释执行/即时编译，性能得到最大化。",
+    modeExtremeTitle = "极限优化",
+    modeExtremeDesc = "Android 能榨取的最大性能 - 毫无例外地编译一切。",
+    aboutExtremeDesc = "使用 everything 模式：ART 中最激进的编译过滤器，强制对几乎所有方法进行 AOT 编译，包括 speed 模式通常会跳过的方法（例如非常大的方法）。比完整模式耗时更长，但能榨取最后一点可能的性能。",
     optimizeNow = "立即优化",
 
     globalStatus = "全局状态",
@@ -1470,6 +1533,7 @@ val ChineseStrings = Strings(
     scheduleHistorySection = "历史记录",
     scheduleHistoryEmpty = "还没有执行过的排程。",
     scheduleHistoryResult = { ok, err -> if (err > 0) "$ok 成功，$err 个错误" else "$ok 成功" },
+    scheduleClearHistoryButton = "清除",
     appearance = "外观",
     darkMode = "深色模式",
     lightMode = "浅色模式",
@@ -1499,7 +1563,7 @@ val ChineseStrings = Strings(
     termsMenuDesc = "风险、限制和用户责任",
     termsBody = """OtimizadorDroid 通过 Shizuku 在您的 Android 系统上执行真实操作，包括以提升的 shell 权限重新编译应用（pm compile）。使用本应用即表示您确认：
 
-• 完整优化可能需要一些时间，并在重新编译期间占用电池/CPU 资源。
+• 完整优化和极限优化都可能需要较长时间，并在重新编译期间占用电池/CPU 资源 - 极限优化尤其如此，因为它会毫无例外地重新编译一切。
 • 尽管 Android 会安全地处理这些操作，但中途中断进程可能会使某个应用的优化暂时处于不完整状态（不会造成永久性损坏）。
 • 误将系统应用排除不会影响其正常运行 - 排除只是阻止重新编译，绝不会卸载或禁用任何内容。
 • 本应用与 Google、Android 开源项目（AOSP）或 Shizuku 项目均无任何关联。
@@ -1519,6 +1583,12 @@ val ChineseStrings = Strings(
     batteryOptimizationActive = "已启用",
     batteryOptimizationInactive = "未启用",
     batteryOptimizationActivate = "启用",
+    keepScreenOnToggle = "优化时保持屏幕常亮",
+    keepScreenOnDesc = "屏幕可能会在几秒后变暗，看起来像关闭了一样，这只是为了省电 - 但手机实际上并没有锁屏或进入深度休眠，所以优化会继续正常运行。推荐给锁屏时优化无法正常工作的手机使用，大多数手机不需要这个选项。",
+    keepScreenOnMenuDesc = "避免屏幕熄灭时优化中断",
+    screenDimDelayLabel = { s -> "$s 秒后变暗" },
+    screenDimDelayDesc = "这段时间过后，屏幕会立即变黑 - 但设备仍保持唤醒状态，不会真正锁定或休眠。",
+    screenDimOnlyWhileOptimizingWarning = "注意：此功能仅在应用实际进行优化时才有效 - 在此之外不会保持屏幕常亮。",
     exportLogsButton = "导出调试和错误日志",
     openLogFolderButton = "打开日志文件夹",
     logsSavedMessage = { filename -> "日志已保存到 $filename" },
@@ -1611,6 +1681,9 @@ val JapaneseStrings = Strings(
     modeSpeedCompleteTitle = "完全最適化",
     modeSpeedCompleteDesc = "最大限の最適化。コンパイル時間は長くなりますが、実行時のパフォーマンスが向上します。",
     aboutSpeedCompleteDesc = "speed モードを使用します：完全かつ積極的な AOT コンパイルで、アプリ全体を一度に再コンパイルします（使用状況プロファイルに依存しません）。時間はかかりますが、その後はインタープリタ/JIT 実行が一切残らないため、パフォーマンスが最大化されます。",
+    modeExtremeTitle = "エクストリーム最適化",
+    modeExtremeDesc = "Android が引き出せる最大限のパフォーマンス - 例外なくすべてをコンパイルします。",
+    aboutExtremeDesc = "everything モードを使用します：ART の中で最も積極的なコンパイルフィルターで、speed モード自体が通常スキップするメソッド（非常に大きなメソッドなど）も含め、文字通りすべてのメソッドを強制的に AOT コンパイルします。完全モードより時間がかかりますが、可能な限り最後のパフォーマンスまで引き出します。",
     optimizeNow = "今すぐ最適化",
 
     globalStatus = "全体の状態",
@@ -1704,6 +1777,7 @@ val JapaneseStrings = Strings(
     scheduleHistorySection = "履歴",
     scheduleHistoryEmpty = "まだ実行されたスケジュールはありません。",
     scheduleHistoryResult = { ok, err -> if (err > 0) "成功 $ok・エラー $err" else "成功 $ok" },
+    scheduleClearHistoryButton = "消去",
     appearance = "外観",
     darkMode = "ダークモード",
     lightMode = "ライトモード",
@@ -1733,7 +1807,7 @@ val JapaneseStrings = Strings(
     termsMenuDesc = "リスク、制限事項、およびユーザーの責任",
     termsBody = """OtimizadorDroid は Shizuku を通じて、Android システム上で実際の操作を実行します。これには、昇格されたシェル権限によるアプリの再コンパイル（pm compile）が含まれます。本アプリを使用することにより、以下の内容に同意したものとみなされます：
 
-• 完全最適化には時間がかかる場合があり、再コンパイル中にバッテリー/CPU を使用します。
+• 完全最適化とエクストリーム最適化はどちらも時間がかかる場合があり、再コンパイル中にバッテリー/CPU を使用します - 特にエクストリーム最適化は例外なくすべてを再コンパイルするため、より時間がかかります。
 • Android はこれらの操作を安全に処理しますが、途中でプロセスを中断すると、アプリの最適化が一時的に不完全な状態になることがあります（永続的な損傷はありません）。
 • システムアプリを誤って除外しても、その動作には影響しません - 除外は再コンパイルを妨げるだけで、アンインストールや無効化を行うことは一切ありません。
 • 本アプリは Google、Android Open Source Project、Shizuku プロジェクトのいずれとも提携関係にありません。
@@ -1753,6 +1827,12 @@ val JapaneseStrings = Strings(
     batteryOptimizationActive = "有効",
     batteryOptimizationInactive = "無効",
     batteryOptimizationActivate = "有効にする",
+    keepScreenOnToggle = "最適化中に画面をオンのままにする",
+    keepScreenOnDesc = "画面は数秒後に暗くなり、オフになったように見えることがありますが、これは電池を節約するためだけのものです - 端末は実際にはロックされたり深いスリープに入ったりしていないため、最適化はそのまま正常に続きます。画面をロックすると最適化が正常に動作しない端末におすすめです。ほとんどの端末では必要ありません。",
+    keepScreenOnMenuDesc = "画面が消えている間に最適化が止まらないようにします",
+    screenDimDelayLabel = { s -> "$s 秒後に暗くする" },
+    screenDimDelayDesc = "その時間が経過すると、画面はすぐに真っ暗になります - ただし端末は実際にはロックされたりスリープしたりせず、起きたままです。",
+    screenDimOnlyWhileOptimizingWarning = "注意：この機能はアプリが実際に最適化を行っている間のみ動作します - それ以外の場合は画面をオンのままにしません。",
     exportLogsButton = "デバッグログとエラーログをエクスポート",
     openLogFolderButton = "ログフォルダを開く",
     logsSavedMessage = { filename -> "ログを $filename に保存しました" },
@@ -1845,6 +1925,9 @@ val KoreanStrings = Strings(
     modeSpeedCompleteTitle = "전체 최적화",
     modeSpeedCompleteDesc = "최대 최적화, 컴파일 시간은 더 길지만 실행 성능이 더 좋습니다.",
     aboutSpeedCompleteDesc = "speed 모드를 사용합니다: 완전하고 적극적인 AOT 컴파일로 앱 전체를 한 번에 다시 컴파일합니다(사용 프로필에 의존하지 않음). 시간은 더 걸리지만, 이후에는 인터프리터/JIT 실행이 전혀 남지 않으므로 성능이 극대화됩니다.",
+    modeExtremeTitle = "익스트림 최적화",
+    modeExtremeDesc = "Android가 뽑아낼 수 있는 최대 성능 - 예외 없이 모든 것을 컴파일합니다.",
+    aboutExtremeDesc = "everything 모드를 사용합니다: ART에서 가장 공격적인 컴파일 필터로, speed 모드 자체가 일반적으로 건너뛰는 메서드(예: 매우 큰 메서드)를 포함해 문자 그대로 모든 메서드를 강제로 AOT 컴파일합니다. 완전 모드보다 시간이 더 걸리지만, 가능한 마지막 성능까지 짜냅니다.",
     optimizeNow = "지금 최적화",
 
     globalStatus = "전체 상태",
@@ -1938,6 +2021,7 @@ val KoreanStrings = Strings(
     scheduleHistorySection = "기록",
     scheduleHistoryEmpty = "아직 실행된 예약이 없습니다.",
     scheduleHistoryResult = { ok, err -> if (err > 0) "성공 ${ok}개, 오류 ${err}개" else "성공 ${ok}개" },
+    scheduleClearHistoryButton = "지우기",
     appearance = "화면",
     darkMode = "다크 모드",
     lightMode = "라이트 모드",
@@ -1967,7 +2051,7 @@ val KoreanStrings = Strings(
     termsMenuDesc = "위험, 제한 사항 및 사용자 책임",
     termsBody = """OtimizadorDroid는 Shizuku를 통해 Android 시스템에서 실제 작업을 수행하며, 여기에는 상승된 셸 권한으로 앱을 다시 컴파일하는 작업(pm compile)이 포함됩니다. 본 앱을 사용함으로써 다음 사항에 동의하는 것으로 간주됩니다:
 
-• 전체 최적화는 시간이 걸릴 수 있으며, 재컴파일 중에 배터리/CPU를 사용합니다.
+• 완전 최적화와 익스트림 최적화는 시간이 걸릴 수 있으며, 재컴파일 중에 배터리/CPU를 사용합니다 - 특히 익스트림 최적화는 예외 없이 모든 것을 재컴파일하기 때문에 더 오래 걸립니다.
 • Android가 이러한 작업을 안전하게 처리하지만, 프로세스를 중간에 중단하면 앱의 최적화가 일시적으로 불완전한 상태로 남을 수 있습니다(영구적인 손상은 없습니다).
 • 시스템 앱을 실수로 제외해도 작동에는 영향이 없습니다 - 제외는 재컴파일만 막을 뿐, 앱을 제거하거나 비활성화하지 않습니다.
 • 본 앱은 Google, Android Open Source Project, Shizuku 프로젝트 중 어느 곳과도 제휴 관계가 없습니다.
@@ -1987,6 +2071,12 @@ val KoreanStrings = Strings(
     batteryOptimizationActive = "활성",
     batteryOptimizationInactive = "비활성",
     batteryOptimizationActivate = "활성화",
+    keepScreenOnToggle = "최적화 중 화면 켜짐 유지",
+    keepScreenOnDesc = "화면이 몇 초 후 어두워지고 꺼진 것처럼 보일 수 있지만, 이는 배터리 절약을 위한 것일 뿐입니다 - 휴대폰이 실제로 잠기거나 깊은 절전 모드로 들어가지 않으므로 최적화는 정상적으로 계속 진행됩니다. 화면이 잠긴 상태에서 최적화가 제대로 작동하지 않는 휴대폰에 권장됩니다. 대부분의 휴대폰에는 필요하지 않습니다.",
+    keepScreenOnMenuDesc = "화면이 꺼진 상태에서 최적화가 멈추는 것을 방지합니다",
+    screenDimDelayLabel = { s -> "$s 초 후 어둡게" },
+    screenDimDelayDesc = "이 시간이 지나면 화면이 바로 검게 변합니다 - 하지만 기기는 실제로 잠기거나 절전 모드에 들어가지 않고 계속 깨어 있습니다.",
+    screenDimOnlyWhileOptimizingWarning = "주의: 이 기능은 앱이 실제로 최적화 중일 때만 작동합니다 - 그 외에는 화면을 켜진 상태로 유지하지 않습니다.",
     exportLogsButton = "디버그 및 오류 로그 내보내기",
     openLogFolderButton = "로그 폴더 열기",
     logsSavedMessage = { filename -> "로그가 $filename 에 저장되었습니다" },
@@ -2079,6 +2169,9 @@ val HindiStrings = Strings(
     modeSpeedCompleteTitle = "पूर्ण ऑप्टिमाइज़ेशन",
     modeSpeedCompleteDesc = "अधिकतम ऑप्टिमाइज़ेशन, कंपाइल समय अधिक लेकिन बेहतर रनटाइम प्रदर्शन।",
     aboutSpeedCompleteDesc = "speed मोड का उपयोग करता है: पूर्ण, आक्रामक AOT कंपाइलेशन, पूरे ऐप को एक साथ फिर से कंपाइल करता है (उपयोग प्रोफ़ाइल पर निर्भर नहीं)। अधिक समय लगता है, लेकिन प्रदर्शन को अधिकतम करता है क्योंकि बाद में कुछ भी इंटरप्रेटेड/जस्ट-इन-टाइम नहीं रहता।",
+    modeExtremeTitle = "एक्सट्रीम ऑप्टिमाइज़ेशन",
+    modeExtremeDesc = "Android जितना प्रदर्शन दे सकता है, उतना अधिकतम - बिना किसी अपवाद के सब कुछ कंपाइल करता है।",
+    aboutExtremeDesc = "everything मोड का उपयोग करता है: ART का सबसे आक्रामक कंपाइलेशन फ़िल्टर, जो लगभग हर मेथड को AOT कंपाइल करने के लिए मजबूर करता है, यहां तक कि जिन्हें speed मोड सामान्य रूप से छोड़ देता है (जैसे बहुत बड़े मेथड)। पूर्ण मोड से अधिक समय लगता है, लेकिन जितना संभव हो उतना अंतिम प्रदर्शन निचोड़ लेता है।",
     optimizeNow = "अभी ऑप्टिमाइज़ करें",
 
     globalStatus = "समग्र स्थिति",
@@ -2172,6 +2265,7 @@ val HindiStrings = Strings(
     scheduleHistorySection = "इतिहास",
     scheduleHistoryEmpty = "अभी तक कोई शेड्यूल नहीं चला है।",
     scheduleHistoryResult = { ok, err -> if (err > 0) "$ok सफल, $err त्रुटि/त्रुटियां" else "$ok सफल" },
+    scheduleClearHistoryButton = "साफ़ करें",
     appearance = "दिखावट",
     darkMode = "डार्क मोड",
     lightMode = "लाइट मोड",
@@ -2201,7 +2295,7 @@ val HindiStrings = Strings(
     termsMenuDesc = "जोखिम, सीमाएं और उपयोगकर्ता की ज़िम्मेदारी",
     termsBody = """OtimizadorDroid, Shizuku के माध्यम से आपके Android सिस्टम पर वास्तविक कार्य करता है, जिसमें उन्नत शेल अनुमतियों के साथ ऐप्स को फिर से कंपाइल करना (pm compile) शामिल है। इस ऐप का उपयोग करके, आप स्वीकार करते हैं कि:
 
-• पूर्ण ऑप्टिमाइज़ेशन में समय लग सकता है और रीकंपाइलेशन के दौरान बैटरी/CPU का उपयोग हो सकता है।
+• पूर्ण और एक्सट्रीम ऑप्टिमाइज़ेशन दोनों में समय लग सकता है और रीकंपाइलेशन के दौरान बैटरी/CPU का उपयोग हो सकता है - खासकर एक्सट्रीम, क्योंकि यह बिना किसी अपवाद के लगभग हर चीज़ को फिर से कंपाइल करता है।
 • हालांकि Android इन कार्यों को सुरक्षित रूप से संभालता है, प्रक्रिया को बीच में रोकने से किसी ऐप का ऑप्टिमाइज़ेशन अस्थायी रूप से अधूरा रह सकता है (कोई स्थायी नुकसान नहीं)।
 • गलती से किसी सिस्टम ऐप को बाहर करने से उसके काम करने के तरीके पर कोई असर नहीं पड़ता - बहिष्करण केवल रीकंपाइलेशन को रोकता है, यह कभी भी किसी चीज़ को अनइंस्टॉल या अक्षम नहीं करता।
 • यह ऐप Google, Android Open Source Project, या Shizuku प्रोजेक्ट से संबद्ध नहीं है।
@@ -2221,6 +2315,12 @@ val HindiStrings = Strings(
     batteryOptimizationActive = "सक्रिय",
     batteryOptimizationInactive = "निष्क्रिय",
     batteryOptimizationActivate = "सक्रिय करें",
+    keepScreenOnToggle = "ऑप्टिमाइज़ेशन के दौरान स्क्रीन चालू रखें",
+    keepScreenOnDesc = "कुछ सेकंड बाद स्क्रीन धुंधली होकर बंद जैसी दिख सकती है, ये सिर्फ बैटरी बचाने के लिए है - लेकिन फ़ोन असल में लॉक या गहरी नींद में नहीं जाता, इसलिए ऑप्टिमाइज़ेशन सामान्य रूप से चलता रहता है। उन फ़ोन के लिए अनुशंसित है जो स्क्रीन लॉक होने पर ठीक से काम नहीं करते। ज़्यादातर फ़ोन को इसकी ज़रूरत नहीं होती।",
+    keepScreenOnMenuDesc = "स्क्रीन बंद होने पर ऑप्टिमाइज़ेशन रुकने से बचाता है",
+    screenDimDelayLabel = { s -> "$s सेकंड बाद धुंधला करें" },
+    screenDimDelayDesc = "इस समय के बाद, स्क्रीन तुरंत काली हो जाती है - लेकिन डिवाइस असल में लॉक या स्लीप हुए बिना जागता रहता है।",
+    screenDimOnlyWhileOptimizingWarning = "ध्यान दें: यह सुविधा केवल तब काम करती है जब ऐप वास्तव में ऑप्टिमाइज़ कर रहा हो - इसके अलावा स्क्रीन को चालू नहीं रखती।",
     exportLogsButton = "डिबग और एरर लॉग एक्सपोर्ट करें",
     openLogFolderButton = "लॉग फ़ोल्डर खोलें",
     logsSavedMessage = { filename -> "लॉग $filename में सहेजा गया" },
@@ -2313,6 +2413,9 @@ val PortugalStrings = Strings(
     modeSpeedCompleteTitle = "Otimização Completa",
     modeSpeedCompleteDesc = "Otimização máxima, com tempo de compilação mais longo e melhor desempenho em execução.",
     aboutSpeedCompleteDesc = "Utiliza o modo speed: compilação AOT completa e agressiva, recompila a aplicação inteira de uma vez (não depende do perfil de utilização). Demora mais, mas maximiza o desempenho porque nada fica interpretado/just-in-time depois.",
+    modeExtremeTitle = "Otimização Extrema",
+    modeExtremeDesc = "O máximo que o Android consegue extrair de performance - compila absolutamente tudo, sem exceção.",
+    aboutExtremeDesc = "Usa o modo everything: o filtro de compilação mais agressivo do ART, força a compilação AOT de literalmente todos os métodos, inclusive os que o próprio modo speed normalmente salta (métodos muito grandes, por exemplo). Demora mais do que o modo Completo, mas espreme o último pouco de desempenho possível.",
     optimizeNow = "Otimizar Agora",
 
     globalStatus = "ESTADO GLOBAL",
@@ -2406,6 +2509,7 @@ val PortugalStrings = Strings(
     scheduleHistorySection = "Histórico",
     scheduleHistoryEmpty = "Ainda não há execuções programadas.",
     scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erro(s)" else "$ok ok" },
+    scheduleClearHistoryButton = "Limpar",
     appearance = "Aparência",
     darkMode = "Modo Escuro",
     lightMode = "Modo Claro",
@@ -2435,7 +2539,7 @@ val PortugalStrings = Strings(
     termsMenuDesc = "Riscos, limitações e responsabilidade do utilizador",
     termsBody = """O OtimizadorDroid executa operações reais no sistema Android através do Shizuku, incluindo a recompilação de aplicações (pm compile) com privilégios elevados de shell. Ao utilizar esta aplicação, reconhece que:
 
-• A Otimização Completa pode demorar algum tempo e consumir bateria/CPU durante a recompilação.
+• As Otimizações Completa e Extrema podem demorar algum tempo e consumir bateria/CPU durante a recompilação - a Extrema especialmente, por recompilar literalmente tudo, sem exceção.
 • Embora o Android trate estas operações de forma segura, interromper o processo a meio pode deixar a otimização de uma aplicação temporariamente incompleta (sem dano permanente).
 • Excluir uma aplicação do sistema por engano não afeta o seu funcionamento - a exclusão apenas impede a recompilação, nunca desinstala nem desativa nada.
 • Esta aplicação não está afiliada à Google, ao Android Open Source Project nem ao projeto Shizuku.
@@ -2455,6 +2559,12 @@ val PortugalStrings = Strings(
     batteryOptimizationActive = "Ativada",
     batteryOptimizationInactive = "Desativada",
     batteryOptimizationActivate = "Ativar",
+    keepScreenOnToggle = "Manter o ecrã ligado durante a otimização",
+    keepScreenOnDesc = "O ecrã pode escurecer e parecer desligado depois de alguns segundos, só para poupar bateria - mas o telemóvel não bloqueia nem entra em suspensão profunda de verdade, por isso a otimização continua a funcionar normalmente. Recomendado para telemóveis que não funcionam bem com o ecrã bloqueado. A maioria não precisa disto.",
+    keepScreenOnMenuDesc = "Evitar que a otimização pare com o ecrã apagado",
+    screenDimDelayLabel = { s -> "Escurecer depois de $s segundos" },
+    screenDimDelayDesc = "Depois desse tempo, o ecrã fica preto imediatamente - mas o aparelho continua acordado, sem bloquear nem adormecer de verdade.",
+    screenDimOnlyWhileOptimizingWarning = "Atenção: esta funcionalidade só funciona enquanto a aplicação está de facto a otimizar - não mantém o ecrã ligado fora disso.",
     exportLogsButton = "Exportar registo de depuração e erro",
     logsSavedMessage = { filename -> "Registo guardado em $filename" },
     logsSaveFailed = "Não foi possível guardar o registo.",

@@ -17,7 +17,7 @@ class Converters {
 
 @Database(
     entities = [AppEntity::class, AppGroupEntity::class, GroupMembershipEntity::class, ScheduleHistoryEntity::class],
-    version = 8,
+    version = 9,
     exportSchema = false
 )
 @TypeConverters(Converters::class)

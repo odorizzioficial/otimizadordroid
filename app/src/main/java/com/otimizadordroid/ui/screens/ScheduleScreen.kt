@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -84,6 +85,7 @@ fun ScheduleScreen(
     onRemoveFromGroup: (Long, String) -> Unit,
     onSetSchedule: (groupId: Long, hour: Int, minute: Int, second: Int, daysMask: Int, mode: String, enabled: Boolean, requireChargingOrMinBattery: Boolean, minBatteryPercent: Int) -> Unit,
     onSetScheduleEnabled: (Long, Boolean) -> Unit,
+    onClearHistory: () -> Unit,
     hasExactAlarmPermission: Boolean,
     onRequestExactAlarmPermission: () -> Unit
 ) {
@@ -139,7 +141,12 @@ fun ScheduleScreen(
         // Quick-glance log of scheduled runs - what compiled fine and what errored,
         // without needing to dig through the full debug log for it.
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(text = strings.scheduleHistorySection, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, fontWeight = FontWeight.SemiBold)
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text(text = strings.scheduleHistorySection, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, fontWeight = FontWeight.SemiBold)
+                if (history.isNotEmpty()) {
+                    PillActionButton(text = strings.scheduleClearHistoryButton, icon = Icons.Filled.Delete, color = Color(0xFFE74C3C), onClick = onClearHistory)
+                }
+            }
             if (history.isEmpty()) {
                 Text(text = strings.scheduleHistoryEmpty, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
             } else {
@@ -212,6 +219,7 @@ private fun ChooseModeDialog(currentMode: CompileMode?, strings: Strings, onPick
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 ModeChoiceRow(
+                    icon = Icons.Filled.Bolt,
                     title = strings.modeSpeedNormalTitle,
                     description = strings.modeSpeedNormalDesc,
                     color = Color(0xFFFF9800),
@@ -219,11 +227,20 @@ private fun ChooseModeDialog(currentMode: CompileMode?, strings: Strings, onPick
                     onClick = { onPick(CompileMode.SPEED_PROFILE) }
                 )
                 ModeChoiceRow(
+                    icon = Icons.Filled.RocketLaunch,
                     title = strings.modeSpeedCompleteTitle,
                     description = strings.modeSpeedCompleteDesc,
                     color = Color(0xFFB57EDC),
                     selected = currentMode == CompileMode.SPEED,
                     onClick = { onPick(CompileMode.SPEED) }
+                )
+                ModeChoiceRow(
+                    icon = Icons.Filled.Whatshot,
+                    title = strings.modeExtremeTitle,
+                    description = strings.modeExtremeDesc,
+                    color = Color(0xFFE74C3C),
+                    selected = currentMode == CompileMode.EVERYTHING,
+                    onClick = { onPick(CompileMode.EVERYTHING) }
                 )
             }
         },
@@ -233,7 +250,7 @@ private fun ChooseModeDialog(currentMode: CompileMode?, strings: Strings, onPick
 }
 
 @Composable
-private fun ModeChoiceRow(title: String, description: String, color: Color, selected: Boolean, onClick: () -> Unit) {
+private fun ModeChoiceRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, description: String, color: Color, selected: Boolean, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Row(
         modifier = Modifier
@@ -242,9 +259,10 @@ private fun ModeChoiceRow(title: String, description: String, color: Color, sele
             .background(color.copy(alpha = if (selected) 0.28f else 0.15f))
             .clickable(onClick = onClick)
             .padding(14.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(28.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.titleMedium, color = color, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
@@ -254,6 +272,21 @@ private fun ModeChoiceRow(title: String, description: String, color: Color, sele
             Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = color)
         }
     }
+}
+
+/** Icon + color for a compile mode, shared by the group badge, the schedule
+ *  confirmation text, and the history log - one place to keep all three visually
+ *  consistent instead of three separate if/else chains drifting apart over time. */
+private fun modeVisual(mode: CompileMode): Pair<androidx.compose.ui.graphics.vector.ImageVector, Color> = when (mode) {
+    CompileMode.SPEED_PROFILE -> Icons.Filled.Bolt to Color(0xFFFF9800)
+    CompileMode.SPEED -> Icons.Filled.RocketLaunch to Color(0xFFB57EDC)
+    CompileMode.EVERYTHING -> Icons.Filled.Whatshot to Color(0xFFE74C3C)
+}
+
+private fun modeLabelFor(mode: CompileMode, strings: Strings): String = when (mode) {
+    CompileMode.SPEED_PROFILE -> strings.modeSpeedNormalTitle
+    CompileMode.SPEED -> strings.modeSpeedCompleteTitle
+    CompileMode.EVERYTHING -> strings.modeExtremeTitle
 }
 
 /**
@@ -360,6 +393,7 @@ private fun HistoryRow(entry: ScheduleHistoryEntity, strings: Strings) {
     val hasErrors = entry.errorCount > 0
     val statusColor = if (hasErrors) Color(0xFFE74C3C) else Color(0xFF2ECC71)
     val statusIcon = if (hasErrors) Icons.Filled.Error else Icons.Filled.CheckCircle
+    val (modeIcon, modeColor) = modeVisual(CompileMode.entries.first { it.flag == entry.mode })
     val dateLabel = remember(entry.timestamp) {
         SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()).format(Date(entry.timestamp))
     }
@@ -369,7 +403,10 @@ private fun HistoryRow(entry: ScheduleHistoryEntity, strings: Strings) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Icon(statusIcon, contentDescription = null, tint = statusColor, modifier = Modifier.size(18.dp))
                 Column {
-                    Text(text = entry.groupName, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, fontWeight = FontWeight.SemiBold)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(text = entry.groupName, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, fontWeight = FontWeight.SemiBold)
+                        Icon(modeIcon, contentDescription = modeLabelFor(CompileMode.entries.first { it.flag == entry.mode }, strings), tint = modeColor, modifier = Modifier.size(13.dp))
+                    }
                     Text(text = dateLabel, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
                 }
             }
@@ -395,9 +432,7 @@ private fun GroupRow(
     val scheme = MaterialTheme.colorScheme
     val reminder = scheduleReminder(group, strings)
     val clockColor = if (group.scheduleEnabled) Color(0xFF2ECC71) else scheme.onSurfaceVariant
-    val isCompleteMode = group.mode == CompileMode.SPEED.flag
-    val modeIcon = if (isCompleteMode) Icons.Filled.RocketLaunch else Icons.Filled.Bolt
-    val modeColor = if (isCompleteMode) Color(0xFFB57EDC) else Color(0xFFFF9800)
+    val (modeIcon, modeColor) = modeVisual(CompileMode.entries.first { it.flag == group.mode })
 
     GlassCard(modifier = Modifier.fillMaxWidth(), active = group.scheduleEnabled, cornerRadius = 16.dp, onClick = onClick) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -674,7 +709,7 @@ private fun SetScheduleDialog(
 
                 // Mode was already picked in the previous step (see ChooseModeDialog) -
                 // just a small confirmation of that choice here, not another picker.
-                val modeLabel = if (mode == CompileMode.SPEED) strings.modeSpeedCompleteTitle else strings.modeSpeedNormalTitle
+                val modeLabel = modeLabelFor(mode, strings)
                 Text(
                     text = "${strings.scheduleModeLabel}: $modeLabel",
                     style = MaterialTheme.typography.labelSmall,

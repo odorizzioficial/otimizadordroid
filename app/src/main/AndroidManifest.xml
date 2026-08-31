@@ -33,6 +33,18 @@
          exact alarms are otherwise cleared by the OS every time the phone restarts. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Android 11+ hides other installed apps from us by default (package visibility) -
+         without these, "Abrir app Shizuku" and "Liberar bateria para o Shizuku" (see
+         MainActivity's SHIZUKU_PACKAGE_CANDIDATES) would silently fail to find any of
+         these even when actually installed. The real pm compile connection itself
+         doesn't need this - rikka.shizuku's own binder mechanism works regardless -
+         this is only for those two UI shortcuts to be able to point at the right app. -->
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="af.shizuku.plus.api" />
+        <package android:name="com.hamondev.shevery" />
+    </queries>
+
     <application
         android:name=".OtimizadorDroidApp"
         android:allowBackup="true"

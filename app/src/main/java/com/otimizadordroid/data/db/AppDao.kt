@@ -71,11 +71,14 @@ interface AppDao {
     @Query("UPDATE apps SET isHidden = :hidden WHERE packageName IN (:pkgs)")
     suspend fun setHiddenBulk(pkgs: List<String>, hidden: Boolean)
 
-    // Un-hides every app that was previously removed from the list (via swipe-right or
-    // the "Remover da lista" action) - used by the refresh button. Deliberately doesn't
-    // touch isExcluded (Apps Restritos) - those are a separate, intentional decision
-    // that refreshing shouldn't undo.
-    @Query("UPDATE apps SET isHidden = 0 WHERE isHidden = 1")
+    // Un-hides apps that were previously removed from the list (via swipe-right or the
+    // "Remover da lista" action) - used by the refresh button. Only for regular USER
+    // apps: a system app the user deliberately removed should stay removed even after
+    // refreshing (otherwise there'd be no way to actually get rid of a system app for
+    // good, since refreshing re-scans installed apps anyway). Deliberately doesn't
+    // touch isExcluded (Apps Restritos) either - that's a separate, intentional
+    // decision that refreshing shouldn't undo.
+    @Query("UPDATE apps SET isHidden = 0 WHERE isHidden = 1 AND isSystemApp = 0")
     suspend fun clearAllHidden()
 
     @Query("UPDATE apps SET needsOptimization = :value, status = :status WHERE packageName = :pkg")

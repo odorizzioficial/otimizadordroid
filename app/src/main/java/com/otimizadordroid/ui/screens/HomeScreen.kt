@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.RocketLaunch
+import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -67,8 +68,8 @@ fun HomeScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
-            .padding(top = 16.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp)
+            .padding(top = 12.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         // Quick language switcher - the full Idioma menu also lives in Configurações,
         // this is just a shortcut so changing it doesn't require leaving Início. Shows
@@ -82,12 +83,14 @@ fun HomeScreen(
             )
         }
 
-        // Hero status card
-        GlassCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 32.dp) {
+        // Hero status card - kept as compact as it reasonably can be (smaller text,
+        // tighter internal spacing) so all 3 mode cards below it still fit on screen
+        // together without needing to scroll on a typical phone.
+        GlassCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 28.dp) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 GlassChip(text = strings.systemStatus)
                 val statusText = when (shizukuState) {
@@ -99,24 +102,24 @@ fun HomeScreen(
                 }
                 Text(
                     text = statusText,
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
                     text = strings.appsDetected(appCount),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (shizukuState != ShizukuState.AUTHORIZED && shizukuState != ShizukuState.CONNECTING) {
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(2.dp))
                     GlowButton(text = strings.grantShizukuAccess, onClick = onRequestShizuku)
                 }
             }
         }
 
         // Mode selector cards
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             ModeCard(
                 icon = Icons.Filled.Bolt,
                 iconColor = Color(0xFFFF9800),
@@ -132,6 +135,14 @@ fun HomeScreen(
                 description = strings.modeSpeedCompleteDesc,
                 selected = selectedMode == CompileMode.SPEED,
                 onClick = { onSelectMode(CompileMode.SPEED) }
+            )
+            ModeCard(
+                icon = Icons.Filled.Whatshot,
+                iconColor = Color(0xFFE74C3C),
+                title = strings.modeExtremeTitle,
+                description = strings.modeExtremeDesc,
+                selected = selectedMode == CompileMode.EVERYTHING,
+                onClick = { onSelectMode(CompileMode.EVERYTHING) }
             )
         }
 
@@ -268,7 +279,7 @@ private fun ModeCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     GlassCard(modifier = Modifier.fillMaxWidth(), active = selected, onClick = onClick) {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -276,14 +287,14 @@ private fun ModeCard(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
+                        .size(36.dp)
                         .clip(CircleShape)
                         .background(
                             if (selected) iconColor.copy(alpha = 0.25f) else iconColor.copy(alpha = 0.12f)
                         ),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(imageVector = icon, contentDescription = null, tint = iconColor)
+                    Icon(imageVector = icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(18.dp))
                 }
                 if (selected) {
                     Icon(imageVector = Icons.Filled.CheckCircle, contentDescription = "Selecionado", tint = scheme.primary)
@@ -302,8 +313,8 @@ private fun ModeCard(
                     color = if (selected) scheme.primary else scheme.onSurface,
                     fontWeight = FontWeight.SemiBold
                 )
-                Spacer(Modifier.height(4.dp))
-                Text(text = description, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                Spacer(Modifier.height(2.dp))
+                Text(text = description, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             }
         }
     }

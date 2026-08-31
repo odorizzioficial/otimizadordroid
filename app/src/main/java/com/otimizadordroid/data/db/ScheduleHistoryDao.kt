@@ -17,4 +17,7 @@ interface ScheduleHistoryDao {
     // as a quick-glance log; older ones are still in the regular debug log if needed.
     @Query("DELETE FROM schedule_history WHERE id NOT IN (SELECT id FROM schedule_history ORDER BY timestamp DESC LIMIT 50)")
     suspend fun trimOldEntries()
+
+    @Query("DELETE FROM schedule_history")
+    suspend fun clearAll()
 }

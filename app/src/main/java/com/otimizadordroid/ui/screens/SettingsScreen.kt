@@ -29,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
@@ -36,7 +37,11 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.RocketLaunch
+import androidx.compose.material.icons.filled.SmartDisplay
+import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,6 +60,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.otimizadordroid.AppInfo
@@ -65,7 +71,7 @@ import com.otimizadordroid.ui.components.GlassCard
 import com.otimizadordroid.ui.i18n.LocalStrings
 import com.otimizadordroid.ui.i18n.Strings
 
-private enum class SettingsSection { MAIN, LANGUAGE, APPEARANCE, ABOUT, DEBUG_LOG }
+private enum class SettingsSection { MAIN, LANGUAGE, APPEARANCE, ABOUT, DEBUG_LOG, SCREEN_ON }
 
 @OptIn(ExperimentalAnimationApi::class)
 @Composable
@@ -89,6 +95,8 @@ fun SettingsScreen(
     onOpenLogFolder: () -> Unit,
     onPickExportFolder: () -> Unit,
     onClearExportFolder: () -> Unit,
+    onKeepScreenOnChange: (Boolean) -> Unit,
+    onScreenDimDelayChange: (Int) -> Unit,
     openDebugLogRequested: Boolean,
     onDebugLogRequestConsumed: () -> Unit
 ) {
@@ -147,6 +155,7 @@ fun SettingsScreen(
                 onOpenShizukuApp = onOpenShizukuApp,
                 onOpenShizukuBattery = onOpenShizukuBattery,
                 onRequestBattery = { showBatteryExplanationDialog = true },
+                onOpenScreenOn = { section = SettingsSection.SCREEN_ON },
                 onOpenLanguage = { section = SettingsSection.LANGUAGE },
                 onOpenAppearance = { section = SettingsSection.APPEARANCE },
                 onOpenAbout = { section = SettingsSection.ABOUT },
@@ -216,8 +225,9 @@ fun SettingsScreen(
             }
 
             SettingsSection.ABOUT -> SubScreenScaffold(title = strings.aboutSection, strings = strings, onBack = { section = SettingsSection.MAIN }) {
-                AboutRow(title = strings.modeSpeedNormalTitle, description = strings.aboutSpeedNormalDesc)
-                AboutRow(title = strings.modeSpeedCompleteTitle, description = strings.aboutSpeedCompleteDesc)
+                AboutRow(icon = Icons.Filled.Bolt, iconColor = Color(0xFFFF9800), title = strings.modeSpeedNormalTitle, description = strings.aboutSpeedNormalDesc)
+                AboutRow(icon = Icons.Filled.RocketLaunch, iconColor = Color(0xFFB57EDC), title = strings.modeSpeedCompleteTitle, description = strings.aboutSpeedCompleteDesc)
+                AboutRow(icon = Icons.Filled.Whatshot, iconColor = Color(0xFFE74C3C), title = strings.modeExtremeTitle, description = strings.aboutExtremeDesc)
                 BorderedRow(text = strings.appVersionLabel, trailingText = AppInfo.VERSION)
                 Spacer(Modifier.height(4.dp))
                 InfoDocButton(text = strings.shizukuInfoSection, onClick = { showDialog = InfoDoc.SHIZUKU })
@@ -276,6 +286,49 @@ fun SettingsScreen(
                     )
                 }
             }
+
+            SettingsSection.SCREEN_ON -> SubScreenScaffold(title = strings.keepScreenOnToggle, strings = strings, onBack = { section = SettingsSection.MAIN }) {
+                ToggleRow(
+                    title = strings.keepScreenOnToggle,
+                    checked = settings.keepScreenOnDuringOptimization,
+                    onCheckedChange = onKeepScreenOnChange
+                )
+                Text(
+                    text = strings.keepScreenOnDesc,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = strings.screenDimDelayLabel(settings.screenDimDelaySeconds),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (settings.keepScreenOnDuringOptimization) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                androidx.compose.material3.Slider(
+                    value = settings.screenDimDelaySeconds.toFloat(),
+                    onValueChange = { onScreenDimDelayChange(it.toInt()) },
+                    valueRange = 1f..30f,
+                    steps = 28,
+                    enabled = settings.keepScreenOnDuringOptimization,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = androidx.compose.material3.SliderDefaults.colors(
+                        thumbColor = Color(0xFFFFC107),
+                        activeTrackColor = Color(0xFFFFC107)
+                    )
+                )
+                Text(
+                    text = strings.screenDimDelayDesc,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = strings.screenDimOnlyWhileOptimizingWarning,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xFFE74C3C),
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
         }
     }
 
@@ -310,6 +363,7 @@ private fun MainSettingsMenu(
     onOpenShizukuApp: () -> Unit,
     onOpenShizukuBattery: () -> Unit,
     onRequestBattery: () -> Unit,
+    onOpenScreenOn: () -> Unit,
     onOpenLanguage: () -> Unit,
     onOpenAppearance: () -> Unit,
     onOpenAbout: () -> Unit,
@@ -414,11 +468,46 @@ private fun MainSettingsMenu(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            MenuRow(icon = Icons.Filled.Lightbulb, title = strings.keepScreenOnToggle, subtitle = strings.keepScreenOnMenuDesc, iconColor = Color(0xFFFFC107), onClick = onOpenScreenOn)
             MenuRow(icon = Icons.Filled.Language, title = strings.languageSection, subtitle = strings.languageMenuDesc, iconColor = Color(0xFF4A90E2), onClick = onOpenLanguage)
             MenuRow(icon = Icons.Filled.Palette, title = strings.appearance, subtitle = strings.appearanceMenuDesc, iconColor = Color(0xFFB57EDC), onClick = onOpenAppearance)
             MenuRow(icon = Icons.Filled.BugReport, title = strings.debugLogSection, subtitle = strings.debugLogMenuDesc, iconColor = Color(0xFFFF9800), onClick = onOpenDebugLog)
             MenuRow(icon = Icons.Filled.Info, title = strings.aboutSection, subtitle = strings.aboutMenuDesc, iconColor = Color(0xFF2ECC71), onClick = onOpenAbout)
         }
+
+        DeveloperCreditFooter()
+    }
+}
+
+/** Small credit line at the very bottom of Configurações, linking out to the
+ *  developer's YouTube channel. Uses a generic Material "play/video" icon rather than
+ *  YouTube's actual brand mark - Compose's icon library only ships generic Material
+ *  Design icons, not trademarked brand logos, so this is the closest visual stand-in
+ *  available without pulling in custom vector art. */
+@Composable
+private fun DeveloperCreditFooter() {
+    val scheme = MaterialTheme.colorScheme
+    val uriHandler = LocalUriHandler.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp, bottom = 4.dp)
+            .clickable { uriHandler.openUri("https://www.youtube.com/@odorizzioficial") },
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "Feito: @odorizzioficial",
+            style = MaterialTheme.typography.labelSmall,
+            color = scheme.onSurfaceVariant
+        )
+        Spacer(Modifier.width(6.dp))
+        Icon(
+            imageVector = Icons.Filled.SmartDisplay,
+            contentDescription = "YouTube",
+            tint = Color(0xFFFF0000),
+            modifier = Modifier.size(16.dp)
+        )
     }
 }
 
@@ -486,12 +575,23 @@ private fun MenuRow(icon: ImageVector, title: String, subtitle: String, iconColo
 }
 
 @Composable
-private fun AboutRow(title: String, description: String) {
+private fun AboutRow(icon: androidx.compose.ui.graphics.vector.ImageVector, iconColor: Color, title: String, description: String) {
     val scheme = MaterialTheme.colorScheme
-    Column {
-        Text(text = title, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(2.dp))
-        Text(text = description, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(CircleShape)
+                .background(iconColor.copy(alpha = 0.15f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(18.dp))
+        }
+        Column {
+            Text(text = title, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(2.dp))
+            Text(text = description, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+        }
     }
 }
 
@@ -685,7 +785,12 @@ private fun ToggleRow(title: String, checked: Boolean, onCheckedChange: (Boolean
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = title, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = scheme.onSurface,
+            modifier = Modifier.weight(1f).padding(end = 12.dp)
+        )
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,

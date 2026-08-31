@@ -416,6 +416,8 @@ class OptimizerViewModel(
     }
     fun setLiquidGlassEffects(enabled: Boolean) = viewModelScope.launch { settingsRepository.setLiquidGlassEffects(enabled) }
     fun setGlassOpacity(opacity: Float) = viewModelScope.launch { settingsRepository.setGlassOpacity(opacity) }
+    fun setKeepScreenOnDuringOptimization(enabled: Boolean) = viewModelScope.launch { settingsRepository.setKeepScreenOnDuringOptimization(enabled) }
+    fun setScreenDimDelaySeconds(seconds: Int) = viewModelScope.launch { settingsRepository.setScreenDimDelaySeconds(seconds) }
     fun acceptTerms() = viewModelScope.launch { settingsRepository.setHasAcceptedTerms(true) }
 
     // ---- Groups & Schedules ("Agendar" tab) ----
@@ -474,6 +476,11 @@ class OptimizerViewModel(
         val group = scheduleRepository.getGroupById(groupId)
         if (group != null) ScheduleAlarmScheduler.scheduleGroup(getApplication(), group)
         if (enabled) ScheduleWorkScheduler.triggerImmediateScheduleCheck(getApplication())
+    }
+
+    fun clearScheduleHistory() = viewModelScope.launch {
+        DebugLog.log("clearScheduleHistory")
+        scheduleRepository.clearHistory()
     }
 
     class Factory(

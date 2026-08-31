@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.provider.DocumentsContract
 import android.provider.Settings
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -28,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -60,9 +62,21 @@ import com.otimizadordroid.ui.screens.SettingsScreen
 import com.otimizadordroid.ui.screens.TermsGateScreen
 import com.otimizadordroid.ui.theme.OtimizadorDroidTheme
 import com.otimizadordroid.viewmodel.OptimizerViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
+    // Bumped by onUserInteraction() below, on every touch/key event the Activity
+    // receives - regardless of what actually consumes it. Used as a LaunchedEffect key
+    // so the screen-dim feature can "wake up" (restore brightness) the moment the user
+    // touches the screen during an optimization, then restart its dim countdown.
+    val userInteractionTrigger = kotlinx.coroutines.flow.MutableStateFlow(0)
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        userInteractionTrigger.value++
+    }
 
     private var pendingNotificationCallback: (() -> Unit)? = null
     private val notificationPermissionLauncher =
@@ -221,13 +235,43 @@ private fun requestIgnoreBatteryOptimizations(context: Context) {
  * screen sleeps" issue that wireless-debugging users can run into.
  */
 private fun openShizukuBatterySettings(context: Context) {
+    val pkg = findInstalledShizukuPackage(context) ?: SHIZUKU_PACKAGE_CANDIDATES.first()
     runCatching {
         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-            data = Uri.parse("package:moe.shizuku.privileged.api")
+            data = Uri.parse("package:$pkg")
         }
         context.startActivity(intent)
     }
 }
+
+/**
+ * The actual Shizuku connection (see ShizukuManager, built on rikka.shizuku:api)
+ * already works with ANY compatible fork regardless of which app provides it - the
+ * binder/permission mechanism isn't tied to a specific package name. But a couple of
+ * UI actions (opening the manager app itself, opening its battery settings) DO need a
+ * real package name to point an Intent at, and different forks ship under different
+ * ones:
+ * - moe.shizuku.privileged.api: the original Shizuku, and Shizuku+'s "Drop-In" build
+ *   (which deliberately reuses this same name so it's a transparent swap)
+ * - af.shizuku.plus.api: Shizuku+'s own default (non-drop-in) package
+ * - com.hamondev.shevery: Shevery, a separate Compose-based fork
+ * Listed in this order because it's the most-to-least likely to be the one actually
+ * installed for a typical user.
+ */
+private val SHIZUKU_PACKAGE_CANDIDATES = listOf(
+    "moe.shizuku.privileged.api",
+    "af.shizuku.plus.api",
+    "com.hamondev.shevery"
+)
+
+/** Returns whichever of [SHIZUKU_PACKAGE_CANDIDATES] is actually installed on this
+ *  device, or null if none of them are (the user may still have a connection through
+ *  some other fork we don't know the package name of - this only affects the two UI
+ *  shortcuts above, never the actual pm compile functionality). */
+private fun findInstalledShizukuPackage(context: Context): String? =
+    SHIZUKU_PACKAGE_CANDIDATES.firstOrNull { pkg ->
+        runCatching { context.packageManager.getPackageInfo(pkg, 0) }.isSuccess
+    }
 
 private fun isIgnoringBatteryOptimizations(context: Context): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
@@ -273,6 +317,47 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
     val groups by viewModel.groups.collectAsState()
     val groupMemberships by viewModel.groupMemberships.collectAsState()
     val scheduleHistory by viewModel.scheduleHistory.collectAsState()
+
+    // Applies/removes FLAG_KEEP_SCREEN_ON based on the user's preference (Configurações)
+    // combined with whether an optimization batch is actually running right now - the
+    // flag only makes sense while something's actually happening, and must be cleared
+    // the moment it's not (otherwise the screen would just stay on forever afterward).
+    // This is an opt-in workaround for phones that stall/kill an optimization batch as
+    // soon as the screen locks even with battery optimization already exempted - most
+    // phones don't need it, since the foreground service + wake lock already keep the
+    // batch alive with the screen off.
+    // Fakes a "screen off" look during optimization without ever actually locking or
+    // sleeping the device - a real screen-off/lock would risk exactly the "batch stalls
+    // with the screen off" problem this whole feature exists to work around on some
+    // phones. FLAG_KEEP_SCREEN_ON stops Android from ever locking on its own; after the
+    // user's chosen delay, screenBrightness is dropped to 0f so it LOOKS fully off,
+    // while the device (and Shizuku's connection) stays awake the entire time. The
+    // touchscreen digitizer keeps working even at 0 brightness, so a tap still reaches
+    // onUserInteraction() (see MainActivity) and bumps userInteractionTrigger - that's
+    // a LaunchedEffect key here, so any tap restores full brightness immediately and
+    // restarts the dim countdown, exactly like a real screen would when woken up.
+    // LaunchedEffect's cancel-and-restart behavior on a key change means all of this
+    // cleanly reverses the moment isRunning flips false - a batch finishing during the
+    // delay window cancels the dimming outright, so it can never end up stuck dim/black
+    // after the optimization already ended.
+    val userInteractionTrigger by activity.userInteractionTrigger.collectAsState()
+    LaunchedEffect(settings.keepScreenOnDuringOptimization, uiState.isRunning, settings.screenDimDelaySeconds, userInteractionTrigger) {
+        if (settings.keepScreenOnDuringOptimization && uiState.isRunning) {
+            activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            activity.window.attributes = activity.window.attributes.apply {
+                screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            }
+            delay(settings.screenDimDelaySeconds * 1000L)
+            activity.window.attributes = activity.window.attributes.apply {
+                screenBrightness = 0f
+            }
+        } else {
+            activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            activity.window.attributes = activity.window.attributes.apply {
+                screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            }
+        }
+    }
     val debugLogEnabled by viewModel.debugLogEnabled.collectAsState()
     val isRefreshingApps by viewModel.isRefreshingApps.collectAsState()
     val lastAddedPackages by viewModel.lastAddedPackages.collectAsState()
@@ -430,6 +515,7 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
                             onRemoveFromGroup = viewModel::removeFromGroup,
                             onSetSchedule = viewModel::setGroupSchedule,
                             onSetScheduleEnabled = viewModel::setGroupScheduleEnabled,
+                            onClearHistory = viewModel::clearScheduleHistory,
                             hasExactAlarmPermission = hasExactAlarmPermission,
                             onRequestExactAlarmPermission = { ScheduleAlarmScheduler.requestExactAlarmPermission(context) }
                         )
@@ -442,7 +528,8 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
                             onRequestShizuku = viewModel::requestShizukuPermission,
                             onShizukuEnabledChange = viewModel::setShizukuEnabled,
                             onOpenShizukuApp = {
-                                val intent = context.packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")
+                                val pkg = findInstalledShizukuPackage(context) ?: "moe.shizuku.privileged.api"
+                                val intent = context.packageManager.getLaunchIntentForPackage(pkg)
                                 if (intent != null) context.startActivity(intent)
                             },
                             onOpenShizukuBattery = { openShizukuBatterySettings(context) },
@@ -472,6 +559,8 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
                                 }
                             },
                             onClearExportFolder = { viewModel.setExportFolder(null, null) },
+                            onKeepScreenOnChange = viewModel::setKeepScreenOnDuringOptimization,
+                            onScreenDimDelayChange = viewModel::setScreenDimDelaySeconds,
                             openDebugLogRequested = openDebugLogRequested,
                             onDebugLogRequestConsumed = { openDebugLogRequested = false }
                         )

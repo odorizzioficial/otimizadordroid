@@ -5,5 +5,5 @@ package com.otimizadordroid
  * screen so the user can always tell which build they're running.
  */
 object AppInfo {
-    const val VERSION = "1.3"
+    const val VERSION = "2.1"
 }
