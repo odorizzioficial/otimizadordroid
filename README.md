@@ -1,84 +1,102 @@
+<img width="1672" height="941" alt="By Odorizzi" src="https://github.com/user-attachments/assets/c56c4dd9-49d8-44c8-b174-28b7b29fd66e" />
+
 # OtimizadorDroid
+
+![Demonstração do OtimizadorDroid](docs/demo.png)
 
 App Android nativo (Kotlin + Jetpack Compose) que otimiza o desempenho dos seus apps
 recompilando-os via ART (`pm compile`), usando o **Shizuku** para permissões
-privilegiadas sem precisar de root no aparelho. Todo o estado fica salvo localmente
-(Room/SQLite) — o app não tem servidor, não pede permissão de internet e não coleta
-nem envia nenhum dado seu para fora do aparelho.
+privilegiadas sem precisar de root no aparelho. Você escolhe quais apps otimizar, com
+qual intensidade, e pode deixar tudo rodando sozinho em horários programados. Todo o
+estado fica salvo localmente (Room/SQLite) — sem servidor, sem coleta de dados.
 
-## Funcionalidades
+## ⚡ Otimização
 
-- **Otimização manual** — escolha entre modo Rápido (`speed-profile`, guiado pelo uso
-  real do app) ou Completo (`speed`, recompilação AOT total).
-- **Agendamento automático** — crie grupos de apps (com o nome que você quiser) e
-  programe horários exatos (hora, minuto e até segundos) para eles se otimizarem
-  sozinhos, mesmo com o app fechado. Roda via alarme exato (`AlarmManager`), não
-  depende do app estar aberto.
-- **Histórico de execuções** — veja quais agendamentos rodaram, quando, e se deu tudo
-  certo ou algum app deu erro.
-- **Apps Restritos** — exclua apps específicos da otimização, individualmente ou em
-  lote, com um gesto de arrastar.
-- **10 idiomas**: Português (Brasil e Portugal), Inglês, Espanhol, Romeno, Francês,
-  Chinês, Japonês, Coreano e Hindi.
-- **Log de depuração exportável** — grava as ações do app e informações do aparelho
-  (marca, modelo, versão do Android) para ajudar a diagnosticar problemas específicos
-  de um dispositivo.
-- Interface "Liquid Glass" com opacidade ajustável, tema claro/escuro.
+- **Rápida** (`speed-profile`) — modo padrão do ART, guiado pelo uso real do app.
+- **Completa** (`speed`) — recompilação AOT completa e agressiva.
+- **Extrema** (`everything`) — o filtro mais agressivo do ART, recompila literalmente
+  tudo, sem exceções, para o máximo de desempenho possível.
 
-## Como abrir e compilar
+## 📅 Agendamento automático
 
-1. Clone este repositório e abra a pasta no **Android Studio** (recomendado: a versão
-   mais recente estável).
-2. Deixe o Gradle sincronizar (baixa o wrapper e as dependências — precisa de internet).
-   Se aparecer erro de **"Incompatible Gradle JVM version"**, troque o JDK do projeto
-   para a versão **17 ou 21** em *File > Settings > Build, Execution, Deployment >
-   Build Tools > Gradle* (o JDK 25, se vier selecionado por padrão, não funciona).
-3. `minSdk 26` (Android 8.0+), `targetSdk/compileSdk 34`. Use um **aparelho físico**
-   — o Shizuku não funciona bem em todos os emuladores.
-4. Instale o app **[Shizuku](https://github.com/RikkaApps/Shizuku)** no aparelho e
-   inicie o serviço dele (via depuração sem fio/ADB, ou root, dependendo do que seu
-   aparelho suporta).
-5. Rode o OtimizadorDroid. Na primeira abertura, aceite os Termos, conceda a permissão
-   de notificação e, se possível, libere a otimização de bateria (evita que o sistema
-   mate o app durante uma otimização longa com a tela apagada).
-6. Nas Configurações ou na Início, toque em "Conceder acesso via Shizuku" para
-   autorizar.
+- Crie grupos de apps com o nome que você quiser e programe horários exatos (hora,
+  minuto e até segundos) para eles se otimizarem sozinhos, mesmo com o app fechado.
+- Roda via alarme exato (`AlarmManager`), não depende do app estar aberto.
+- Histórico de execuções mostrando o que rodou, quando, e se deu tudo certo.
 
-## Sobre os modos de compilação
+## 🚫 Apps Restritos
 
-- **`speed-profile`** (Otimização Rápida): modo padrão do ART, guiado por perfil de
-  uso real — mais rápido de gerar, é o que o próprio Android já faz sozinho em segundo
-  plano normalmente.
-- **`speed`** (Otimização Completa): compilação AOT completa e agressiva, recompila o
-  app inteiro de uma vez. Demora mais, mas maximiza o desempenho.
+Exclua apps específicos da otimização, individualmente ou em lote, com um gesto de
+arrastar.
 
-Ambos são comandos reais e documentados do Android (`pm compile`) — não é preciso
-root, só o nível de acesso que o Shizuku concede (equivalente a uma sessão `adb shell`).
+## 💡 Manter tela ligada durante a otimização
 
-## Limitação conhecida: agendamento + depuração sem fio
+Recurso opcional para aparelhos que travam a otimização quando a tela bloqueia
+sozinha. O aparelho nunca dorme profundamente enquanto otimiza; depois de um tempo
+que você escolhe, a tela escurece para economizar bateria, e volta ao tocar nela.
 
-Se você ativa o Shizuku por **depuração sem fio** (em vez de root ou cabo USB), a
-conexão pode cair quando o celular entra em sono profundo com a tela apagada — isso é
-uma limitação do próprio Shizuku/Android, documentada pela comunidade, e está fora do
-controle deste app. O OtimizadorDroid já lida com isso da melhor forma possível: avisa
-você com uma notificação quando um agendamento falha por esse motivo, e tenta de novo
-automaticamente. Com root ou cabo USB conectado, esse problema não acontece.
+## 🌍 10 idiomas
 
-## Privacidade
+Português (Brasil e Portugal), Inglês, Espanhol, Romeno, Francês, Chinês, Japonês,
+Coreano e Hindi.
+
+## 🐛 Log de depuração
+
+Log exportável com as ações do app e informações do aparelho (marca, modelo, versão
+do Android), útil para diagnosticar problemas específicos de um dispositivo.
+
+## 🎨 Interface
+
+Design "Liquid Glass" com opacidade ajustável, tema claro/escuro.
+
+## 📱 Compatibilidade
+
+- Android 8.0 (API 26) ou superior.
+- Compatível com **Shizuku**, **Shizuku+** (Drop-In ou padrão) e **Shevery**.
+
+## ⚠️ Aviso para usuários Xiaomi / MIUI / HyperOS
+
+Se ao tentar iniciar o Shizuku aparecer uma mensagem dizendo que o fabricante do
+celular impõe restrições ao uso dele, **isso não é um bug do OtimizadorDroid** — é uma
+limitação conhecida da própria Xiaomi, documentada pela comunidade do Shizuku. A
+Xiaomi bloqueia certas permissões privilegiadas via ADB por padrão. Para resolver:
+
+1. Em *Configurações > Sobre o telefone*, toque 7 vezes em "Versão da MIUI" (ou
+   "Versão do HyperOS") para ativar as Opções de Desenvolvedor, se ainda não
+   estiverem ativas.
+2. Em *Opções de Desenvolvedor*, ative **"Depuração USB (Configurações de
+   segurança)"** — não confundir com a "Depuração USB" comum, é uma opção separada.
+3. Essa opção geralmente exige estar logado em uma conta Mi no aparelho, e em alguns
+   casos pode levar até 7 dias para ser liberada pela própria Xiaomi (varia por região
+   e versão do sistema).
+4. Depois de ativada, tente iniciar o Shizuku novamente.
+
+Testado e confirmado no Xiaomi POCO X6 Pro por um usuário da comunidade — o mesmo
+princípio deve valer para outros aparelhos Xiaomi/Redmi/POCO com MIUI ou HyperOS.
+
+Outra limitação conhecida: se você ativa o Shizuku por **depuração sem fio** (em vez
+de root ou cabo USB), a conexão pode cair quando o celular entra em sono profundo com
+a tela apagada — isso é uma limitação do próprio Shizuku/Android, fora do controle
+deste app. O OtimizadorDroid avisa você com uma notificação quando um agendamento
+falha por esse motivo, e tenta de novo automaticamente. Com root ou cabo USB
+conectado, esse problema não acontece.
+
+## 🔒 Privacidade
 
 Sem servidor, sem coleta de dados, sem anúncios, sem SDKs de analytics. Veja o texto
 completo da Política de Privacidade dentro do próprio app (Configurações > Sobre >
 Política de Privacidade).
 
-## Créditos
+## 🙏 Créditos
 
-Este app depende do [Shizuku](https://github.com/RikkaApps/Shizuku),
-criado por [RikkaW](https://github.com/RikkaW) e mantido pela
-[RikkaApps](https://github.com/RikkaApps). É o Shizuku que permite ao
-OtimizadorDroid executar comandos privilegiados (`pm compile`) sem root.
-Licenciado sob Apache License 2.0.
+Este app depende do [Shizuku](https://github.com/RikkaApps/Shizuku), criado por
+[RikkaW](https://github.com/RikkaW) e mantido pela [RikkaApps](https://github.com/RikkaApps),
+e é compatível com os forks [Shizuku+](https://github.com/thejaustin/ShizukuPlus) e
+[Shevery](https://github.com/HmnDev-Tech/shevery). É o Shizuku (ou um de seus forks
+compatíveis) que permite ao OtimizadorDroid executar comandos privilegiados
+(`pm compile`) sem root. Shizuku é licenciado sob Apache License 2.0.
 
-O OtimizadorDroid não é afiliado ao projeto Shizuku nem endossado por ele.
+O OtimizadorDroid não é afiliado a nenhum desses projetos nem endossado por eles.
 
 ## Licença
 
