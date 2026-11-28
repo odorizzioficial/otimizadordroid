@@ -86,7 +86,7 @@ Design "Liquid Glass" com opacidade ajustável, tema claro/escuro.
 ## 📱 Compatibilidade
 
 - Android 8.0 (API 26) ou superior.
-- Compatível com **Shizuku**, **Shizuku+** (Drop-In ou padrão) e **Shevery**.
+- Compatível com o **Shizuku** e com todos os forks.
 
 ## ⚠️ Aviso para usuários Xiaomi / MIUI / HyperOS
 
@@ -126,15 +126,9 @@ Política de Privacidade).
 
 Este app depende do [Shizuku](https://github.com/RikkaApps/Shizuku), criado por
 [RikkaW](https://github.com/RikkaW) e mantido pela [RikkaApps](https://github.com/RikkaApps),
-e é compatível com os forks [Shizuku+](https://github.com/thejaustin/ShizukuPlus) e
-[Shevery](https://github.com/HmnDev-Tech/shevery). É o Shizuku (ou um de seus forks
+e é compatível com todos os forks. É o Shizuku (ou um de seus forks
 compatíveis) que permite ao OtimizadorDroid executar comandos privilegiados
 (`pm compile`) sem root. Shizuku é licenciado sob Apache License 2.0.
-
-A lista de classificação de apps do sistema vem do
-[Universal Android Debloater Next Generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation)
-(GPL-3.0) e do [App Manager](https://github.com/MuntashirAkon/AppManager) (GPL-3.0 / Apache-2.0);
-a interface foi inspirada no [Canta](https://github.com/samolego/Canta).
 
 O OtimizadorDroid não é afiliado a nenhum desses projetos nem endossado por eles.
 
