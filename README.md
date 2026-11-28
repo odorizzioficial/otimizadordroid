@@ -1,6 +1,6 @@
 # OtimizadorDroid
 
-![Demonstração do OtimizadorDroid](docs/demo.png)
+<img width="1671" height="941" alt="OtimizadorDroid_ Performance Android em Neon" src="https://github.com/user-attachments/assets/c6576a1d-47d6-4564-9e57-649d1f7d2132" />
 
 App Android nativo (Kotlin + Jetpack Compose) que otimiza o desempenho dos seus apps
 recompilando-os via ART (`pm compile`), usando o **Shizuku** para permissões
