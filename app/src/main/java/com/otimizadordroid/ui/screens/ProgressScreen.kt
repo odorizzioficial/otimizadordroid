@@ -398,7 +398,7 @@ private fun MainOptimizeScreen(
 
         val displayedApps = remember(state.apps, searchQuery) {
             if (searchQuery.isBlank()) state.apps
-            else state.apps.filter { it.appName.contains(searchQuery, ignoreCase = true) }
+            else state.apps.filter { it.appName.contains(searchQuery.trim(), ignoreCase = true) }
         }
 
         // Auto-scrolls to the first newly-added app so the user sees the green
@@ -508,7 +508,7 @@ private fun AddAppDialog(apps: List<AppEntity>, strings: Strings, onConfirm: (Se
     var query by remember { mutableStateOf("") }
     var picked by remember { mutableStateOf(setOf<String>()) }
     val filtered = remember(apps, query) {
-        if (query.isBlank()) apps else apps.filter { it.appName.contains(query, ignoreCase = true) }
+        if (query.isBlank()) apps else apps.filter { it.appName.contains(query.trim(), ignoreCase = true) }
     }
 
     AlertDialog(

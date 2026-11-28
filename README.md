@@ -1,6 +1,6 @@
-<img width="1672" height="941" alt="By Odorizzi" src="https://github.com/user-attachments/assets/c56c4dd9-49d8-44c8-b174-28b7b29fd66e" />
-
 # OtimizadorDroid
+
+![Demonstração do OtimizadorDroid](docs/demo.png)
 
 App Android nativo (Kotlin + Jetpack Compose) que otimiza o desempenho dos seus apps
 recompilando-os via ART (`pm compile`), usando o **Shizuku** para permissões
@@ -14,6 +14,42 @@ estado fica salvo localmente (Room/SQLite) — sem servidor, sem coleta de dados
 - **Completa** (`speed`) — recompilação AOT completa e agressiva.
 - **Extrema** (`everything`) — o filtro mais agressivo do ART, recompila literalmente
   tudo, sem exceções, para o máximo de desempenho possível.
+
+## 🚀 Modo Desempenho
+
+Ajustes avançados de sistema, tudo via Shizuku (sem root):
+
+- **Renderização Gráfica** — alterna o backend gráfico (HWUI) entre automático,
+  OpenGL e Vulkan, com botão **Testar** que lê `getprop debug.hwui.renderer`.
+- **Taxa de Atualização** — limita a tela a 60Hz para economizar bateria ou eleva ao
+  máximo suportado pelo aparelho para a maior suavidade.
+- **Modo API Gráfica** por aplicativo (padrão, nativo, ANGLE, Vulkan).
+- **Limpar Memória** — lista os apps seus abertos em segundo plano e fecha/força a parada de todos.
+- **Limpar Cache** — apaga o cache de todos os apps de uma vez e mostra o espaço liberado.
+- **Atalhos no Quick Settings** — segure *Renderização Gráfica* ou *Limpar Memória* para adicionar o atalho ao painel.
+- **Modo de emergência** — ao reiniciar o celular, renderização e API gráfica voltam ao normal.
+
+## 🧹 Desinstalar Apps do Sistema
+
+Remove bloatware pré-instalado, com cada app colorido por nível de risco —
+**Recomendado**, **Avançado**, **Cuidado** e **Arriscado** — e uma trava de
+confirmação extra para a categoria Arriscado. Tudo que for removido fica guardado em
+**Restaurar backup** para restaurar com um toque a qualquer momento. A classificação dos
+apps usa as listas públicas do UAD-ng e do App Manager, a mesma base do Canta.
+
+## 🔄 Atualização
+
+Em Configurações > Atualização o app consulta o último release do GitHub, baixa o APK e
+instala (silencioso com o Shizuku ativo). Pode atualizar sozinho ao abrir o app.
+
+## 📐 DPI
+
+Muda a densidade da tela do celular todo ou por app, com contagem regressiva para voltar
+se a tela ficar ilegível.
+
+## 🐕 Modo cão do Shizuku
+
+Nas configurações, vigia a conexão com o Shizuku e a refaz sozinho quando cair.
 
 ## 📅 Agendamento automático
 
@@ -81,7 +117,8 @@ conectado, esse problema não acontece.
 
 ## 🔒 Privacidade
 
-Sem servidor, sem coleta de dados, sem anúncios, sem SDKs de analytics. Veja o texto
+Sem servidor, sem coleta de dados, sem anúncios, sem SDKs de analytics. A internet é usada
+apenas para procurar e baixar atualizações no GitHub. Veja o texto
 completo da Política de Privacidade dentro do próprio app (Configurações > Sobre >
 Política de Privacidade).
 
@@ -93,6 +130,11 @@ e é compatível com os forks [Shizuku+](https://github.com/thejaustin/ShizukuPl
 [Shevery](https://github.com/HmnDev-Tech/shevery). É o Shizuku (ou um de seus forks
 compatíveis) que permite ao OtimizadorDroid executar comandos privilegiados
 (`pm compile`) sem root. Shizuku é licenciado sob Apache License 2.0.
+
+A lista de classificação de apps do sistema vem do
+[Universal Android Debloater Next Generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation)
+(GPL-3.0) e do [App Manager](https://github.com/MuntashirAkon/AppManager) (GPL-3.0 / Apache-2.0);
+a interface foi inspirada no [Canta](https://github.com/samolego/Canta).
 
 O OtimizadorDroid não é afiliado a nenhum desses projetos nem endossado por eles.
 

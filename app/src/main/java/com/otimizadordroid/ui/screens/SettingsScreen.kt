@@ -33,14 +33,17 @@ import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.SmartDisplay
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -51,7 +54,9 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -71,7 +76,7 @@ import com.otimizadordroid.ui.components.GlassCard
 import com.otimizadordroid.ui.i18n.LocalStrings
 import com.otimizadordroid.ui.i18n.Strings
 
-private enum class SettingsSection { MAIN, LANGUAGE, APPEARANCE, ABOUT, DEBUG_LOG, SCREEN_ON }
+private enum class SettingsSection { MAIN, LANGUAGE, APPEARANCE, ABOUT, DEBUG_LOG, SCREEN_ON, UPDATE }
 
 @OptIn(ExperimentalAnimationApi::class)
 @Composable
@@ -84,6 +89,8 @@ fun SettingsScreen(
     onShizukuEnabledChange: (Boolean) -> Unit,
     onOpenShizukuApp: () -> Unit,
     onOpenShizukuBattery: () -> Unit,
+    onShizukuDogModeChange: (Boolean) -> Unit,
+    onAutoUpdateChange: (Boolean) -> Unit,
     onDarkModeChange: (Boolean) -> Unit,
     onLanguageChange: (String) -> Unit,
     onLiquidGlassEffectsChange: (Boolean) -> Unit,
@@ -154,12 +161,15 @@ fun SettingsScreen(
                 onShizukuEnabledChange = onShizukuEnabledChange,
                 onOpenShizukuApp = onOpenShizukuApp,
                 onOpenShizukuBattery = onOpenShizukuBattery,
+                dogMode = settings.shizukuDogMode,
+                onDogModeChange = onShizukuDogModeChange,
                 onRequestBattery = { showBatteryExplanationDialog = true },
                 onOpenScreenOn = { section = SettingsSection.SCREEN_ON },
                 onOpenLanguage = { section = SettingsSection.LANGUAGE },
                 onOpenAppearance = { section = SettingsSection.APPEARANCE },
                 onOpenAbout = { section = SettingsSection.ABOUT },
-                onOpenDebugLog = { section = SettingsSection.DEBUG_LOG }
+                onOpenDebugLog = { section = SettingsSection.DEBUG_LOG },
+                onOpenUpdate = { section = SettingsSection.UPDATE }
             )
 
             SettingsSection.LANGUAGE -> SubScreenScaffold(title = strings.languageSection, strings = strings, onBack = { section = SettingsSection.MAIN }) {
@@ -228,6 +238,8 @@ fun SettingsScreen(
                 AboutRow(icon = Icons.Filled.Bolt, iconColor = Color(0xFFFF9800), title = strings.modeSpeedNormalTitle, description = strings.aboutSpeedNormalDesc)
                 AboutRow(icon = Icons.Filled.RocketLaunch, iconColor = Color(0xFFB57EDC), title = strings.modeSpeedCompleteTitle, description = strings.aboutSpeedCompleteDesc)
                 AboutRow(icon = Icons.Filled.Whatshot, iconColor = Color(0xFFE74C3C), title = strings.modeExtremeTitle, description = strings.aboutExtremeDesc)
+                AboutRow(icon = Icons.Filled.Speed, iconColor = Color(0xFF00E5FF), title = strings.performanceTitle, description = strings.aboutPerformanceDesc)
+                AboutRow(icon = Icons.Filled.DeleteSweep, iconColor = Color(0xFFE74C3C), title = strings.debloatTitle, description = strings.aboutDebloatDesc)
                 BorderedRow(text = strings.appVersionLabel, trailingText = AppInfo.VERSION)
                 Spacer(Modifier.height(4.dp))
                 InfoDocButton(text = strings.shizukuInfoSection, onClick = { showDialog = InfoDoc.SHIZUKU })
@@ -287,6 +299,10 @@ fun SettingsScreen(
                 }
             }
 
+            SettingsSection.UPDATE -> SubScreenScaffold(title = strings.updateMenuTitle, strings = strings, onBack = { section = SettingsSection.MAIN }) {
+                UpdateSection(strings = strings, autoUpdate = settings.autoUpdate, onAutoUpdateChange = onAutoUpdateChange)
+            }
+
             SettingsSection.SCREEN_ON -> SubScreenScaffold(title = strings.keepScreenOnToggle, strings = strings, onBack = { section = SettingsSection.MAIN }) {
                 ToggleRow(
                     title = strings.keepScreenOnToggle,
@@ -335,7 +351,7 @@ fun SettingsScreen(
     showDialog?.let { doc ->
         val (title, body) = when (doc) {
             InfoDoc.SHIZUKU -> strings.shizukuInfoSection to strings.shizukuInfoBody
-            InfoDoc.TERMS -> strings.termsSection to strings.termsBody
+            InfoDoc.TERMS -> strings.termsSection to (strings.termsBody + strings.termsPerformanceDebloatAddendum)
             InfoDoc.PRIVACY -> strings.privacySection to strings.privacyBody
             InfoDoc.DATA_SAFETY -> strings.dataSafetySection to strings.dataSafetyBody
         }
@@ -362,12 +378,15 @@ private fun MainSettingsMenu(
     onShizukuEnabledChange: (Boolean) -> Unit,
     onOpenShizukuApp: () -> Unit,
     onOpenShizukuBattery: () -> Unit,
+    dogMode: Boolean,
+    onDogModeChange: (Boolean) -> Unit,
     onRequestBattery: () -> Unit,
     onOpenScreenOn: () -> Unit,
     onOpenLanguage: () -> Unit,
     onOpenAppearance: () -> Unit,
     onOpenAbout: () -> Unit,
-    onOpenDebugLog: () -> Unit
+    onOpenDebugLog: () -> Unit,
+    onOpenUpdate: () -> Unit
 ) {
     val scheme = MaterialTheme.colorScheme
     Column(
@@ -389,54 +408,63 @@ private fun MainSettingsMenu(
         }
 
         SectionCard(icon = Icons.Filled.Android, title = strings.systemIntegration) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(scheme.surfaceContainer.copy(alpha = 0.6f))
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(text = strings.shizukuStatus, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = strings.shizukuStatusDesc,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = scheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    ShizukuStatusIndicator(state = shizukuState, strings = strings)
-                    if (shizukuState == ShizukuState.AUTHORIZED || shizukuState == ShizukuState.DISABLED) {
-                        Spacer(Modifier.height(6.dp))
-                        Text(
-                            text = strings.manageInShizukuApp,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = scheme.primary,
-                            modifier = Modifier.clickable { onOpenShizukuApp() }
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = strings.shizukuBatteryButton,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = scheme.primary,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.clickable { onOpenShizukuBattery() }
-                        )
-                        Text(
-                            text = strings.shizukuBatteryDesc,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = scheme.onSurfaceVariant
-                        )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(scheme.surfaceContainer.copy(alpha = 0.6f))
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(text = strings.shizukuStatus, style = MaterialTheme.typography.titleSmall, color = scheme.onSurface)
+                            ShizukuStatusIndicator(state = shizukuState, strings = strings)
+                        }
+                        if (shizukuState == ShizukuState.AUTHORIZED || shizukuState == ShizukuState.DISABLED) {
+                            Text(
+                                text = strings.manageInShizukuApp,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = scheme.primary,
+                                maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                modifier = Modifier.clickable { onOpenShizukuApp() }.padding(top = 2.dp)
+                            )
+                            Text(
+                                text = strings.shizukuBatteryButton,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = scheme.primary,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                modifier = Modifier.clickable { onOpenShizukuBattery() }.padding(top = 2.dp)
+                            )
+                        }
                     }
+                    Spacer(Modifier.width(8.dp))
+                    ShizukuToggle(
+                        state = shizukuState,
+                        onEnabledChange = onShizukuEnabledChange,
+                        onNeedsInstall = onRequestShizuku
+                    )
                 }
-                Spacer(Modifier.width(12.dp))
-                ShizukuToggle(
-                    state = shizukuState,
-                    onEnabledChange = onShizukuEnabledChange,
-                    onNeedsInstall = onRequestShizuku
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(scheme.surfaceContainer.copy(alpha = 0.6f))
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                        Text(text = strings.shizukuDogTitle, style = MaterialTheme.typography.titleSmall, color = scheme.onSurface)
+                        Text(text = strings.shizukuDogDesc, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+                    }
+                    Switch(checked = dogMode, onCheckedChange = onDogModeChange)
+                }
             }
         }
 
@@ -472,6 +500,7 @@ private fun MainSettingsMenu(
             MenuRow(icon = Icons.Filled.Language, title = strings.languageSection, subtitle = strings.languageMenuDesc, iconColor = Color(0xFF4A90E2), onClick = onOpenLanguage)
             MenuRow(icon = Icons.Filled.Palette, title = strings.appearance, subtitle = strings.appearanceMenuDesc, iconColor = Color(0xFFB57EDC), onClick = onOpenAppearance)
             MenuRow(icon = Icons.Filled.BugReport, title = strings.debugLogSection, subtitle = strings.debugLogMenuDesc, iconColor = Color(0xFFFF9800), onClick = onOpenDebugLog)
+            MenuRow(icon = Icons.Filled.SystemUpdate, title = strings.updateMenuTitle, subtitle = strings.updateMenuDesc, iconColor = Color(0xFF00BCD4), onClick = onOpenUpdate)
             MenuRow(icon = Icons.Filled.Info, title = strings.aboutSection, subtitle = strings.aboutMenuDesc, iconColor = Color(0xFF2ECC71), onClick = onOpenAbout)
         }
 
@@ -826,4 +855,110 @@ private fun LanguageOption(label: String, code: String, selected: String, onSele
             Icon(imageVector = Icons.Filled.CheckCircle, contentDescription = "Selecionado", tint = scheme.primary)
         }
     }
+}
+
+
+@Composable
+private fun UpdateSection(strings: Strings, autoUpdate: Boolean, onAutoUpdateChange: (Boolean) -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val ui by com.otimizadordroid.update.UpdateManager.state.collectAsState()
+    val installed = com.otimizadordroid.update.UpdateManager.installedVersion(context)
+    var installJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+
+    BorderedRow(text = strings.updateInstalledLabel, trailingText = installed)
+    var showNews by remember { mutableStateOf(false) }
+    if (showNews) WhatsNewDialog(strings = strings, onDismiss = { showNews = false })
+    androidx.compose.material3.OutlinedButton(onClick = { showNews = true }, modifier = Modifier.fillMaxWidth()) {
+        Text(strings.whatsNewButton)
+    }
+
+    val u = ui
+    val message: String? = when (u) {
+        is com.otimizadordroid.update.UpdateUi.Idle -> null
+        is com.otimizadordroid.update.UpdateUi.Checking -> strings.updateChecking
+        is com.otimizadordroid.update.UpdateUi.UpToDate -> strings.updateUpToDate
+        is com.otimizadordroid.update.UpdateUi.Available -> strings.updateAvailableMsg.replace("{v}", u.info.version)
+        is com.otimizadordroid.update.UpdateUi.Downloading -> {
+            val pct = if (u.total > 0) " " + (u.downloaded * 100 / u.total) + "%" else ""
+            strings.updateDownloading + pct
+        }
+        is com.otimizadordroid.update.UpdateUi.Installing -> strings.updateInstalling
+        is com.otimizadordroid.update.UpdateUi.AwaitingConfirmation -> strings.updateAwaiting
+        is com.otimizadordroid.update.UpdateUi.CheckFailed -> when (u.error) {
+            com.otimizadordroid.update.UpdateError.NETWORK -> strings.updateErrNetwork
+            com.otimizadordroid.update.UpdateError.RATE_LIMIT -> strings.updateErrRate
+            com.otimizadordroid.update.UpdateError.NO_RELEASE -> strings.updateErrNoRelease
+            com.otimizadordroid.update.UpdateError.INVALID -> strings.updateErrInvalid
+        }
+        is com.otimizadordroid.update.UpdateUi.InstallFailed -> when (u.kind) {
+            com.otimizadordroid.update.InstallFailure.NETWORK -> strings.updateErrNetwork
+            com.otimizadordroid.update.InstallFailure.STORAGE -> strings.updateErrStorage
+            com.otimizadordroid.update.InstallFailure.SIGNATURE -> strings.updateErrSignature
+            com.otimizadordroid.update.InstallFailure.BLOCKED -> strings.updateErrBlocked
+            com.otimizadordroid.update.InstallFailure.NO_APK -> strings.updateErrNoApk
+            com.otimizadordroid.update.InstallFailure.OTHER -> strings.updateErrOther + (if (u.detail.isNotBlank()) " (" + u.detail + ")" else "")
+        }
+    }
+    if (message != null) {
+        val isError = u is com.otimizadordroid.update.UpdateUi.CheckFailed || u is com.otimizadordroid.update.UpdateUi.InstallFailed
+        Text(message, style = MaterialTheme.typography.bodyMedium, color = if (isError) scheme.error else scheme.onSurface, fontWeight = FontWeight.SemiBold)
+    }
+    if (u is com.otimizadordroid.update.UpdateUi.Downloading && u.total > 0) {
+        androidx.compose.material3.LinearProgressIndicator(progress = { u.downloaded.toFloat() / u.total }, modifier = Modifier.fillMaxWidth())
+    }
+    val info = when (u) {
+        is com.otimizadordroid.update.UpdateUi.Available -> u.info
+        is com.otimizadordroid.update.UpdateUi.InstallFailed -> u.info
+        else -> null
+    }
+    if (info != null && info.notes.isNotBlank()) {
+        Text(strings.updateNotesLabel, style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant)
+        Text(info.notes.take(600), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+    }
+
+    val busy = u is com.otimizadordroid.update.UpdateUi.Checking || u is com.otimizadordroid.update.UpdateUi.Downloading ||
+        u is com.otimizadordroid.update.UpdateUi.Installing || u is com.otimizadordroid.update.UpdateUi.AwaitingConfirmation
+    if (info != null && !busy) {
+        androidx.compose.material3.Button(
+            onClick = { installJob = scope.launch { com.otimizadordroid.update.UpdateManager.install(context, info) } },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(strings.updateNowButton) }
+        val shizukuOk = com.otimizadordroid.shizuku.ShizukuManager.state.value == ShizukuState.AUTHORIZED
+        if (!shizukuOk && !com.otimizadordroid.update.UpdateManager.canInstallPackages(context)) {
+            TextButton(onClick = {
+                runCatching {
+                    context.startActivity(
+                        android.content.Intent(
+                            android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            android.net.Uri.parse("package:" + context.packageName)
+                        ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                }
+            }) { Text(strings.updateAllowInstall) }
+        }
+    }
+    if (u is com.otimizadordroid.update.UpdateUi.AwaitingConfirmation && !u.shown) {
+        androidx.compose.material3.Button(
+            onClick = { com.otimizadordroid.update.UpdateManager.resumeConfirmation(context) },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(strings.updateContinue) }
+    }
+    if (!busy) {
+        androidx.compose.material3.OutlinedButton(
+            onClick = { scope.launch { com.otimizadordroid.update.UpdateManager.check(context) } },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(strings.updateCheckButton) }
+    }
+    ToggleRow(title = strings.updateAutoTitle, checked = autoUpdate, onCheckedChange = onAutoUpdateChange)
+    Text(strings.updateAutoDesc, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+    TextButton(onClick = {
+        runCatching {
+            context.startActivity(
+                android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(com.otimizadordroid.update.UpdateManager.RELEASES_URL))
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }) { Text(strings.updateOpenPage) }
 }

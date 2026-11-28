@@ -27,6 +27,7 @@ data class AppSettings(
     // Shown once, right after install, on the very first launch - gates the rest of
     // the app until the user taps OK acknowledging the responsibility/risk terms.
     val hasAcceptedTerms: Boolean = false,
+    val whatsNewSeen: String = "",
     // null = export logs to the default Downloads location. Non-null = a persisted
     // SAF tree URI (as a string) the user picked instead - see LogExporter.
     val exportFolderUri: String? = null,
@@ -39,7 +40,22 @@ data class AppSettings(
     // the screen to black (see MainActivity) - the device stays fully awake the whole
     // time (no lock, no deep sleep), this only fakes the visual "screen off" look to
     // save battery instead of leaving it lit and bright the entire batch.
-    val screenDimDelaySeconds: Int = 3
+    val screenDimDelaySeconds: Int = 3,
+    // Off by default - "Desinstalar Apps do Sistema" gates its Arriscado (red) tier
+    // behind a one-time warning dialog the user must explicitly accept before this
+    // flips true. Once true, risky removals still ask for a quick per-app
+    // confirmation, but skip the full warning text every time - a remembered "I
+    // understand the risk" rather than a one-shot gate.
+    val riskyDebloatUnlocked: Boolean = false,
+    // Shown once, before the terms: the screen listing every permission the app can use.
+    val hasSeenPermissionsGate: Boolean = false,
+    // "Modo cão": serviço em primeiro plano que religa o Shizuku sozinho quando a conexão cai.
+    val shizukuDogMode: Boolean = true,
+    // Atualiza sozinho quando há versão nova no GitHub (ver update/UpdateManager).
+    val autoUpdate: Boolean = true,
+    // False only for the very first emission, before DataStore has been read - lets the
+    // UI hold off on onboarding screens instead of flashing them for a frame.
+    val loaded: Boolean = false
 )
 
 class SettingsRepository(private val context: Context) {
@@ -52,10 +68,15 @@ class SettingsRepository(private val context: Context) {
         val LIQUID_GLASS_EFFECTS = booleanPreferencesKey("liquid_glass_effects")
         val GLASS_OPACITY = floatPreferencesKey("glass_opacity")
         val HAS_ACCEPTED_TERMS = booleanPreferencesKey("has_accepted_terms")
+        val WHATS_NEW_SEEN = stringPreferencesKey("whats_new_seen")
         val EXPORT_FOLDER_URI = stringPreferencesKey("export_folder_uri")
         val EXPORT_FOLDER_NAME = stringPreferencesKey("export_folder_name")
         val KEEP_SCREEN_ON = booleanPreferencesKey("keep_screen_on_during_optimization")
         val SCREEN_DIM_DELAY_SECONDS = androidx.datastore.preferences.core.intPreferencesKey("screen_dim_delay_seconds")
+        val RISKY_DEBLOAT_UNLOCKED = booleanPreferencesKey("risky_debloat_unlocked")
+        val HAS_SEEN_PERMISSIONS_GATE = booleanPreferencesKey("has_seen_permissions_gate")
+        val SHIZUKU_DOG_MODE = booleanPreferencesKey("shizuku_dog_mode")
+        val AUTO_UPDATE = booleanPreferencesKey("auto_update")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { prefs ->
@@ -67,10 +88,16 @@ class SettingsRepository(private val context: Context) {
             liquidGlassEffects = prefs[Keys.LIQUID_GLASS_EFFECTS] ?: true,
             glassOpacity = prefs[Keys.GLASS_OPACITY] ?: 0.35f,
             hasAcceptedTerms = prefs[Keys.HAS_ACCEPTED_TERMS] ?: false,
+            whatsNewSeen = prefs[Keys.WHATS_NEW_SEEN] ?: "",
             exportFolderUri = prefs[Keys.EXPORT_FOLDER_URI],
             exportFolderName = prefs[Keys.EXPORT_FOLDER_NAME],
             keepScreenOnDuringOptimization = prefs[Keys.KEEP_SCREEN_ON] ?: false,
-            screenDimDelaySeconds = prefs[Keys.SCREEN_DIM_DELAY_SECONDS] ?: 3
+            screenDimDelaySeconds = prefs[Keys.SCREEN_DIM_DELAY_SECONDS] ?: 3,
+            riskyDebloatUnlocked = prefs[Keys.RISKY_DEBLOAT_UNLOCKED] ?: false,
+            hasSeenPermissionsGate = prefs[Keys.HAS_SEEN_PERMISSIONS_GATE] ?: false,
+            shizukuDogMode = prefs[Keys.SHIZUKU_DOG_MODE] ?: true,
+            autoUpdate = prefs[Keys.AUTO_UPDATE] ?: true,
+            loaded = true
         )
     }
 
@@ -102,6 +129,22 @@ class SettingsRepository(private val context: Context) {
         context.dataStore.edit { it[Keys.HAS_ACCEPTED_TERMS] = accepted }
     }
 
+    suspend fun setWhatsNewSeen(version: String) {
+        context.dataStore.edit { it[Keys.WHATS_NEW_SEEN] = version }
+    }
+
+    suspend fun setAutoUpdate(on: Boolean) {
+        context.dataStore.edit { it[Keys.AUTO_UPDATE] = on }
+    }
+
+    suspend fun setShizukuDogMode(on: Boolean) {
+        context.dataStore.edit { it[Keys.SHIZUKU_DOG_MODE] = on }
+    }
+
+    suspend fun setHasSeenPermissionsGate(seen: Boolean) {
+        context.dataStore.edit { it[Keys.HAS_SEEN_PERMISSIONS_GATE] = seen }
+    }
+
     suspend fun setExportFolder(uri: String?, displayName: String?) {
         context.dataStore.edit {
             if (uri == null) {
@@ -120,5 +163,9 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setScreenDimDelaySeconds(seconds: Int) {
         context.dataStore.edit { it[Keys.SCREEN_DIM_DELAY_SECONDS] = seconds.coerceIn(1, 30) }
+    }
+
+    suspend fun setRiskyDebloatUnlocked(unlocked: Boolean) {
+        context.dataStore.edit { it[Keys.RISKY_DEBLOAT_UNLOCKED] = unlocked }
     }
 }

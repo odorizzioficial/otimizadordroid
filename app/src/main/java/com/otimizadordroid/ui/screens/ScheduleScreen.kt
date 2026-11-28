@@ -483,7 +483,7 @@ private fun CreateGroupWithAppsDialog(allApps: List<AppEntity>, strings: Strings
     // source) right away, not just after typing - query just narrows it further.
     val browseResults = remember(allApps, query, picked) {
         val remaining = allApps.filter { it.packageName !in picked }
-        if (query.isBlank()) remaining else remaining.filter { it.appName.contains(query, ignoreCase = true) }
+        if (query.isBlank()) remaining else remaining.filter { it.appName.contains(query.trim(), ignoreCase = true) }
     }
 
     AlertDialog(
@@ -571,7 +571,7 @@ private fun GroupMembersDialog(
     // away, query just narrows the same list further as the user types.
     val browseResults = remember(allApps, query, memberPackages) {
         val remaining = allApps.filter { it.packageName !in memberPackages }
-        if (query.isBlank()) remaining else remaining.filter { it.appName.contains(query, ignoreCase = true) }
+        if (query.isBlank()) remaining else remaining.filter { it.appName.contains(query.trim(), ignoreCase = true) }
     }
 
     AlertDialog(

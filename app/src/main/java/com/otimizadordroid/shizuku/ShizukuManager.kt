@@ -97,12 +97,57 @@ object ShizukuManager {
 
     fun init() {
         Shizuku.addRequestPermissionResultListener(permissionListener)
+        // Reconexão o mais rápida possível: assim que o servidor do Shizuku volta (ou morre),
+        // o estado é refeito na hora, sem esperar o vigia periódico.
+        runCatching {
+            Shizuku.addBinderReceivedListenerSticky {
+                DebugLog.log("Shizuku: binder recebido, reconectando")
+                refreshState()
+            }
+            Shizuku.addBinderDeadListener {
+                DebugLog.log("Shizuku: binder morreu")
+                userService = null
+                bound = false
+                refreshState()
+            }
+        }
         refreshState()
     }
 
     fun dispose() {
         Shizuku.removeRequestPermissionResultListener(permissionListener)
         unbindUserService()
+    }
+
+    private var connectingSince = 0L
+
+    /**
+     * "Modo cão": chamado a cada poucos segundos pelo ShizukuDogService. Detecta binder morto,
+     * religa o serviço privilegiado e refaz a conexão se ficar presa em "Conectando".
+     * NÃO consegue iniciar o servidor do Shizuku se ele foi encerrado (isso exige ADB/root).
+     */
+    fun dogTick(): ShizukuState {
+        if (!enabledByUser) return _state.value
+        val svc = userService
+        if (bound && svc != null && !runCatching { svc.asBinder().pingBinder() }.getOrDefault(false)) {
+            DebugLog.log("Modo cão: binder do UserService morreu, religando")
+            userService = null
+            bound = false
+        }
+        refreshState()
+        if (_state.value == ShizukuState.CONNECTING) {
+            val now = System.currentTimeMillis()
+            if (connectingSince == 0L) connectingSince = now
+            else if (now - connectingSince > 6_000L) {
+                DebugLog.log("Modo cão: conexão presa há 6s, refazendo")
+                connectingSince = 0L
+                runCatching { unbindUserService() }
+                refreshState()
+            }
+        } else {
+            connectingSince = 0L
+        }
+        return _state.value
     }
 
     fun refreshState() {
@@ -208,5 +253,68 @@ object ShizukuManager {
         }
     }
 
+    /** Removes [packageName] for [userId] via the PackageManager binder (see
+     *  UserService.uninstallPackage) - the path that still works on Android 17, where the
+     *  `pm uninstall` shell command refuses system apps for non-root callers. */
+    suspend fun uninstallPackage(packageName: String, userId: Int, keepData: Boolean): String = suspendCancellableCoroutine { cont ->
+        val svc = userService
+        if (svc == null) {
+            cont.resume("ERROR: Shizuku service not bound")
+            return@suspendCancellableCoroutine
+        }
+        try {
+            val result = svc.uninstallPackage(packageName, userId, keepData)
+            DebugLog.log("uninstallPackage($packageName, user=$userId, keepData=$keepData) -> $result")
+            cont.resume(result)
+        } catch (t: Throwable) {
+            val msg = "ERROR: ${t.javaClass.simpleName}: ${t.message ?: "sem detalhes"}"
+            DebugLog.log("uninstallPackage($packageName) -> $msg")
+            cont.resume(msg)
+        }
+    }
+
+    /** Remove os cards dos pacotes da tela de Recentes (ver UserService.removeRecentTasks). */
+    suspend fun removeRecentTasks(packages: Collection<String>): String = suspendCancellableCoroutine { cont ->
+        val svc = userService
+        if (svc == null) {
+            cont.resume("ERROR: Shizuku service not bound")
+            return@suspendCancellableCoroutine
+        }
+        try {
+            val result = svc.removeRecentTasks(packages.joinToString(","))
+            DebugLog.log("removeRecentTasks(${packages.size} pkgs) -> $result")
+            cont.resume(result)
+        } catch (t: Throwable) {
+            cont.resume("ERROR: ${t.javaClass.simpleName}: ${t.message ?: "sem detalhes"}")
+        }
+    }
+
     fun isReady(): Boolean = bound && userService != null
+
+    /**
+     * Runs an arbitrary shell command inside the privileged Shizuku process (e.g.
+     * `setprop`, `settings put`, `pm uninstall`, `cmd deviceidle whitelist`). Used by
+     * the Modo Desempenho and Desinstalar Apps do Sistema features, which need more
+     * shell commands than the dedicated [compilePackage] helper covers. Mirrors
+     * compilePackage's own error handling exactly, so every caller gets the same
+     * "ERROR: ..." convention to check for failure.
+     */
+    suspend fun runCommand(command: String): String = suspendCancellableCoroutine { cont ->
+        val svc = userService
+        if (svc == null) {
+            val msg = "ERROR: Shizuku service not bound"
+            DebugLog.log("runCommand($command) -> $msg")
+            cont.resume(msg)
+            return@suspendCancellableCoroutine
+        }
+        try {
+            val result = svc.execCommand(command)
+            DebugLog.log("runCommand($command) -> $result")
+            cont.resume(result)
+        } catch (t: Throwable) {
+            val msg = "ERROR: ${t.javaClass.simpleName}: ${t.message ?: "sem detalhes"}"
+            DebugLog.log("runCommand($command) -> $msg")
+            cont.resume(msg)
+        }
+    }
 }

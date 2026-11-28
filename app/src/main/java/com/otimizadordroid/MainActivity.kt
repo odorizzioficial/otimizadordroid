@@ -55,7 +55,10 @@ import com.otimizadordroid.ui.components.NotificationPermissionDialog
 import com.otimizadordroid.ui.components.RecordingIndicator
 import com.otimizadordroid.ui.i18n.LocalStrings
 import com.otimizadordroid.ui.i18n.stringsFor
+import com.otimizadordroid.ui.screens.DebloatScreen
 import com.otimizadordroid.ui.screens.HomeScreen
+import com.otimizadordroid.ui.screens.PerformanceScreen
+import com.otimizadordroid.ui.screens.PermissionsGateScreen
 import com.otimizadordroid.ui.screens.ProgressScreen
 import com.otimizadordroid.ui.screens.ScheduleScreen
 import com.otimizadordroid.ui.screens.SettingsScreen
@@ -164,7 +167,10 @@ class MainActivity : ComponentActivity() {
         requestHighestRefreshRate()
 
         val app = application as OtimizadorDroidApp
-        val factory = OptimizerViewModel.Factory(app, app.appRepository, app.settingsRepository, app.scheduleRepository)
+        val factory = OptimizerViewModel.Factory(
+            app, app.appRepository, app.settingsRepository, app.scheduleRepository,
+            app.performanceRepository, app.debloatRepository
+        )
 
         setContent {
             val viewModel: OptimizerViewModel = viewModel(factory = factory)
@@ -311,12 +317,26 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
 
     val uiState by viewModel.uiState.collectAsState()
     val settings by viewModel.settings.collectAsState()
+    LaunchedEffect(settings.loaded, settings.shizukuDogMode) {
+        if (settings.loaded) com.otimizadordroid.shizuku.ShizukuDogService.apply(context, settings.shizukuDogMode)
+    }
+    LaunchedEffect(settings.loaded) {
+        if (settings.loaded) {
+            // Dá um tempo para o Shizuku conectar (instalação silenciosa) antes de checar.
+            kotlinx.coroutines.delay(2500)
+            com.otimizadordroid.update.UpdateManager.autoCheck(context, settings.autoUpdate)
+        }
+    }
     val shizukuState by viewModel.shizukuState.collectAsState()
     val allApps by viewModel.allApps.collectAsState()
     val excludedApps by viewModel.excludedApps.collectAsState()
     val groups by viewModel.groups.collectAsState()
     val groupMemberships by viewModel.groupMemberships.collectAsState()
     val scheduleHistory by viewModel.scheduleHistory.collectAsState()
+    val performanceSettings by viewModel.performanceSettings.collectAsState()
+    val debloatApps by viewModel.debloatApps.collectAsState()
+    val debloatRemoved by viewModel.debloatRemoved.collectAsState()
+    val debloatResult by viewModel.debloatResult.collectAsState()
 
     // Applies/removes FLAG_KEEP_SCREEN_ON based on the user's preference (Configurações)
     // combined with whether an optimization batch is actually running right now - the
@@ -365,8 +385,15 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
     // Re-derived every time focusTrigger changes (window regained focus) - battery
     // exemption is a system setting the user can change outside our app (or via our
     // own request dialog), so we can't just read it once.
-    val isIgnoringBattery = remember(focusTrigger) { isIgnoringBatteryOptimizations(context) }
-    val hasExactAlarmPermission = remember(focusTrigger) { ScheduleAlarmScheduler.canScheduleExactAlarms(context) }
+    // permRefresh is bumped after a permission prompt/Shizuku grant finishes, since those
+    // don't always move window focus (so focusTrigger alone wouldn't re-check them).
+    var permRefresh by remember { mutableIntStateOf(0) }
+    var isGrantingViaShizuku by remember { mutableStateOf(false) }
+    val isIgnoringBattery = remember(focusTrigger, permRefresh) { isIgnoringBatteryOptimizations(context) }
+    val hasExactAlarmPermission = remember(focusTrigger, permRefresh) { ScheduleAlarmScheduler.canScheduleExactAlarms(context) }
+    val hasNotificationPermission = remember(focusTrigger, permRefresh) {
+        androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
+    }
 
     // Drives the short explanation-dialog chain shown once, right after accepting the
     // terms: notification permission first (why the progress notification appears),
@@ -399,6 +426,43 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
     Box(modifier = Modifier.fillMaxSize()) {
         LiquidGlassBackground(enabled = settings.liquidGlassEffects, modifier = Modifier.fillMaxSize())
 
+        if (!settings.loaded) {
+            // DataStore hasn't been read yet - show only the background for that instant.
+            return@Box
+        }
+
+        if (!settings.hasSeenPermissionsGate) {
+            // First thing on a fresh launch: every permission in one place, Shizuku first.
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.statusBars)
+                    .windowInsetsPadding(WindowInsets.navigationBars)
+            ) {
+                PermissionsGateScreen(
+                    strings = strings,
+                    shizukuState = shizukuState,
+                    hasNotifications = hasNotificationPermission,
+                    hasBattery = isIgnoringBattery,
+                    hasExactAlarm = hasExactAlarmPermission,
+                    isGranting = isGrantingViaShizuku,
+                    onRequestShizuku = viewModel::requestShizukuPermission,
+                    onRequestNotifications = { activity.requestNotificationPermission { permRefresh++ } },
+                    onRequestBattery = { requestIgnoreBatteryOptimizations(context) },
+                    onRequestExactAlarm = { ScheduleAlarmScheduler.requestExactAlarmPermission(context) },
+                    onGrantAllViaShizuku = {
+                        isGrantingViaShizuku = true
+                        viewModel.grantAllPermissionsViaShizuku(context.packageName) {
+                            isGrantingViaShizuku = false
+                            permRefresh++
+                        }
+                    },
+                    onContinue = viewModel::markPermissionsGateSeen
+                )
+            }
+            return@Box
+        }
+
         if (!settings.hasAcceptedTerms) {
             // Blocks the rest of the app until the user acknowledges the responsibility/
             // risk terms - only ever shown once, right after a fresh install (persisted
@@ -415,10 +479,7 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
             ) {
                 TermsGateScreen(
                     strings = strings,
-                    onAccept = {
-                        viewModel.acceptTerms()
-                        onboardingStep = OnboardingStep.NOTIFICATION
-                    }
+                    onAccept = { viewModel.acceptTerms() }
                 )
             }
             // IMPORTANT: the onboardingStep dialogs themselves are rendered OUTSIDE this
@@ -447,6 +508,8 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
                         when (dest) {
                             FluxDestination.HOME -> strings.navHome
                             FluxDestination.OPTIMIZE -> strings.navOptimize
+                            FluxDestination.PERFORMANCE -> strings.navPerformance
+                            FluxDestination.DEBLOAT -> strings.navDebloat
                             FluxDestination.SCHEDULE -> strings.navSchedule
                             FluxDestination.SETTINGS -> strings.navSettings
                         }
@@ -504,6 +567,40 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
                             onDismissNeedsOptimization = viewModel::dismissNeedsOptimization
                         )
 
+                        FluxDestination.PERFORMANCE -> PerformanceScreen(
+                            strings = strings,
+                            settings = performanceSettings,
+                            shizukuState = shizukuState,
+                            allApps = allApps,
+                            onRendererChange = viewModel::setHwuiRenderer,
+                            onResetRenderer = viewModel::resetHwuiRenderer,
+                            onRestartSystemUi = viewModel::restartSystemUi,
+                            onReadRenderer = viewModel::readHwuiRenderer,
+                            onReadSupportedRates = viewModel::readSupportedRefreshRates,
+                            onReadCurrentRate = viewModel::readCurrentRefreshRate,
+                            onEmergencyResetChange = viewModel::setEmergencyReset,
+                            onReadDensity = viewModel::readDensity,
+                            onDpiGlobalChange = viewModel::setDpiGlobal,
+                            onDpiOverrideChange = viewModel::setDpiOverride,
+                            onRefreshRateGlobalChange = viewModel::setRefreshRateGlobal,
+                            onGraphicsApiChange = viewModel::setGraphicsApiMode,
+                            onRefreshRateOverrideChange = viewModel::setRefreshRateOverride
+                        )
+
+                        FluxDestination.DEBLOAT -> DebloatScreen(
+                            strings = strings,
+                            shizukuState = shizukuState,
+                            apps = debloatApps,
+                            removed = debloatRemoved,
+                            riskyUnlocked = settings.riskyDebloatUnlocked,
+                            onRemove = viewModel::removeDebloatApp,
+                            onRemoveMany = viewModel::removeDebloatApps,
+                            result = debloatResult,
+                            onDismissResult = viewModel::dismissDebloatResult,
+                            onRestore = viewModel::restoreDebloatApp,
+                            onUnlockRisky = viewModel::unlockRiskyDebloat
+                        )
+
                         FluxDestination.SCHEDULE -> ScheduleScreen(
                             allApps = allApps,
                             groups = groups,
@@ -533,6 +630,8 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
                                 if (intent != null) context.startActivity(intent)
                             },
                             onOpenShizukuBattery = { openShizukuBatterySettings(context) },
+                            onShizukuDogModeChange = viewModel::setShizukuDogMode,
+                            onAutoUpdateChange = viewModel::setAutoUpdate,
                             onDarkModeChange = viewModel::setDarkMode,
                             onLanguageChange = viewModel::setLanguage,
                             onLiquidGlassEffectsChange = viewModel::setLiquidGlassEffects,
@@ -610,6 +709,12 @@ private fun OtimizadorDroidAppRoot(viewModel: OptimizerViewModel, activity: Main
                 },
                 onDismiss = { onboardingStep = null }
             )
+        }
+        // Novidades: aparece uma unica vez por versao, depois dos termos e das permissoes iniciais.
+        if (settings.loaded && settings.hasAcceptedTerms && onboardingStep == null &&
+            settings.whatsNewSeen != com.otimizadordroid.AppInfo.VERSION
+        ) {
+            com.otimizadordroid.ui.screens.WhatsNewDialog(strings = strings, onDismiss = { viewModel.markWhatsNewSeen() })
         }
     }
 }

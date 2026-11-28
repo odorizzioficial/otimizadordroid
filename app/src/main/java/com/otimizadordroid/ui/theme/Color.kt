@@ -75,4 +75,14 @@ object FluxColors {
     val LightOnError = Color(0xFFFFFFFF)
     val LightErrorContainer = Color(0xFFFFDAD6)
     val LightOnErrorContainer = Color(0xFF410002)
+
+    // Fixed semantic colors for Desinstalar Apps do Sistema's risk categories - same
+    // in light and dark mode on purpose (a risk color that changed with theme would
+    // undermine the whole point of color-coding it). Also reused by Modo Desempenho's
+    // per-app toggles to flag which apps already have a tweak applied.
+    val CategoryRecommended = Color(0xFF2ECC71)  // green - safe for most people
+    val CategoryAdvanced = Color(0xFF3498DB)     // blue - fine if you know what it does
+    val CategoryExpert = Color(0xFFF39C12)       // orange - only if you're sure
+    val CategoryRisky = Color(0xFFE74C3C)        // red - same red as the Extreme mode icon
+    val CategoryUnknown = Color(0xFF95A5A6)      // gray - not in our curated list yet
 }

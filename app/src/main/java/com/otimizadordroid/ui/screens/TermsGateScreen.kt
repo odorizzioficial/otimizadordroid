@@ -12,6 +12,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -28,10 +31,18 @@ import com.otimizadordroid.ui.i18n.Strings
 @Composable
 fun TermsGateScreen(strings: Strings, onAccept: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
+    val scrollState = rememberScrollState()
+    // maxValue is Int.MAX_VALUE until the first layout pass; once measured, the button
+    // unlocks only when the user has scrolled all the way down (or nothing needs scrolling).
+    val reachedEnd by remember {
+        derivedStateOf {
+            scrollState.maxValue != Int.MAX_VALUE && scrollState.value >= scrollState.maxValue - 8
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
             .padding(horizontal = 20.dp)
             .padding(top = 32.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp)
@@ -44,12 +55,19 @@ fun TermsGateScreen(strings: Strings, onAccept: () -> Unit) {
         )
         GlassCard(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = strings.termsBody,
+                text = strings.termsBody + strings.termsPerformanceDebloatAddendum,
                 style = MaterialTheme.typography.bodyMedium,
                 color = scheme.onSurfaceVariant
             )
         }
         Spacer(Modifier.height(4.dp))
-        GlowButton(text = strings.termsAcceptButton, onClick = onAccept)
+        if (!reachedEnd) {
+            Text(
+                text = strings.termsScrollHint,
+                style = MaterialTheme.typography.labelMedium,
+                color = scheme.onSurfaceVariant
+            )
+        }
+        GlowButton(text = strings.termsAcceptButton, enabled = reachedEnd, onClick = onAccept)
     }
 }

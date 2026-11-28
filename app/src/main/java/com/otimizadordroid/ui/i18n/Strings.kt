@@ -8,384 +8,625 @@ import androidx.compose.runtime.staticCompositionLocalOf
  * can't rely on res/values-xx qualifiers alone - this class is looked up manually
  * from the stored language preference and provided app-wide via [LocalStrings].
  */
-data class Strings(
+class Strings {
     // Bottom navigation
-    val navHome: String,
-    val navOptimize: String,
-    val navSchedule: String,
-    val navSettings: String,
-    val topBarTitle: String,
+    var navHome: String = ""
+    var navOptimize: String = ""
+    var navSchedule: String = ""
+    var navSettings: String = ""
+    var topBarTitle: String = ""
 
     // Home
-    val systemStatus: String,
-    val readyToOptimize: String,
-    val waitingShizukuPermission: String,
-    val shizukuNotFound: String,
-    val shizukuDisabled: String,
-    val shizukuConnecting: String,
-    val appsDetected: (Int) -> String,
-    val grantShizukuAccess: String,
-    val modeSpeedNormalTitle: String,
-    val modeSpeedNormalDesc: String,
-    val aboutSpeedNormalDesc: String,
-    val modeSpeedCompleteTitle: String,
-    val modeSpeedCompleteDesc: String,
-    val aboutSpeedCompleteDesc: String,
-    val modeExtremeTitle: String,
-    val modeExtremeDesc: String,
-    val aboutExtremeDesc: String,
-    val optimizeNow: String,
+    var systemStatus: String = ""
+    var readyToOptimize: String = ""
+    var waitingShizukuPermission: String = ""
+    var shizukuNotFound: String = ""
+    var shizukuDisabled: String = ""
+    var shizukuConnecting: String = ""
+    var appsDetected: (Int) -> String = { _0: Int -> "" }
+    var grantShizukuAccess: String = ""
+    var modeSpeedNormalTitle: String = ""
+    var modeSpeedNormalDesc: String = ""
+    var aboutSpeedNormalDesc: String = ""
+    var modeSpeedCompleteTitle: String = ""
+    var modeSpeedCompleteDesc: String = ""
+    var aboutSpeedCompleteDesc: String = ""
+    var modeExtremeTitle: String = ""
+    var modeExtremeDesc: String = ""
+    var aboutExtremeDesc: String = ""
+    var optimizeNow: String = ""
 
     // Progress
-    val globalStatus: String,
-    val percentCompleted: (Int) -> String,
-    val processing: String,
-    val paused: String,
-    val stopped: String,
-    val optimizingCount: (Int, Int) -> String,
-    val newOptimization: String,
-    val pauseOptimization: String,
-    val startOptimization: String,
-    val statusOptimized: (String) -> String,
-    val statusSkipped: String,
-    val statusError: String,
-    val statusOptimizing: String,
-    val statusWaiting: String,
-    val statusPending: String,
-    val appDetailPackage: String,
-    val appDetailMode: String,
-    val appDetailTimestamp: String,
-    val appDetailLog: String,
-    val appDetailNoLog: String,
-    val appDetailClose: String,
-    val selectedCount: (Int) -> String,
-    val cancelSelection: String,
-    val optimizeSelected: (Int) -> String,
-    val addToExceptions: String,
-    val removeFromExceptions: String,
-    val excludedLabel: String,
-    val exceptionListButton: (Int) -> String,
-    val exceptionListTitle: String,
-    val exceptionListEmpty: String,
-    val removeAction: String,
-    val addSelectionToExceptions: String,
-    val removeSelectedExceptions: String,
-    val exceptionSelectedCount: (Int) -> String,
-    val removeSelectionFromList: String,
-    val restrictedAppsButton: String,
-    val restrictedAppsCount: (Int) -> String,
-    val systemAppsButton: String,
-    val searchAppsButton: String,
-    val selectAllButton: String,
-    val deselectAllButton: String,
+    var globalStatus: String = ""
+    var percentCompleted: (Int) -> String = { _0: Int -> "" }
+    var processing: String = ""
+    var paused: String = ""
+    var stopped: String = ""
+    var optimizingCount: (Int, Int) -> String = { _0: Int, _1: Int -> "" }
+    var newOptimization: String = ""
+    var pauseOptimization: String = ""
+    var startOptimization: String = ""
+    var statusOptimized: (String) -> String = { _0: String -> "" }
+    var statusSkipped: String = ""
+    var statusError: String = ""
+    var statusOptimizing: String = ""
+    var statusWaiting: String = ""
+    var statusPending: String = ""
+    var appDetailPackage: String = ""
+    var appDetailMode: String = ""
+    var appDetailTimestamp: String = ""
+    var appDetailLog: String = ""
+    var appDetailNoLog: String = ""
+    var appDetailClose: String = ""
+    var selectedCount: (Int) -> String = { _0: Int -> "" }
+    var cancelSelection: String = ""
+    var optimizeSelected: (Int) -> String = { _0: Int -> "" }
+    var addToExceptions: String = ""
+    var removeFromExceptions: String = ""
+    var excludedLabel: String = ""
+    var exceptionListButton: (Int) -> String = { _0: Int -> "" }
+    var exceptionListTitle: String = ""
+    var exceptionListEmpty: String = ""
+    var removeAction: String = ""
+    var addSelectionToExceptions: String = ""
+    var removeSelectedExceptions: String = ""
+    var exceptionSelectedCount: (Int) -> String = { _0: Int -> "" }
+    var removeSelectionFromList: String = ""
+    var restrictedAppsButton: String = ""
+    var restrictedAppsCount: (Int) -> String = { _0: Int -> "" }
+    var systemAppsButton: String = ""
+    var searchAppsButton: String = ""
+    var selectAllButton: String = ""
+    var deselectAllButton: String = ""
 
     // Settings
-    val settingsTitle: String,
-    val settingsSubtitle: String,
-    val systemIntegration: String,
-    val shizukuStatus: String,
-    val shizukuStatusDesc: String,
-    val shizukuActive: String,
-    val shizukuInactive: String,
-    val shizukuAuthorize: String,
-    val shizukuInstall: String,
-    val includeSystemApps: String,
-    val languageSection: String,
-    val langPortuguese: String,
-    val langEnglish: String,
-    val langSpanish: String,
-    val langRomanian: String,
-    val langFrench: String,
-    val langChinese: String,
-    val langJapanese: String,
-    val langKorean: String,
-    val langHindi: String,
-    val langPortugal: String,
-    val scheduleTitle: String,
-    val scheduleSubtitle: String,
-    val scheduleWarningTitle: String,
-    val scheduleWarningDesc: String,
-    val scheduleExactAlarmWarningTitle: String,
-    val scheduleExactAlarmWarningDesc: String,
-    val scheduleExactAlarmWarningButton: String,
-    val scheduleGroupsSection: String,
-    val scheduleCreateGroupButton: String,
-    val scheduleGroupsEmpty: String,
-    val scheduleGroupNamePlaceholder: String,
-    val scheduleAppsCount: (Int) -> String,
-    val scheduleListSection: String,
-    val scheduleCreateButton: String,
-    val scheduleNeedsGroupFirst: String,
-    val scheduleListEmpty: String,
-    val scheduleEveryDay: String,
-    val scheduleNamePlaceholder: String,
-    val scheduleTimeLabel: String,
-    val scheduleDaysLabel: String,
-    val scheduleDaysHint: String,
-    val scheduleModeLabel: String,
-    val scheduleSecondsLabel: String,
-    val scheduleEnabledLabel: String,
-    val scheduleSaveButton: String,
-    val scheduleHistorySection: String,
-    val scheduleHistoryEmpty: String,
-    val scheduleHistoryResult: (Int, Int) -> String,
-    val scheduleClearHistoryButton: String,
-    val appearance: String,
-    val darkMode: String,
-    val lightMode: String,
-    val aboutSection: String,
-    val aboutShizukuTitle: String,
-    val shizukuExplanation: String,
-    val manageInShizukuApp: String,
-    val shizukuBatteryButton: String,
-    val shizukuBatteryDesc: String,
-    val appVersionLabel: String,
-    val languageMenuDesc: String,
-    val appearanceMenuDesc: String,
-    val aboutMenuDesc: String,
-    val backAction: String,
-    val liquidGlassToggle: String,
-    val liquidGlassDesc: String,
-    val glassOpacityLabel: (Int) -> String,
-    val glassOpacityDesc: String,
-    val addAppButton: String,
-    val addAppDialogTitle: String,
-    val addAppSearchPlaceholder: String,
-    val addAppEmpty: String,
-    val addAppConfirmButton: (Int) -> String,
-    val completedStatus: String,
-    val refreshAppsButton: String,
-    val termsSection: String,
-    val termsMenuDesc: String,
-    val termsBody: String,
-    val termsAcceptButton: String,
-    val termsGateTitle: String,
-    val debugLogToggle: String,
-    val debugLogDesc: String,
-    val debugLogSection: String,
-    val debugLogMenuDesc: String,
-    val debugLogRecordingIndicator: String,
-    val notificationPermissionTitle: String,
-    val notificationPermissionDesc: String,
-    val notificationPermissionContinue: String,
-    val batteryOptimizationButton: String,
-    val batteryOptimizationDesc: String,
-    val batteryOptimizationActive: String,
-    val batteryOptimizationInactive: String,
-    val batteryOptimizationActivate: String,
-    val keepScreenOnToggle: String,
-    val keepScreenOnDesc: String,
-    val keepScreenOnMenuDesc: String,
-    val screenDimDelayLabel: (Int) -> String,
-    val screenDimDelayDesc: String,
-    val screenDimOnlyWhileOptimizingWarning: String,
-    val exportLogsButton: String,
-    val openLogFolderButton: String,
-    val logsSavedMessage: (String) -> String,
-    val logsSaveFailed: String,
-    val exportFolderDefault: String,
-    val changeDownloadFolderButton: String,
-    val exportFolderCustom: (String) -> String,
-    val exportFolderReset: String,
-    val privacySection: String,
-    val privacyMenuDesc: String,
-    val privacyBody: String,
-    val dataSafetySection: String,
-    val dataSafetyBody: String,
-    val shizukuInfoSection: String,
-    val shizukuInfoBody: String
-)
+    var settingsTitle: String = ""
+    var settingsSubtitle: String = ""
+    var systemIntegration: String = ""
+    var shizukuStatus: String = ""
+    var shizukuStatusDesc: String = ""
+    var shizukuActive: String = ""
+    var shizukuInactive: String = ""
+    var shizukuAuthorize: String = ""
+    var shizukuInstall: String = ""
+    var includeSystemApps: String = ""
+    var languageSection: String = ""
+    var langPortuguese: String = ""
+    var langEnglish: String = ""
+    var langSpanish: String = ""
+    var langRomanian: String = ""
+    var langFrench: String = ""
+    var langChinese: String = ""
+    var langJapanese: String = ""
+    var langKorean: String = ""
+    var langHindi: String = ""
+    var langPortugal: String = ""
+    var scheduleTitle: String = ""
+    var scheduleSubtitle: String = ""
+    var scheduleWarningTitle: String = ""
+    var scheduleWarningDesc: String = ""
+    var scheduleExactAlarmWarningTitle: String = ""
+    var scheduleExactAlarmWarningDesc: String = ""
+    var scheduleExactAlarmWarningButton: String = ""
+    var scheduleGroupsSection: String = ""
+    var scheduleCreateGroupButton: String = ""
+    var scheduleGroupsEmpty: String = ""
+    var scheduleGroupNamePlaceholder: String = ""
+    var scheduleAppsCount: (Int) -> String = { _0: Int -> "" }
+    var scheduleListSection: String = ""
+    var scheduleCreateButton: String = ""
+    var scheduleNeedsGroupFirst: String = ""
+    var scheduleListEmpty: String = ""
+    var scheduleEveryDay: String = ""
+    var scheduleNamePlaceholder: String = ""
+    var scheduleTimeLabel: String = ""
+    var scheduleDaysLabel: String = ""
+    var scheduleDaysHint: String = ""
+    var scheduleModeLabel: String = ""
+    var scheduleSecondsLabel: String = ""
+    var scheduleEnabledLabel: String = ""
+    var scheduleSaveButton: String = ""
+    var scheduleHistorySection: String = ""
+    var scheduleHistoryEmpty: String = ""
+    var scheduleHistoryResult: (Int, Int) -> String = { _0: Int, _1: Int -> "" }
+    var scheduleClearHistoryButton: String = ""
+    var appearance: String = ""
+    var darkMode: String = ""
+    var lightMode: String = ""
+    var aboutSection: String = ""
+    var aboutShizukuTitle: String = ""
+    var shizukuExplanation: String = ""
+    var manageInShizukuApp: String = ""
+    var shizukuBatteryButton: String = ""
+    var shizukuBatteryDesc: String = ""
+    var appVersionLabel: String = ""
+    var languageMenuDesc: String = ""
+    var appearanceMenuDesc: String = ""
+    var aboutMenuDesc: String = ""
+    var backAction: String = ""
+    var liquidGlassToggle: String = ""
+    var liquidGlassDesc: String = ""
+    var glassOpacityLabel: (Int) -> String = { _0: Int -> "" }
+    var glassOpacityDesc: String = ""
+    var addAppButton: String = ""
+    var addAppDialogTitle: String = ""
+    var addAppSearchPlaceholder: String = ""
+    var addAppEmpty: String = ""
+    var addAppConfirmButton: (Int) -> String = { _0: Int -> "" }
+    var completedStatus: String = ""
+    var refreshAppsButton: String = ""
+    var termsSection: String = ""
+    var termsMenuDesc: String = ""
+    var termsBody: String = ""
+    var termsAcceptButton: String = ""
+    var termsGateTitle: String = ""
+    var debugLogToggle: String = ""
+    var debugLogDesc: String = ""
+    var debugLogSection: String = ""
+    var debugLogMenuDesc: String = ""
+    var debugLogRecordingIndicator: String = ""
+    var notificationPermissionTitle: String = ""
+    var notificationPermissionDesc: String = ""
+    var notificationPermissionContinue: String = ""
+    var batteryOptimizationButton: String = ""
+    var batteryOptimizationDesc: String = ""
+    var batteryOptimizationActive: String = ""
+    var batteryOptimizationInactive: String = ""
+    var batteryOptimizationActivate: String = ""
+    var keepScreenOnToggle: String = ""
+    var keepScreenOnDesc: String = ""
+    var keepScreenOnMenuDesc: String = ""
+    var screenDimDelayLabel: (Int) -> String = { _0: Int -> "" }
+    var screenDimDelayDesc: String = ""
+    var screenDimOnlyWhileOptimizingWarning: String = ""
+    var exportLogsButton: String = ""
+    var openLogFolderButton: String = ""
+    var logsSavedMessage: (String) -> String = { _0: String -> "" }
+    var logsSaveFailed: String = ""
+    var exportFolderDefault: String = ""
+    var changeDownloadFolderButton: String = ""
+    var exportFolderCustom: (String) -> String = { _0: String -> "" }
+    var exportFolderReset: String = ""
+    var privacySection: String = ""
+    var privacyMenuDesc: String = ""
+    var privacyBody: String = ""
+    var dataSafetySection: String = ""
+    var dataSafetyBody: String = ""
+    var shizukuInfoSection: String = ""
+    var shizukuInfoBody: String = ""
 
-val PortugueseStrings = Strings(
-    navHome = "Início",
-    navOptimize = "Otimizar",
-    navSchedule = "Agendar",
-    navSettings = "Configurações",
-    topBarTitle = "OtimizadorDroid",
+    // Bottom navigation - Modo Desempenho / Desinstalar Apps do Sistema
+    var navPerformance: String = ""
+    var navDebloat: String = ""
 
-    systemStatus = "Status do Sistema",
-    readyToOptimize = "Pronto para Otimizar",
-    waitingShizukuPermission = "Aguardando permissão do Shizuku",
-    shizukuNotFound = "Shizuku não encontrado",
-    shizukuDisabled = "Shizuku desativado",
-    shizukuConnecting = "Conectando ao Shizuku...",
-    appsDetected = { count -> "$count aplicativos detectados" },
-    grantShizukuAccess = "Conceder acesso via Shizuku",
-    modeSpeedNormalTitle = "Otimização Rápida",
-    modeSpeedNormalDesc = "Otimização baseada no uso, com instalação rápida e desempenho equilibrado.",
-    aboutSpeedNormalDesc = "Usa o modo speed-profile, padrão do ART: guiado pelo perfil de uso real do app, compila só os trechos \"quentes\" identificados enquanto você usa. Mais rápido de gerar - é o que o próprio Android faz sozinho em segundo plano normalmente.",
-    modeSpeedCompleteTitle = "Otimização Completa",
-    modeSpeedCompleteDesc = "Otimização máxima, com maior tempo de compilação e melhor desempenho na execução.",
-    aboutSpeedCompleteDesc = "Usa o modo speed: compilação AOT completa e agressiva, recompila o app inteiro de uma vez (não depende de perfil de uso). Demora mais, mas maximiza o desempenho porque nada fica interpretado/just-in-time depois.",
-    modeExtremeTitle = "Otimização Extrema",
-    modeExtremeDesc = "O máximo que o Android consegue extrair de performance - compila absolutamente tudo, sem exceção.",
-    aboutExtremeDesc = "Usa o modo everything: o filtro de compilação mais agressivo do ART, força a compilação AOT de literalmente todos os métodos, inclusive os que o próprio modo speed normalmente pula (métodos muito grandes, por exemplo). Demora mais que o modo Completo, mas espreme o último pouco de desempenho possível.",
-    optimizeNow = "Otimizar Agora",
+    // Modo Desempenho
+    var performanceTitle: String = ""
+    var performanceSystemSection: String = ""
+    var performanceRendererTitle: String = ""
+    var performanceRendererDesc: String = ""
+    var performanceRendererAuto: String = ""
+    var performanceRendererOpenGl: String = ""
+    var performanceRendererVulkan: String = ""
+    var performanceRefreshRateTitle: String = ""
+    var performanceRefreshRateDesc: String = ""
+    var performanceRefreshAuto: String = ""
+    var performanceRefreshBattery: String = ""
+    var performanceRefreshSmooth: String = ""
+    var performancePerAppSection: String = ""
+    var performanceAngleTitle: String = ""
+    var performanceAngleDesc: String = ""
+    var performancePriorityTitle: String = ""
+    var performancePriorityDesc: String = ""
+    var performanceSearchApps: String = ""
+    var performanceNoApps: String = ""
+    var performanceShizukuRequiredNote: String = ""
+    var performanceHubHwuiDesc: String = ""
+    var performanceHubGraphicsApi: String = ""
+    var performanceHubGraphicsApiDesc: String = ""
+    var performanceHubRefreshRateDesc: String = ""
+    var performanceHubThreads: String = ""
+    var performanceHubThreadsDesc: String = ""
+    var hwuiResetTitle: String = ""
+    var hwuiResetDesc: String = ""
+    var hwuiResetButton: String = ""
+    var hwuiRestartUiTitle: String = ""
+    var hwuiRestartUiDesc: String = ""
+    var hwuiRestartUiButton: String = ""
+    var graphicsApiTitle: String = ""
+    var graphicsApiDesc: String = ""
+    var graphicsApiDefault: String = ""
+    var graphicsApiNative: String = ""
+    var graphicsApiAngle: String = ""
+    var refreshRatePerAppSection: String = ""
+    var refreshRatePerAppDesc: String = ""
+    var refreshRateSystemDefault: String = ""
+    var refreshRateMinLabel: String = ""
+    var refreshRateMaxLabel: String = ""
+    var hwuiApplyingTitle: String = ""
+    var hwuiApplyingDesc: String = ""
+    var debloatFilterTags: String = ""
+    var debloatFilterSystemApps: String = ""
+    var debloatTagsSearch: String = ""
+    var debloatTagsInfoTitle: String = ""
+    var debloatTagsInfoIntro: String = ""
+    var debloatLegendSystem: String = ""
+    var debloatSystemAppLabel: String = ""
+    var debloatUserAppLabel: String = ""
+    var debloatSelectWarnTitle: String = ""
+    var debloatSelectWarnBody: (String) -> String = { _0: String -> "" }
+    var debloatSelectWarnConfirm: String = ""
+    var debloatChangedInfo: String = ""
+    var debloatColorGreen: String = ""
+    var debloatColorBlue: String = ""
+    var debloatColorOrange: String = ""
+    var debloatColorRed: String = ""
+    var debloatColorGray: String = ""
+    var permGateTitle: String = ""
+    var permGateDesc: String = ""
+    var permSectionTitle: String = ""
+    var permShizukuTitle: String = ""
+    var permShizukuDesc: String = ""
+    var permNotificationsTitle: String = ""
+    var permNotificationsDesc: String = ""
+    var permBatteryTitle: String = ""
+    var permBatteryDesc: String = ""
+    var permExactAlarmTitle: String = ""
+    var permExactAlarmDesc: String = ""
+    var permGranted: String = ""
+    var permEnable: String = ""
+    var permViaShizukuTitle: String = ""
+    var permViaShizukuDesc: String = ""
+    var permViaShizukuNeedsShizuku: String = ""
+    var permEnableAllViaShizuku: String = ""
+    var permGranting: String = ""
+    var permContinue: String = ""
+    var permContinueNote: String = ""
+    var termsScrollHint: String = ""
+    var debloatSelectAll: String = ""
+    var debloatSelectAllWarnBody: (Int) -> String = { _0: Int -> "" }
+    var debloatResultTitle: String = ""
+    var debloatResultRemoved: (Int) -> String = { _0: Int -> "" }
+    var debloatResultFailedHeader: String = ""
+    var debloatEssentialLabel: String = ""
+    var debloatEssentialNote: String = ""
+    var debloatUserAppRemoveNote: String = ""
+    var threadsTitle: String = ""
+    var threadsDesc: String = ""
+    var threadsRootNote: String = ""
+    var threadsPriorityHigh: String = ""
+    var threadsPriorityNormal: String = ""
+    var threadsPriorityLow: String = ""
+    var aboutPerformanceDesc: String = ""
 
-    globalStatus = "STATUS GLOBAL",
-    percentCompleted = { pct -> "$pct% Concluído" },
-    processing = "Processando",
-    paused = "Pausado",
-    stopped = "Parado",
-    optimizingCount = { done, total -> "Otimizando $done de $total aplicativos..." },
-    newOptimization = "Nova Otimização",
-    pauseOptimization = "Pausar Otimização",
-    startOptimization = "Iniciar Otimização",
-    statusOptimized = { mode -> "Otimizado ($mode)" },
-    statusSkipped = "Ignorado (já otimizado)",
-    statusError = "Erro ao compilar",
-    statusOptimizing = "Compilando...",
-    statusWaiting = "Na fila...",
-    statusPending = "Aguardando...",
-    appDetailPackage = "Pacote",
-    appDetailMode = "Modo usado",
-    appDetailTimestamp = "Otimizado em",
-    appDetailLog = "Saída do comando (pm compile)",
-    appDetailNoLog = "Ainda não foi otimizado - sem saída de comando para mostrar.",
-    appDetailClose = "Fechar",
-    selectedCount = { n -> "$n selecionado(s)" },
-    cancelSelection = "Cancelar",
-    optimizeSelected = { n -> "Otimizar Selecionados ($n)" },
-    addToExceptions = "Adicionar à lista de exceção",
-    removeFromExceptions = "Remover da lista de exceção",
-    excludedLabel = "Não será otimizado",
-    exceptionListButton = { n -> "Exceções ($n)" },
-    exceptionListTitle = "Lista de Exceção",
-    exceptionListEmpty = "Nenhum app na lista de exceção.",
-    removeAction = "Remover",
-    addSelectionToExceptions = "Adicionar seleção à exceção",
-    removeSelectedExceptions = "Remover Selecionados",
-    exceptionSelectedCount = { n -> "$n selecionado(s)" },
-    removeSelectionFromList = "Remover da lista",
-    restrictedAppsButton = "Apps Restritos",
-    restrictedAppsCount = { n -> "Apps Restritos ($n)" },
-    systemAppsButton = "Apps do Sistema",
-    searchAppsButton = "Pesquisar",
-    selectAllButton = "Selecionar tudo",
-    deselectAllButton = "Desmarcar tudo",
+    // Desinstalar Apps do Sistema
+    var debloatTitle: String = ""
+    var debloatSearchApps: String = ""
+    var debloatSectionRemoved: String = ""
+    var debloatRemovedEmpty: String = ""
+    var debloatRemoveButton: String = ""
+    var debloatRestoreButton: String = ""
+    var debloatCategoryRecommended: String = ""
+    var debloatCategoryAdvanced: String = ""
+    var debloatCategoryExpert: String = ""
+    var debloatCategoryRisky: String = ""
+    var debloatCategoryUnknown: String = ""
+    var debloatCategoryDescRecommended: String = ""
+    var debloatCategoryDescAdvanced: String = ""
+    var debloatCategoryDescExpert: String = ""
+    var debloatCategoryDescRisky: String = ""
+    var debloatCategoryDescUnknown: String = ""
+    var debloatConfirmRemoveTitle: String = ""
+    var debloatConfirmRemoveMessage: (String) -> String = { _0: String -> "" }
+    var debloatConfirmRestoreMessage: (String) -> String = { _0: String -> "" }
+    var debloatRiskyWarningTitle: String = ""
+    var debloatRiskyWarningBody: String = ""
+    var debloatRiskyWarningCheckbox: String = ""
+    var debloatConfirmButton: String = ""
+    var debloatCancelButton: String = ""
+    var debloatStatusRemoved: String = ""
+    var debloatFilterRisk: String = ""
+    var debloatFilterStatus: String = ""
+    var debloatFilterAll: String = ""
+    var debloatFilterHideProtected: String = ""
+    var debloatFilterChanged: String = ""
+    var updateMenuTitle: String = ""
+    var updateMenuDesc: String = ""
+    var updateInstalledLabel: String = ""
+    var updateCheckButton: String = ""
+    var updateChecking: String = ""
+    var updateUpToDate: String = ""
+    var updateAvailableMsg: String = ""
+    var updateNowButton: String = ""
+    var updateDownloading: String = ""
+    var updateInstalling: String = ""
+    var updateAwaiting: String = ""
+    var updateContinue: String = ""
+    var updateAutoTitle: String = ""
+    var updateAutoDesc: String = ""
+    var updateNotesLabel: String = ""
+    var updateAllowInstall: String = ""
+    var updateOpenPage: String = ""
+    var updateErrNetwork: String = ""
+    var updateErrRate: String = ""
+    var updateErrNoRelease: String = ""
+    var updateErrInvalid: String = ""
+    var updateErrStorage: String = ""
+    var updateErrSignature: String = ""
+    var updateErrBlocked: String = ""
+    var updateErrNoApk: String = ""
+    var updateErrOther: String = ""
+    var graphicsApplyingTitle: String = ""
+    var graphicsApplyingDesc: String = ""
+    var refreshRateLockLabel: String = ""
+    var refreshRateSupportedNote: String = ""
+    var dpiTitle: String = ""
+    var dpiHubDesc: String = ""
+    var dpiDesc: String = ""
+    var dpiGlobalSection: String = ""
+    var dpiCurrent: String = ""
+    var dpiDefaultChip: String = ""
+    var dpiCustomLabel: String = ""
+    var dpiApply: String = ""
+    var dpiPerAppSection: String = ""
+    var dpiPerAppDesc: String = ""
+    var dpiWarn: String = ""
+    var dpiConfirmTitle: String = ""
+    var dpiConfirmDesc: String = ""
+    var dpiKeep: String = ""
+    var dpiRevert: String = ""
+    var debloatSystemWarnTitle: String = ""
+    var debloatSystemWarnBody: String = ""
+    var debloatSystemWarnConfirm: String = ""
+    var debloatSystemWarnCancel: String = ""
+    var debloatSystemEmptyHint: String = ""
+    var refreshRateNowLabel: String = ""
+    var dpiReading: String = ""
+    var emergencyResetTitle: String = ""
+    var emergencyResetDesc: String = ""
+    var cleanMemTitle: String = ""
+    var cleanMemHubDesc: String = ""
+    var cleanMemDesc: String = ""
+    var cleanMemButton: String = ""
+    var cleanMemWorking: String = ""
+    var cleanMemRefresh: String = ""
+    var cleanMemEmpty: String = ""
+    var cleanMemCount: String = ""
+    var cleanMemDone: String = ""
+    var tileAddTitle: String = ""
+    var tileAddDesc: String = ""
+    var tileAddAction: String = ""
+    var tileAddManual: String = ""
+    var tileAddedMsg: String = ""
+    var tileCancel: String = ""
+    var emergencyOffWarnTitle: String = ""
+    var emergencyOffWarnDesc: String = ""
+    var emergencyOffContinue: String = ""
+    var emergencyOffKeep: String = ""
+    var emergencyOffSureTitle: String = ""
+    var emergencyOffSureDesc: String = ""
+    var emergencyOffConfirm: String = ""
+    var cleanCacheTitle: String = ""
+    var cleanCacheHubDesc: String = ""
+    var cleanCacheDesc: String = ""
+    var cleanCacheButton: String = ""
+    var cleanCacheWorking: String = ""
+    var cleanCacheDone: String = ""
+    var cleanCacheNone: String = ""
+    var whatsNewTitle: String = ""
+    var whatsNewButton: String = ""
+    var whatsNewClose: String = ""
+    var whatsNewBody: String = ""
+    var hwuiTestTitle: String = ""
+    var hwuiTestDesc: String = ""
+    var hwuiTestButton: String = ""
+    var hwuiTestVulkan: String = ""
+    var hwuiTestOpenGl: String = ""
+    var hwuiTestAuto: String = ""
+    var hwuiTestError: String = ""
+    var hwuiTestNote: String = ""
+    var shizukuDogTitle: String = ""
+    var shizukuDogDesc: String = ""
+    var debloatProtectedLabel: String = ""
+    var debloatProtectedNote: String = ""
+    var debloatSelectedCount: (Int) -> String = { _0: Int -> "" }
+    var debloatBulkRemoveButton: String = ""
+    var debloatProcessing: String = ""
+    var debloatErrorGeneric: String = ""
+    var aboutDebloatDesc: String = ""
+    var termsPerformanceDebloatAddendum: String = ""
 
-    settingsTitle = "Configurações",
-    settingsSubtitle = "Ajuste as preferências do sistema e opções de integração.",
-    systemIntegration = "Integração do Sistema",
-    shizukuStatus = "Status do Shizuku",
-    shizukuStatusDesc = "Acesso a APIs protegidas do sistema.",
-    shizukuActive = "Ativo",
-    shizukuInactive = "Inativo",
-    shizukuAuthorize = "Autorizar",
-    shizukuInstall = "Instalar",
-    includeSystemApps = "Incluir apps do sistema",
-    languageSection = "Idioma",
-    langPortuguese = "Português (Brasil)",
-    langEnglish = "Inglês",
-    langSpanish = "Espanhol",
-    langRomanian = "Romeno",
-    langFrench = "Francês",
-    langChinese = "Chinês",
-    langJapanese = "Japonês",
-    langKorean = "Coreano",
-    langHindi = "Hindi",
-    langPortugal = "Português (Portugal)",
-    scheduleTitle = "Agendar",
-    scheduleSubtitle = "Crie grupos com os apps que você quiser e programe o horário que preferir para eles se otimizarem sozinhos.",
-    scheduleWarningTitle = "Atenção: depuração sem fio",
-    scheduleWarningDesc = "Se você ativa o Shizuku por depuração sem fio, os horários podem atrasar quando o celular dorme profundamente (a conexão do Shizuku pode cair). O app tenta de novo automaticamente a cada 15 minutos. Com root ou cabo USB, isso não acontece.",
-    scheduleExactAlarmWarningTitle = "Permissão de alarme exato necessária",
-    scheduleExactAlarmWarningDesc = "Para os horários rodarem no minuto certo (não só a cada 15 min), o Android exige uma permissão extra a partir da versão 12.",
-    scheduleExactAlarmWarningButton = "Conceder permissão",
-    scheduleGroupsSection = "Grupos",
-    scheduleCreateGroupButton = "Criar grupo",
-    scheduleGroupsEmpty = "Nenhum grupo criado ainda. Crie um grupo com o nome que você quiser para começar.",
-    scheduleGroupNamePlaceholder = "Escolha um nome para o grupo",
-    scheduleAppsCount = { n -> "$n app(s)" },
-    scheduleListSection = "Horários",
-    scheduleCreateButton = "Criar horário",
-    scheduleNeedsGroupFirst = "Crie um grupo primeiro para poder agendar um horário.",
-    scheduleListEmpty = "Nenhum horário programado ainda.",
-    scheduleEveryDay = "Todo dia",
-    scheduleNamePlaceholder = "Escolha um nome para este horário",
-    scheduleTimeLabel = "Horário",
-    scheduleDaysLabel = "Dias da semana",
-    scheduleDaysHint = "Deixe tudo desmarcado para rodar todo dia.",
-    scheduleModeLabel = "Modo de otimização",
-    scheduleSecondsLabel = "Segundos",
-    scheduleEnabledLabel = "Horário ativado",
-    scheduleSaveButton = "Salvar horário",
-    scheduleHistorySection = "Histórico",
-    scheduleHistoryEmpty = "Nenhuma execução programada ainda.",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erro(s)" else "$ok ok" },
-    scheduleClearHistoryButton = "Limpar",
-    appearance = "Aparência",
-    darkMode = "Modo Escuro",
-    lightMode = "Modo Claro",
-    aboutSection = "Sobre",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "Permite que o OtimizadorDroid execute operações avançadas de otimização sem precisar de root direto.",
-    appVersionLabel = "Versão do aplicativo",
-    manageInShizukuApp = "Gerenciar no app Shizuku",
-    shizukuBatteryButton = "Liberar bateria para o Shizuku",
-    shizukuBatteryDesc = "Em depuração sem fio, o Shizuku pode se desconectar quando a tela dorme profundamente. Liberar a bateria dele também ajuda a manter a conexão.",
-    languageMenuDesc = "Escolha o idioma do aplicativo",
-    appearanceMenuDesc = "Tema, cores e efeitos visuais",
-    aboutMenuDesc = "Modos de otimização, Shizuku e versão",
-    backAction = "Voltar",
-    liquidGlassToggle = "Efeito Vidro",
-    liquidGlassDesc = "Fundo animado e vidro translúcido. Desative para um visual mais simples e leve.",
-    glassOpacityLabel = { pct -> "Transparência do vidro: $pct%" },
-    glassOpacityDesc = "Arraste para deixar os cards mais transparentes (mais vidro) ou mais sólidos (mais leve para o celular).",
-    addAppButton = "Adicionar app",
-    addAppDialogTitle = "Encontrar aplicativo",
-    addAppSearchPlaceholder = "Buscar por nome...",
-    addAppEmpty = "Nenhum app encontrado.",
-    refreshAppsButton = "Atualizar",
-    addAppConfirmButton = { n -> "Adicionar à lista ($n)" },
-    completedStatus = "Concluído",
-    termsSection = "Termos de Uso e Responsabilidade",
-    termsMenuDesc = "Riscos, limitações e responsabilidade do usuário",
+}
+
+val PortugueseStrings = Strings().apply {
+    navHome = "Início"
+    navOptimize = "Otimizar"
+    navSchedule = "Agendar"
+    navSettings = "Configurações"
+    topBarTitle = "OtimizadorDroid"
+
+    systemStatus = "Status do Sistema"
+    readyToOptimize = "Pronto para Otimizar"
+    waitingShizukuPermission = "Aguardando permissão do Shizuku"
+    shizukuNotFound = "Shizuku não encontrado"
+    shizukuDisabled = "Shizuku desativado"
+    shizukuConnecting = "Conectando ao Shizuku..."
+    appsDetected = { count -> "$count aplicativos detectados" }
+    grantShizukuAccess = "Conceder acesso via Shizuku"
+    modeSpeedNormalTitle = "Otimização Rápida"
+    modeSpeedNormalDesc = "Otimização baseada no uso, com instalação rápida e desempenho equilibrado."
+    aboutSpeedNormalDesc = "Usa o modo speed-profile, padrão do ART: guiado pelo perfil de uso real do app, compila só os trechos \"quentes\" identificados enquanto você usa. Mais rápido de gerar - é o que o próprio Android faz sozinho em segundo plano normalmente."
+    modeSpeedCompleteTitle = "Otimização Completa"
+    modeSpeedCompleteDesc = "Otimização máxima, com maior tempo de compilação e melhor desempenho na execução."
+    aboutSpeedCompleteDesc = "Usa o modo speed: compilação AOT completa e agressiva, recompila o app inteiro de uma vez (não depende de perfil de uso). Demora mais, mas maximiza o desempenho porque nada fica interpretado/just-in-time depois."
+    modeExtremeTitle = "Otimização Extrema"
+    modeExtremeDesc = "O máximo que o Android consegue extrair de performance - compila absolutamente tudo, sem exceção."
+    aboutExtremeDesc = "Usa o modo everything: o filtro de compilação mais agressivo do ART, força a compilação AOT de literalmente todos os métodos, inclusive os que o próprio modo speed normalmente pula (métodos muito grandes, por exemplo). Demora mais que o modo Completo, mas espreme o último pouco de desempenho possível."
+    optimizeNow = "Otimizar Agora"
+
+    globalStatus = "STATUS GLOBAL"
+    percentCompleted = { pct -> "$pct% Concluído" }
+    processing = "Processando"
+    paused = "Pausado"
+    stopped = "Parado"
+    optimizingCount = { done, total -> "Otimizando $done de $total aplicativos..." }
+    newOptimization = "Nova Otimização"
+    pauseOptimization = "Pausar Otimização"
+    startOptimization = "Iniciar Otimização"
+    statusOptimized = { mode -> "Otimizado ($mode)" }
+    statusSkipped = "Ignorado (já otimizado)"
+    statusError = "Erro ao compilar"
+    statusOptimizing = "Compilando..."
+    statusWaiting = "Na fila..."
+    statusPending = "Aguardando..."
+    appDetailPackage = "Pacote"
+    appDetailMode = "Modo usado"
+    appDetailTimestamp = "Otimizado em"
+    appDetailLog = "Saída do comando (pm compile)"
+    appDetailNoLog = "Ainda não foi otimizado - sem saída de comando para mostrar."
+    appDetailClose = "Fechar"
+    selectedCount = { n -> "$n selecionado(s)" }
+    cancelSelection = "Cancelar"
+    optimizeSelected = { n -> "Otimizar Selecionados ($n)" }
+    addToExceptions = "Adicionar à lista de exceção"
+    removeFromExceptions = "Remover da lista de exceção"
+    excludedLabel = "Não será otimizado"
+    exceptionListButton = { n -> "Exceções ($n)" }
+    exceptionListTitle = "Lista de Exceção"
+    exceptionListEmpty = "Nenhum app na lista de exceção."
+    removeAction = "Remover"
+    addSelectionToExceptions = "Adicionar seleção à exceção"
+    removeSelectedExceptions = "Remover Selecionados"
+    exceptionSelectedCount = { n -> "$n selecionado(s)" }
+    removeSelectionFromList = "Remover da lista"
+    restrictedAppsButton = "Apps Restritos"
+    restrictedAppsCount = { n -> "Apps Restritos ($n)" }
+    systemAppsButton = "Apps do Sistema"
+    searchAppsButton = "Pesquisar"
+    selectAllButton = "Selecionar tudo"
+    deselectAllButton = "Desmarcar tudo"
+
+    settingsTitle = "Configurações"
+    settingsSubtitle = "Ajuste as preferências do sistema e opções de integração."
+    systemIntegration = "Integração do Sistema"
+    shizukuStatus = "Status do Shizuku"
+    shizukuStatusDesc = "Acesso a APIs protegidas do sistema."
+    shizukuActive = "Ativo"
+    shizukuInactive = "Inativo"
+    shizukuAuthorize = "Autorizar"
+    shizukuInstall = "Instalar"
+    includeSystemApps = "Incluir apps do sistema"
+    languageSection = "Idioma"
+    langPortuguese = "Português (Brasil)"
+    langEnglish = "Inglês"
+    langSpanish = "Espanhol"
+    langRomanian = "Romeno"
+    langFrench = "Francês"
+    langChinese = "Chinês"
+    langJapanese = "Japonês"
+    langKorean = "Coreano"
+    langHindi = "Hindi"
+    langPortugal = "Português (Portugal)"
+    scheduleTitle = "Agendar"
+    scheduleSubtitle = "Crie grupos com os apps que você quiser e programe o horário que preferir para eles se otimizarem sozinhos."
+    scheduleWarningTitle = "Atenção: depuração sem fio"
+    scheduleWarningDesc = "Se você ativa o Shizuku por depuração sem fio, os horários podem atrasar quando o celular dorme profundamente (a conexão do Shizuku pode cair). O app tenta de novo automaticamente a cada 15 minutos. Com root ou cabo USB, isso não acontece."
+    scheduleExactAlarmWarningTitle = "Permissão de alarme exato necessária"
+    scheduleExactAlarmWarningDesc = "Para os horários rodarem no minuto certo (não só a cada 15 min), o Android exige uma permissão extra a partir da versão 12."
+    scheduleExactAlarmWarningButton = "Conceder permissão"
+    scheduleGroupsSection = "Grupos"
+    scheduleCreateGroupButton = "Criar grupo"
+    scheduleGroupsEmpty = "Nenhum grupo criado ainda. Crie um grupo com o nome que você quiser para começar."
+    scheduleGroupNamePlaceholder = "Escolha um nome para o grupo"
+    scheduleAppsCount = { n -> "$n app(s)" }
+    scheduleListSection = "Horários"
+    scheduleCreateButton = "Criar horário"
+    scheduleNeedsGroupFirst = "Crie um grupo primeiro para poder agendar um horário."
+    scheduleListEmpty = "Nenhum horário programado ainda."
+    scheduleEveryDay = "Todo dia"
+    scheduleNamePlaceholder = "Escolha um nome para este horário"
+    scheduleTimeLabel = "Horário"
+    scheduleDaysLabel = "Dias da semana"
+    scheduleDaysHint = "Deixe tudo desmarcado para rodar todo dia."
+    scheduleModeLabel = "Modo de otimização"
+    scheduleSecondsLabel = "Segundos"
+    scheduleEnabledLabel = "Horário ativado"
+    scheduleSaveButton = "Salvar horário"
+    scheduleHistorySection = "Histórico"
+    scheduleHistoryEmpty = "Nenhuma execução programada ainda."
+    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erro(s)" else "$ok ok" }
+    scheduleClearHistoryButton = "Limpar"
+    appearance = "Aparência"
+    darkMode = "Modo Escuro"
+    lightMode = "Modo Claro"
+    aboutSection = "Sobre"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "Permite que o OtimizadorDroid execute operações avançadas de otimização sem precisar de root direto."
+    appVersionLabel = "Versão do aplicativo"
+    manageInShizukuApp = "Gerenciar no app Shizuku"
+    shizukuBatteryButton = "Liberar bateria para o Shizuku"
+    shizukuBatteryDesc = "Em depuração sem fio, o Shizuku pode se desconectar quando a tela dorme profundamente. Liberar a bateria dele também ajuda a manter a conexão."
+    languageMenuDesc = "Escolha o idioma do aplicativo"
+    appearanceMenuDesc = "Tema, cores e efeitos visuais"
+    aboutMenuDesc = "Modos de otimização, Shizuku e versão"
+    backAction = "Voltar"
+    liquidGlassToggle = "Efeito Vidro"
+    liquidGlassDesc = "Fundo animado e vidro translúcido. Desative para um visual mais simples e leve."
+    glassOpacityLabel = { pct -> "Transparência do vidro: $pct%" }
+    glassOpacityDesc = "Arraste para deixar os cards mais transparentes (mais vidro) ou mais sólidos (mais leve para o celular)."
+    addAppButton = "Adicionar app"
+    addAppDialogTitle = "Encontrar aplicativo"
+    addAppSearchPlaceholder = "Buscar por nome..."
+    addAppEmpty = "Nenhum app encontrado."
+    refreshAppsButton = "Atualizar"
+    addAppConfirmButton = { n -> "Adicionar à lista ($n)" }
+    completedStatus = "Concluído"
+    termsSection = "Termos de Uso e Responsabilidade"
+    termsMenuDesc = "Riscos, limitações e responsabilidade do usuário"
     termsBody = """O OtimizadorDroid executa operações reais no sistema Android através do Shizuku, incluindo recompilação de aplicativos (pm compile) com privilégios elevados de shell. Ao usar este aplicativo, você reconhece que:
 
 • As Otimizações Completa e Extrema podem levar bastante tempo e consumir bateria e processamento durante a recompilação - a Extrema especialmente, por recompilar literalmente tudo, sem exceção.
 • Embora o Android trate essas operações de forma segura, interromper o processo no meio pode deixar um app temporariamente com a otimização incompleta (sem causar dano permanente).
 • Excluir um app de sistema por engano da lista de exceção não afeta o funcionamento dele - a exceção só impede a recompilação, nunca desinstala ou desativa nada.
 • Este aplicativo não é afiliado ao Google, à Android Open Source Project nem ao projeto Shizuku.
-• O uso é de inteira responsabilidade do usuário. O desenvolvedor não se responsabiliza por eventuais instabilidades, lentidão temporária ou qualquer outro efeito colateral resultante do uso deste aplicativo.""",
-    termsAcceptButton = "OK, entendi e aceito",
-    termsGateTitle = "Antes de começar",
-    debugLogToggle = "Registrar log de depuração",
-    debugLogDesc = "Ative antes de reproduzir um problema e desative depois de reproduzir. Depois, use \"Exportar logs\" abaixo para salvar tudo em um arquivo .txt.",
-    debugLogSection = "Log de Depuração",
-    debugLogMenuDesc = "Ative para diagnosticar problemas e exporte o resultado",
-    debugLogRecordingIndicator = "Gravando log",
-    notificationPermissionTitle = "Notificações",
-    notificationPermissionDesc = "O OtimizadorDroid roda a otimização de verdade em segundo plano, mesmo com a tela apagada. Para você acompanhar o progresso, precisamos da sua permissão para mostrar uma notificação.",
-    notificationPermissionContinue = "Continuar",
-    batteryOptimizationButton = "Otimização de Bateria",
-    batteryOptimizationDesc = "Alguns celulares (Xiaomi, Samsung, etc.) matam o app durante a otimização com a tela desligada, mesmo com a notificação ativa. Libere aqui para a otimização rodar até o fim de forma confiável.",
-    batteryOptimizationActive = "Ativada",
-    batteryOptimizationInactive = "Desativada",
-    batteryOptimizationActivate = "Ativar",
-    keepScreenOnToggle = "Manter tela ligada durante a otimização",
-    keepScreenOnDesc = "A tela pode escurecer e parecer desligada depois de alguns segundos, só para economizar bateria - mas o aparelho não trava nem dorme de verdade, então a otimização continua rodando normalmente. Recomendado para celulares que não funcionam direito com a tela bloqueada. A maioria não precisa disso.",
-    keepScreenOnMenuDesc = "Evitar que a otimização pare com a tela apagada",
-    screenDimDelayLabel = { s -> "Escurecer depois de $s segundos" },
-    screenDimDelayDesc = "Depois desse tempo, a tela fica preta na hora - mas o aparelho continua acordado, sem travar nem dormir de verdade.",
-    screenDimOnlyWhileOptimizingWarning = "Atenção: esse recurso só funciona enquanto o app está de fato otimizando - não mantém a tela ligada fora disso.",
-    exportLogsButton = "Exportar log de depuração e erro",
-    openLogFolderButton = "Abrir pasta do log",
-    logsSavedMessage = { filename -> "Log salvo em $filename" },
-    logsSaveFailed = "Não foi possível salvar o log.",
-    exportFolderDefault = "Salva na pasta Download como padrão.",
-    changeDownloadFolderButton = "Mudar a pasta de Download",
-    exportFolderCustom = { name -> "Salvando em: $name" },
-    exportFolderReset = "Voltar para a pasta Download padrão",
-    privacySection = "Política de Privacidade",
-    privacyMenuDesc = "O que o app acessa, guarda e nunca compartilha",
+• O uso é de inteira responsabilidade do usuário. O desenvolvedor não se responsabiliza por eventuais instabilidades, lentidão temporária ou qualquer outro efeito colateral resultante do uso deste aplicativo."""
+    termsAcceptButton = "OK, entendi e aceito"
+    termsGateTitle = "Antes de começar"
+    debugLogToggle = "Registrar log de depuração"
+    debugLogDesc = "Ative antes de reproduzir um problema e desative depois de reproduzir. Depois, use \"Exportar logs\" abaixo para salvar tudo em um arquivo .txt."
+    debugLogSection = "Log de Depuração"
+    debugLogMenuDesc = "Ative para diagnosticar problemas e exporte o resultado"
+    debugLogRecordingIndicator = "Gravando log"
+    notificationPermissionTitle = "Notificações"
+    notificationPermissionDesc = "O OtimizadorDroid roda a otimização de verdade em segundo plano, mesmo com a tela apagada. Para você acompanhar o progresso, precisamos da sua permissão para mostrar uma notificação."
+    notificationPermissionContinue = "Continuar"
+    batteryOptimizationButton = "Otimização de Bateria"
+    batteryOptimizationDesc = "Alguns celulares (Xiaomi, Samsung, etc.) matam o app durante a otimização com a tela desligada, mesmo com a notificação ativa. Libere aqui para a otimização rodar até o fim de forma confiável."
+    batteryOptimizationActive = "Ativada"
+    batteryOptimizationInactive = "Desativada"
+    batteryOptimizationActivate = "Ativar"
+    keepScreenOnToggle = "Manter tela ligada durante a otimização"
+    keepScreenOnDesc = "A tela pode escurecer e parecer desligada depois de alguns segundos, só para economizar bateria - mas o aparelho não trava nem dorme de verdade, então a otimização continua rodando normalmente. Recomendado para celulares que não funcionam direito com a tela bloqueada. A maioria não precisa disso."
+    keepScreenOnMenuDesc = "Evitar que a otimização pare com a tela apagada"
+    screenDimDelayLabel = { s -> "Escurecer depois de $s segundos" }
+    screenDimDelayDesc = "Depois desse tempo, a tela fica preta na hora - mas o aparelho continua acordado, sem travar nem dormir de verdade."
+    screenDimOnlyWhileOptimizingWarning = "Atenção: esse recurso só funciona enquanto o app está de fato otimizando - não mantém a tela ligada fora disso."
+    exportLogsButton = "Exportar log de depuração e erro"
+    openLogFolderButton = "Abrir pasta do log"
+    logsSavedMessage = { filename -> "Log salvo em $filename" }
+    logsSaveFailed = "Não foi possível salvar o log."
+    exportFolderDefault = "Salva na pasta Download como padrão."
+    changeDownloadFolderButton = "Mudar a pasta de Download"
+    exportFolderCustom = { name -> "Salvando em: $name" }
+    exportFolderReset = "Voltar para a pasta Download padrão"
+    privacySection = "Política de Privacidade"
+    privacyMenuDesc = "O que o app acessa, guarda e nunca compartilha"
     privacyBody = """POLÍTICA DE PRIVACIDADE DO OTIMIZADORDROID
 
 1. Dados que o aplicativo acessa
 O OtimizadorDroid acessa a lista de aplicativos instalados no seu celular (nome e identificador de pacote) através do sistema Android, para montar a lista de apps que podem ser otimizados. Também gera e guarda, para cada app, o status da otimização (se já foi compilado, quando, com qual modo, e a saída de texto do comando de compilação).
 
 2. Onde esses dados ficam
-Todos os dados acima ficam guardados exclusivamente no seu celular, em um banco de dados local e em preferências do próprio aplicativo. O OtimizadorDroid não possui servidor próprio, não solicita permissão de internet e não envia nenhum desses dados para fora do seu aparelho automaticamente.
+Todos os dados acima ficam guardados exclusivamente no seu celular, em um banco de dados local e em preferências do próprio aplicativo. O OtimizadorDroid não possui servidor próprio e não envia nenhum desses dados para fora do seu aparelho. A permissão de internet é usada apenas para consultar e baixar atualizações do app no GitHub.
 
 3. Log de depuração e log de erro
 Ao ativar manualmente a opção "Registrar log de depuração" (em Configurações), o app passa a gravar localmente, em um arquivo de texto, os comandos executados e suas respostas, incluindo nomes de pacotes dos apps otimizados. Da mesma forma, se o app travar, um registro técnico do erro é salvo automaticamente em um arquivo local. Esses arquivos só saem do seu celular se você mesmo, manualmente, tocar em exportar e compartilhar o arquivo com alguém - o app nunca os envia sozinho.
@@ -397,21 +638,21 @@ O OtimizadorDroid não compartilha, vende ou transmite nenhum dado seu para terc
 Para executar a otimização, o OtimizadorDroid se conecta ao Shizuku, um projeto de código aberto de terceiros, não afiliado ao desenvolvedor deste app. Essa conexão acontece inteiramente no seu próprio aparelho, sem envolver internet, e serve apenas para que o Shizuku execute, com a permissão que você concedeu a ele, o comando de otimização solicitado.
 
 6. Permissões do aplicativo
-Consultar apps instalados (montar a lista), notificações (mostrar o progresso), executar em primeiro plano e não deixar a tela dormir (para a otimização não ser interrompida), e ignorar otimização de bateria (opcional, você decide). O app NÃO solicita câmera, microfone, contatos, localização, SMS, ligações ou internet.
+Consultar apps instalados (montar a lista), notificações (mostrar o progresso), executar em primeiro plano e não deixar a tela dormir (para a otimização não ser interrompida), e ignorar otimização de bateria (opcional, você decide). O app NÃO solicita câmera, microfone, contatos, localização, SMS ou ligações. A internet é usada só para verificar e baixar atualizações no GitHub, e a permissão de instalar pacotes serve para instalar essas atualizações.
 
 7. Seus direitos
 Como todos os dados ficam só no seu celular, você tem controle total: pode limpar o cache/dados do app pelas configurações do Android a qualquer momento, apagando tudo que foi armazenado localmente. Desinstalar o app remove todos os dados junto.
 
 8. Alterações
-Esta política pode ser atualizada caso o aplicativo passe a acessar novos dados no futuro; a versão mais recente sempre estará disponível aqui, dentro do app.""",
-    dataSafetySection = "Segurança dos Dados",
+Esta política pode ser atualizada caso o aplicativo passe a acessar novos dados no futuro; a versão mais recente sempre estará disponível aqui, dentro do app."""
+    dataSafetySection = "Segurança dos Dados"
     dataSafetyBody = """RESUMO DE SEGURANÇA DOS DADOS
 
 • Coleta de dados: o OtimizadorDroid não coleta nenhum dado pessoal (nome, e-mail, telefone, localização, contatos, fotos, etc.).
 
 • Dados processados no aparelho: lista de apps instalados e status de otimização - processados e guardados apenas localmente, nunca enviados para fora do celular.
 
-• Conexão com a internet: o app não solicita permissão de internet e não consegue se conectar a nenhum servidor.
+• Conexão com a internet: usada somente para verificar e baixar atualizações do app no GitHub (github.com). Nenhum dado seu é enviado.
 
 • Compartilhamento com terceiros: nenhum. Não há SDKs de publicidade, analytics ou rastreamento.
 
@@ -421,8 +662,8 @@ Esta política pode ser atualizada caso o aplicativo passe a acessar novos dados
 
 • Logs técnicos (depuração/erro): só existem se você ativar manualmente. Quando ativado, também registra as ações realizadas no app (como adicionar/remover apps da lista ou dos restritos) e informações do próprio aparelho (marca, modelo e versão do Android), só para ajudar a diagnosticar problemas específicos daquele aparelho. Fica salvo localmente, e só sai do aparelho se você mesmo exportar e compartilhar o arquivo.
 
-Este resumo reflete exatamente o comportamento do código do aplicativo e pode ser usado como referência ao preencher a seção "Segurança dos dados" do Google Play Console.""",
-    shizukuInfoSection = "Sobre o Shizuku",
+Este resumo reflete exatamente o comportamento do código do aplicativo e pode ser usado como referência ao preencher a seção "Segurança dos dados" do Google Play Console."""
+    shizukuInfoSection = "Sobre o Shizuku"
     shizukuInfoBody = """O QUE É O SHIZUKU
 
 Shizuku é um projeto de código aberto, de terceiros, que permite que aplicativos comuns executem operações do sistema Android que normalmente exigiriam root - como recompilar apps (comando `pm compile`) - usando o mesmo nível de acesso que o computador tem quando conectado por ADB.
@@ -437,199 +678,439 @@ Como funciona na prática
 Essa conexão acontece inteiramente no seu aparelho, sem internet envolvida. O OtimizadorDroid só recebe de volta o texto de saída desse comando (ex.: sucesso ou erro), nada além disso.
 
 Responsabilidade
-O Shizuku tem seu próprio código, política de privacidade e termos - recomendamos consultar diretamente o projeto Shizuku para detalhes sobre o funcionamento interno dele. O OtimizadorDroid é responsável apenas pelo uso que faz da API pública do Shizuku, descrito acima.""",
-)
+O Shizuku tem seu próprio código, política de privacidade e termos - recomendamos consultar diretamente o projeto Shizuku para detalhes sobre o funcionamento interno dele. O OtimizadorDroid é responsável apenas pelo uso que faz da API pública do Shizuku, descrito acima."""
 
-val EnglishStrings = Strings(
-    navHome = "Home",
-    navOptimize = "Optimize",
-    navSchedule = "Schedule",
-    navSettings = "Settings",
-    topBarTitle = "Droid Optimizer",
+    navPerformance = "Desempenho"
+    navDebloat = "Remover"
 
-    systemStatus = "System Status",
-    readyToOptimize = "Ready to Optimize",
-    waitingShizukuPermission = "Waiting for Shizuku permission",
-    shizukuNotFound = "Shizuku not found",
-    shizukuDisabled = "Shizuku disabled",
-    shizukuConnecting = "Connecting to Shizuku...",
-    appsDetected = { count -> "$count apps detected" },
-    grantShizukuAccess = "Grant access via Shizuku",
-    modeSpeedNormalTitle = "Quick Optimization",
-    modeSpeedNormalDesc = "Usage-based optimization, with fast setup and balanced performance.",
-    aboutSpeedNormalDesc = "Uses ART's default speed-profile mode: guided by the app's real usage profile, only compiling the \"hot\" code paths identified while you use it. Faster to generate - this is what Android itself already does in the background normally.",
-    modeSpeedCompleteTitle = "Full Optimization",
-    modeSpeedCompleteDesc = "Maximum optimization, with longer compile time and better runtime performance.",
-    aboutSpeedCompleteDesc = "Uses the speed mode: full, aggressive AOT compilation, recompiling the whole app at once (not usage-profile dependent). Takes longer, but maximizes performance since nothing stays interpreted/just-in-time afterward.",
-    modeExtremeTitle = "Extreme Optimization",
-    modeExtremeDesc = "The absolute most performance Android can squeeze out - compiles everything, no exceptions.",
-    aboutExtremeDesc = "Uses the everything mode: ART's most aggressive compiler filter, forcing AOT compilation of literally every method, including ones the speed mode itself normally skips (very large methods, for example). Takes longer than Complete mode, but squeezes out the last bit of possible performance.",
-    optimizeNow = "Optimize Now",
+    performanceTitle = "Modo Desempenho"
+    performanceSystemSection = "Ajustes do Sistema"
+    performanceRendererTitle = "Renderização Gráfica"
+    performanceRendererDesc = "Escolhe o backend gráfico (HWUI) que desenha a interface dos apps. Automático deixa o Android decidir; forçar um dos dois pode mudar fluidez e consumo de bateria conforme o aparelho."
+    performanceRendererAuto = "Automático"
+    performanceRendererOpenGl = "OpenGL (Compatibilidade)"
+    performanceRendererVulkan = "Vulkan (Desempenho)"
+    performanceRefreshRateTitle = "Taxa de Atualização"
+    performanceRefreshRateDesc = "Define o limite de Hz da tela. Economia de Bateria trava em 60Hz; Máxima Suavidade eleva ao teto que o aparelho suportar."
+    performanceRefreshAuto = "Automática"
+    performanceRefreshBattery = "Economia de Bateria"
+    performanceRefreshSmooth = "Máxima Suavidade"
+    performancePerAppSection = "Ajustes por Aplicativo"
+    performanceAngleTitle = "Driver Gráfico"
+    performanceAngleDesc = "Força o app selecionado a usar o driver gráfico ANGLE em vez do driver nativo do aparelho - pode ajudar jogos com engasgos ou bugs visuais específicos."
+    performancePriorityTitle = "Prioridade em 2º Plano"
+    performancePriorityDesc = "Mantém o app selecionado fora da hibernação do sistema (Doze/App Standby), para ele continuar respondendo rápido mesmo em segundo plano."
+    performanceSearchApps = "Buscar aplicativo..."
+    performanceNoApps = "Nenhum aplicativo encontrado."
+    performanceShizukuRequiredNote = "Esses ajustes exigem o Shizuku conectado - conceda o acesso na tela Início para aplicá-los."
+    performanceHubHwuiDesc = "Renderizador, caches e sobreposições de hardware."
+    performanceHubGraphicsApi = "Modo API Gráfica"
+    performanceHubGraphicsApiDesc = "Force cada app a usar ANGLE ou o driver gráfico nativo."
+    performanceHubRefreshRateDesc = "Taxa mínima e máxima do sistema, e uma taxa específica por app."
+    performanceHubThreads = "Threads por App"
+    performanceHubThreadsDesc = "Prioridade de agendamento de cada app em segundo plano."
+    hwuiResetTitle = "Redefinir ajustes de HWUI"
+    hwuiResetDesc = "Devolve o renderizador ao padrão do sistema."
+    hwuiResetButton = "Redefinir"
+    hwuiRestartUiTitle = "Reiniciar a interface do sistema"
+    hwuiRestartUiDesc = "Reinicia a System UI para que a mudança de renderizador valha também lá."
+    hwuiRestartUiButton = "Reiniciar"
+    graphicsApiTitle = "Modo API Gráfica"
+    graphicsApiDesc = "Força os apps a usar ANGLE (tradução para Vulkan) ou o driver nativo GLES/Vulkan."
+    graphicsApiDefault = "Padrão"
+    graphicsApiNative = "Nativo"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "Taxa de atualização por app"
+    refreshRatePerAppDesc = "Escolha uma taxa para cada app - aplicada ao abrir e revertida ao sair dele."
+    refreshRateSystemDefault = "Taxa do sistema"
+    refreshRateMinLabel = "Taxa mínima"
+    refreshRateMaxLabel = "Taxa máxima"
+    hwuiApplyingTitle = "Aplicando motor de renderização..."
+    hwuiApplyingDesc = "Aguarde um instante. A tela pode piscar durante a troca."
+    debloatFilterTags = "Etiquetas"
+    debloatFilterSystemApps = "Apps do sistema"
+    debloatTagsSearch = "Pesquisar etiqueta..."
+    debloatTagsInfoTitle = "Sobre as etiquetas"
+    debloatTagsInfoIntro = "Cada app tem uma etiqueta colorida que indica o quanto é seguro removê-lo. Quanto mais quente a cor, maior o risco."
+    debloatLegendSystem = "Ícone do Android: indica que o app é do sistema, ou seja, já veio instalado no aparelho."
+    debloatSystemAppLabel = "App do sistema"
+    debloatUserAppLabel = "Instalado por você"
+    debloatSelectWarnTitle = "Atenção antes de selecionar"
+    debloatSelectWarnBody = { app -> "Você está selecionando \"$app\" para ser removido do aparelho. Ele sai apenas do seu perfil de usuário e pode ser restaurado depois na aba Restaurar backup, mas tenha certeza de que não precisa dele. Veja a etiqueta dele abaixo:" }
+    debloatSelectWarnConfirm = "Entendi, selecionar"
+    debloatChangedInfo = "Aqui ficam os apps que você removeu. Toque em Restaurar para trazer um app de volta ao aparelho."
+    debloatColorGreen = "Verde"
+    debloatColorBlue = "Azul"
+    debloatColorOrange = "Laranja"
+    debloatColorRed = "Vermelho"
+    debloatColorGray = "Cinza"
+    permGateTitle = "Permissões do aplicativo"
+    permGateDesc = "Ative as permissões abaixo para o OtimizadorDroid funcionar por completo. Você pode ativar uma por uma ou, com o Shizuku autorizado, todas de uma vez."
+    permSectionTitle = "Permissões"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Necessário para otimizar, desinstalar apps do sistema e ajustar o desempenho, sem root."
+    permNotificationsTitle = "Notificações"
+    permNotificationsDesc = "Mostra o progresso da otimização enquanto o app está em segundo plano."
+    permBatteryTitle = "Sem restrição de bateria"
+    permBatteryDesc = "Evita que o sistema interrompa a otimização com a tela desligada."
+    permExactAlarmTitle = "Alarmes e lembretes"
+    permExactAlarmDesc = "Permite que as otimizações agendadas comecem no horário exato."
+    permGranted = "Ativada"
+    permEnable = "Ativar"
+    permViaShizukuTitle = "Ativar tudo de uma vez"
+    permViaShizukuDesc = "O Shizuku concede notificações, bateria e alarmes exatos de uma só vez, sem abrir várias telas."
+    permViaShizukuNeedsShizuku = "Para usar esta opção, primeiro autorize o Shizuku na primeira linha da lista."
+    permEnableAllViaShizuku = "Ativar todas pelo Shizuku"
+    permGranting = "Ativando permissões..."
+    permContinue = "Continuar"
+    permContinueNote = "Você pode continuar agora e ativar o que faltar depois."
+    termsScrollHint = "Role até o final do texto para poder aceitar."
+    debloatSelectAll = "Selecionar todos"
+    debloatSelectAllWarnBody = { n -> "Você vai selecionar ${n} apps desta etiqueta de uma só vez. Eles serão removidos do seu perfil de usuário e poderão ser restaurados depois na aba Restaurar backup. Confira a lista antes de remover." }
+    debloatResultTitle = "Resultado da remoção"
+    debloatResultRemoved = { n -> "${n} app(s) removido(s) com sucesso. Eles estão na aba Restaurar backup, onde você pode restaurá-los." }
+    debloatResultFailedHeader = "Não foi possível remover:"
+    debloatEssentialLabel = "Essencial do sistema"
+    debloatEssentialNote = "Essencial para o funcionamento do aparelho. Removê-lo pode travar o celular, e por isso pedimos uma confirmação extra."
+    debloatUserAppRemoveNote = "Este app foi instalado por você: a remoção é definitiva e ele não poderá ser restaurado pela aba Restaurar backup."
+    threadsTitle = "Threads por App"
+    threadsDesc = "Prioridade de agendamento em segundo plano de cada app, via App Standby do Android."
+    threadsRootNote = "Fixar núcleos de CPU (big.LITTLE) exige root e não está disponível aqui - só a prioridade abaixo é aplicada."
+    threadsPriorityHigh = "Alta"
+    threadsPriorityNormal = "Normal"
+    threadsPriorityLow = "Baixa"
+    aboutPerformanceDesc = "Reúne ajustes avançados de sistema (motor gráfico, taxa de atualização, driver gráfico e prioridade em segundo plano por app) - tudo via Shizuku, sem precisar de root."
 
-    globalStatus = "GLOBAL STATUS",
-    percentCompleted = { pct -> "$pct% Complete" },
-    processing = "Processing",
-    paused = "Paused",
-    stopped = "Stopped",
-    optimizingCount = { done, total -> "Optimizing $done of $total apps..." },
-    newOptimization = "New Optimization",
-    pauseOptimization = "Pause Optimization",
-    startOptimization = "Start Optimization",
-    statusOptimized = { mode -> "Optimized ($mode)" },
-    statusSkipped = "Skipped (already optimized)",
-    statusError = "Compile error",
-    statusOptimizing = "Compiling...",
-    statusWaiting = "In queue...",
-    statusPending = "Waiting...",
-    appDetailPackage = "Package",
-    appDetailMode = "Mode used",
-    appDetailTimestamp = "Optimized at",
-    appDetailLog = "Command output (pm compile)",
-    appDetailNoLog = "Not optimized yet - no command output to show.",
-    appDetailClose = "Close",
-    selectedCount = { n -> "$n selected" },
-    cancelSelection = "Cancel",
-    optimizeSelected = { n -> "Optimize Selected ($n)" },
-    addToExceptions = "Add to exception list",
-    removeFromExceptions = "Remove from exception list",
-    excludedLabel = "Will not be optimized",
-    exceptionListButton = { n -> "Exceptions ($n)" },
-    exceptionListTitle = "Exception List",
-    exceptionListEmpty = "No apps in the exception list.",
-    removeAction = "Remove",
-    addSelectionToExceptions = "Add selection to exceptions",
-    removeSelectedExceptions = "Remove Selected",
-    exceptionSelectedCount = { n -> "$n selected" },
-    removeSelectionFromList = "Remove from list",
-    restrictedAppsButton = "Restricted Apps",
-    restrictedAppsCount = { n -> "Restricted Apps ($n)" },
-    systemAppsButton = "System Apps",
-    searchAppsButton = "Search",
-    selectAllButton = "Select all",
-    deselectAllButton = "Deselect all",
+    debloatTitle = "Desinstalar Apps do Sistema"
+    debloatSearchApps = "Buscar app do sistema..."
+    debloatSectionRemoved = "Removidos (Backup)"
+    debloatRemovedEmpty = "Nenhum app removido ainda."
+    debloatRemoveButton = "Remover"
+    debloatRestoreButton = "Restaurar"
+    debloatCategoryRecommended = "Recomendado"
+    debloatCategoryAdvanced = "Avançado"
+    debloatCategoryExpert = "Cuidado"
+    debloatCategoryRisky = "Arriscado"
+    debloatCategoryUnknown = "Sem classificação"
+    debloatCategoryDescRecommended = "Bloatware conhecido - seguro remover para a maioria das pessoas."
+    debloatCategoryDescAdvanced = "Remove uma função real, mas substituível por outro app."
+    debloatCategoryDescExpert = "Só remova se tiver certeza do que esse app faz."
+    debloatCategoryDescRisky = "Pode comprometer funções centrais do aparelho - remova por sua conta e risco."
+    debloatCategoryDescUnknown = "Ainda não está na nossa lista com curadoria - trate com a mesma cautela da etiqueta Cuidado."
+    debloatConfirmRemoveTitle = "Remover aplicativo?"
+    debloatConfirmRemoveMessage = { app -> "Remover \"$app\"? Ele fica guardado em Removidos (Backup) e pode ser restaurado a qualquer momento." }
+    debloatConfirmRestoreMessage = { app -> "Restaurar \"$app\" para o aparelho?" }
+    debloatRiskyWarningTitle = "Atenção: app de risco"
+    debloatRiskyWarningBody = "Apps marcados como Arriscado fazem parte de funções centrais do Android. Remover um deles pode travar o sistema, a tela ou até impedir o aparelho de ligar normalmente. Só continue se você souber exatamente o que está fazendo."
+    debloatRiskyWarningCheckbox = "Entendo os riscos e assumo a responsabilidade"
+    debloatConfirmButton = "Confirmar"
+    debloatCancelButton = "Cancelar"
+    debloatStatusRemoved = "Removido"
+    debloatFilterRisk = "Risco"
+    debloatFilterStatus = "Status"
+    debloatFilterAll = "Todos"
+    debloatFilterHideProtected = "Ocultar protegidos"
+    debloatFilterChanged = "Restaurar backup"
+    whatsNewTitle = "Novidades"
+    whatsNewButton = "Novidades"
+    whatsNewClose = "Entendi"
+    whatsNewBody = "## Modo Desempenho\n• Renderização Gráfica: escolha Automático, OpenGL ou Vulkan e teste com um botão que lê o renderizador real.\n• Modo API Gráfica por aplicativo, com tela de “aplicando” ao trocar.\n• Limpar Memória: fecha, força a parada e tira dos Recentes os apps abertos em segundo plano.\n• Limpar Cache: apaga o cache de todos os apps de uma vez e mostra o espaço liberado.\n• Taxa de Atualização com mínima e máxima, geral ou por app, e leitura da taxa atual da tela.\n• Densidade (DPI) no celular todo ou por app, com contagem de 10 segundos para reverter.\n• Modo de emergência: ao reiniciar, renderização e API gráfica voltam ao normal.\n• Atalhos no Quick Settings: segure Renderização Gráfica ou Limpar Memória para adicionar.\n\n## Desinstalar Apps do Sistema\n• Catálogo grande (Canta, UAD-ng e App Manager) com etiquetas Recomendado, Avançado, Cuidado, Arriscado e Sem classificação.\n• Apps do sistema vêm desmarcados por padrão e pedem confirmação de risco para aparecer.\n• Restaurar backup dos apps removidos.\n• Funciona também no Android 17.\n\n## Shizuku\n• Modo cão: reativa o Shizuku sozinho para ele não cair (vem ligado por padrão).\n• Reconexão muito mais rápida quando o Shizuku cai.\n\n## Atualização\n• Menu de atualização nas Configurações, com atualização automática e instalação silenciosa pelo Shizuku.\n• Aviso por notificação e na página inicial quando sai uma versão nova."
+    cleanCacheTitle = "Limpar Cache"
+    cleanCacheHubDesc = "Apaga o cache de todos os apps de uma vez"
+    cleanCacheDesc = "Apaga os arquivos temporários (cache) de todos os apps de uma vez e libera espaço. Seus dados, contas e configurações não são apagados, mas alguns apps podem abrir um pouco mais devagar na primeira vez."
+    cleanCacheButton = "Limpar cache de todos os apps"
+    cleanCacheWorking = "Limpando cache..."
+    cleanCacheDone = "Pronto! Espaço liberado: {v}"
+    cleanCacheNone = "Concluído. O sistema não informou espaço liberado (o cache já estava limpo)."
+    emergencyOffWarnTitle = "⚠ Não recomendado!"
+    emergencyOffWarnDesc = "O modo de emergência é a sua proteção: se um ajuste de renderização ou de API gráfica deixar o celular travado, bugado ou com tela preta, basta reiniciar e tudo volta ao normal. Sem ele, o ajuste PERMANECE depois de reiniciar e você pode ficar preso em um problema. Desativar é por sua conta e risco."
+    emergencyOffContinue = "Continuar"
+    emergencyOffKeep = "Manter ativado"
+    emergencyOffSureTitle = "Tem certeza mesmo?"
+    emergencyOffSureDesc = "Se der qualquer problema, a responsabilidade é sua e você vai ter que se virar para resolver. Não diga que não avisamos! 😅"
+    emergencyOffConfirm = "Sim, desativar"
+    cleanMemTitle = "Limpar Memória"
+    cleanMemHubDesc = "Fecha os apps abertos em segundo plano"
+    cleanMemDesc = "Mostra os apps que você instalou e que estão abertos em segundo plano. Ao limpar, todos são fechados e a parada deles é forçada. Apps do sistema não são mexidos."
+    cleanMemButton = "Limpar tudo"
+    cleanMemWorking = "Limpando..."
+    cleanMemRefresh = "Atualizar"
+    cleanMemEmpty = "Nenhum app seu está aberto em segundo plano agora."
+    cleanMemCount = "{n} apps em segundo plano"
+    cleanMemDone = "{n} apps encerrados"
+    tileAddTitle = "Adicionar ao Quick Settings"
+    tileAddDesc = "Quer colocar o atalho \"{name}\" no painel de configurações rápidas?"
+    tileAddAction = "Adicionar"
+    tileAddManual = "No seu Android, abra o painel de configurações rápidas, toque no lápis (editar) e arraste o atalho \"{name}\" para o painel."
+    tileAddedMsg = "Atalho adicionado!"
+    tileCancel = "Cancelar"
+    refreshRateNowLabel = "Taxa atual da tela: {v} Hz"
+    dpiReading = "Lendo a densidade atual..."
+    emergencyResetTitle = "Modo de emergência"
+    emergencyResetDesc = "Ao reiniciar ou desligar e ligar o celular, esta configuração volta ao normal sozinha, para nunca ficar preso em um ajuste ruim."
+    updateMenuTitle = "Atualização"
+    updateMenuDesc = "Verifique e instale versões novas do app."
+    updateInstalledLabel = "Versão instalada"
+    updateCheckButton = "Verificar atualização"
+    updateChecking = "Verificando..."
+    updateUpToDate = "Você já está na versão mais recente."
+    updateAvailableMsg = "Nova versão {v} disponível."
+    updateNowButton = "Atualizar agora"
+    updateDownloading = "Baixando atualização..."
+    updateInstalling = "Instalando..."
+    updateAwaiting = "Confirme a instalação na janela do Android."
+    updateContinue = "Continuar instalação"
+    updateAutoTitle = "Atualizar automaticamente"
+    updateAutoDesc = "Ao abrir o app, procura versão nova no GitHub e já instala. Com o Shizuku ativo a instalação é silenciosa; sem ele o Android pede uma confirmação."
+    updateNotesLabel = "Novidades"
+    updateAllowInstall = "Permitir instalar apps desta fonte"
+    updateOpenPage = "Abrir página de versões"
+    updateErrNetwork = "Sem conexão com a internet."
+    updateErrRate = "Muitas consultas ao GitHub. Tente de novo mais tarde."
+    updateErrNoRelease = "Nenhuma versão publicada ainda."
+    updateErrInvalid = "Resposta inválida do GitHub."
+    updateErrStorage = "Sem espaço para instalar."
+    updateErrSignature = "O Android recusou o APK (assinatura ou versão diferente)."
+    updateErrBlocked = "A instalação foi bloqueada pelo sistema."
+    updateErrNoApk = "Esta versão não tem APK anexado."
+    updateErrOther = "Não foi possível instalar."
+    graphicsApplyingTitle = "Aplicando modo gráfico"
+    graphicsApplyingDesc = "Aguarde um instante..."
+    refreshRateLockLabel = "Fixar em"
+    refreshRateSupportedNote = "Taxas que seu aparelho suporta: {v}"
+    dpiTitle = "Densidade (DPI)"
+    dpiHubDesc = "Tamanho da interface no celular todo ou por app."
+    dpiDesc = "Muda a densidade de pixels: valores menores deixam tudo menor (cabe mais na tela) e valores maiores deixam tudo maior."
+    dpiGlobalSection = "Celular todo"
+    dpiCurrent = "Atual: {v} dpi (padrão do aparelho: {d})"
+    dpiDefaultChip = "Padrão"
+    dpiCustomLabel = "Personalizado"
+    dpiApply = "Aplicar"
+    dpiPerAppSection = "Por aplicativo"
+    dpiPerAppDesc = "Toque em um app para definir um DPI só para ele. O valor é aplicado enquanto o app estiver aberto e volta ao normal ao sair."
+    dpiWarn = "Por app, a densidade troca ao abrir e ao fechar o app, e a tela pode piscar."
+    dpiConfirmTitle = "Manter esta densidade?"
+    dpiConfirmDesc = "Se não confirmar, volta ao valor anterior em {s}s."
+    dpiKeep = "Manter"
+    dpiRevert = "Voltar"
+    debloatSystemWarnTitle = "Perigo: apps do sistema"
+    debloatSystemWarnBody = "Remover apps do sistema pode quebrar funções do celular, como ligações, internet, câmera ou até a inicialização. Faça isso só se souber o que está removendo. Você pode restaurar pela aba Restaurar backup, mas por sua conta e risco. Deseja mesmo mostrar os apps do sistema?"
+    debloatSystemWarnConfirm = "Sim, por minha conta e risco"
+    debloatSystemWarnCancel = "Cancelar"
+    debloatSystemEmptyHint = "Nenhum app instalado por você aqui. Ative \"Apps do sistema\" para ver os apps do sistema."
+    hwuiTestTitle = "Testar renderizador atual"
+    hwuiTestDesc = "Lê o valor real no sistema para você conferir se está em Vulkan ou OpenGL."
+    hwuiTestButton = "Testar"
+    hwuiTestVulkan = "Vulkan ativo (skiavk)."
+    hwuiTestOpenGl = "OpenGL ativo (skiagl)."
+    hwuiTestAuto = "Sem valor definido: o Android usa o padrão do aparelho (Automático)."
+    hwuiTestError = "Não foi possível ler. Conecte o Shizuku e tente de novo."
+    hwuiTestNote = "Apps já abertos só passam a usar o novo renderizador depois de reiniciar."
+    shizukuDogTitle = "Modo cão"
+    shizukuDogDesc = "Vigia e reconecta o Shizuku sozinho para a conexão não cair. Usa uma notificação fixa."
+    debloatProtectedLabel = "Protegido"
+    debloatProtectedNote = "Essencial para o funcionamento do aparelho - bloqueado para remoção."
+    debloatSelectedCount = { n: Int -> "$n selecionado(s)" }
+    debloatBulkRemoveButton = "Remover selecionados"
+    debloatProcessing = "Processando..."
+    debloatErrorGeneric = "Não foi possível concluir a operação. Verifique o Shizuku e tente novamente."
+    aboutDebloatDesc = "Remove apps de sistema (bloatware) categorizados por risco, com os removidos sempre guardados como backup para restaurar quando quiser."
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "Settings",
-    settingsSubtitle = "Adjust system preferences and integration options.",
-    systemIntegration = "System Integration",
-    shizukuStatus = "Shizuku Status",
-    shizukuStatusDesc = "Access to protected system APIs.",
-    shizukuActive = "Active",
-    shizukuInactive = "Inactive",
-    shizukuAuthorize = "Authorize",
-    shizukuInstall = "Install",
-    includeSystemApps = "Include system apps",
-    languageSection = "Language",
-    langPortuguese = "Portuguese (Brazil)",
-    langEnglish = "English",
-    langSpanish = "Spanish",
-    langRomanian = "Romanian",
-    langFrench = "French",
-    langChinese = "Chinese",
-    langJapanese = "Japanese",
-    langKorean = "Korean",
-    langHindi = "Hindi",
-    langPortugal = "Portuguese (Portugal)",
-    scheduleTitle = "Schedule",
-    scheduleSubtitle = "Create groups with whichever apps you want, and schedule whatever time works for you.",
-    scheduleWarningTitle = "Warning: wireless debugging",
-    scheduleWarningDesc = "If you activate Shizuku via wireless debugging, schedules can run late when the phone goes into deep sleep (Shizuku's connection can drop). The app automatically retries every 15 minutes. With root or a USB cable, this doesn't happen.",
-    scheduleExactAlarmWarningTitle = "Exact alarm permission needed",
-    scheduleExactAlarmWarningDesc = "For schedules to run at the exact minute (not just every ~15 min), Android requires an extra permission starting on version 12.",
-    scheduleExactAlarmWarningButton = "Grant permission",
-    scheduleGroupsSection = "Groups",
-    scheduleCreateGroupButton = "Create group",
-    scheduleGroupsEmpty = "No groups yet. Create one with any name you like to get started.",
-    scheduleGroupNamePlaceholder = "Pick a name for the group",
-    scheduleAppsCount = { n -> "$n app(s)" },
-    scheduleListSection = "Schedules",
-    scheduleCreateButton = "Create schedule",
-    scheduleNeedsGroupFirst = "Create a group first before scheduling a time.",
-    scheduleListEmpty = "No schedules set up yet.",
-    scheduleEveryDay = "Every day",
-    scheduleNamePlaceholder = "Pick a name for this schedule",
-    scheduleTimeLabel = "Time",
-    scheduleDaysLabel = "Days of the week",
-    scheduleDaysHint = "Leave all unchecked to run every day.",
-    scheduleModeLabel = "Optimization mode",
-    scheduleSecondsLabel = "Seconds",
-    scheduleEnabledLabel = "Schedule enabled",
-    scheduleSaveButton = "Save schedule",
-    scheduleHistorySection = "History",
-    scheduleHistoryEmpty = "No scheduled runs yet.",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err error(s)" else "$ok ok" },
-    scheduleClearHistoryButton = "Clear",
-    appearance = "Appearance",
-    darkMode = "Dark Mode",
-    lightMode = "Light Mode",
-    aboutSection = "About",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "Lets OtimizadorDroid run advanced optimization operations without needing direct root.",
-    appVersionLabel = "App version",
-    manageInShizukuApp = "Manage in the Shizuku app",
-    shizukuBatteryButton = "Exempt Shizuku from battery optimization",
-    shizukuBatteryDesc = "Over wireless debugging, Shizuku can disconnect when the phone goes into deep sleep. Exempting its battery use too helps keep the connection alive.",
-    languageMenuDesc = "Choose the app language",
-    appearanceMenuDesc = "Theme, colors and visual effects",
-    aboutMenuDesc = "Optimization modes, Shizuku and version",
-    backAction = "Back",
-    liquidGlassToggle = "Glass Effect",
-    liquidGlassDesc = "Animated background and translucent glass. Turn off for a simpler, lighter look.",
-    glassOpacityLabel = { pct -> "Glass transparency: $pct%" },
-    glassOpacityDesc = "Drag to make cards more see-through (more glass) or more solid (lighter on the phone).",
-    addAppButton = "Add app",
-    addAppDialogTitle = "Find app",
-    addAppSearchPlaceholder = "Search by name...",
-    addAppEmpty = "No apps found.",
-    refreshAppsButton = "Refresh",
-    addAppConfirmButton = { n -> "Add to list ($n)" },
-    completedStatus = "Completed",
-    termsSection = "Terms of Use and Responsibility",
-    termsMenuDesc = "Risks, limitations and user responsibility",
+Modo Desempenho e Desinstalar Apps do Sistema
+Estas duas áreas alteram configurações do sistema Android e podem remover apps pré-instalados usando o mesmo acesso do Shizuku já descrito acima. A remoção de apps do sistema é reversível (fica guardada em "Removidos" para restaurar), mas alguns ajustes de desempenho e a remoção de apps marcados como Arriscado podem afetar a estabilidade do aparelho se usados sem cuidado. Use por sua conta e risco."""
+}
+
+val EnglishStrings = Strings().apply {
+    navHome = "Home"
+    navOptimize = "Optimize"
+    navSchedule = "Schedule"
+    navSettings = "Settings"
+    topBarTitle = "Droid Optimizer"
+
+    systemStatus = "System Status"
+    readyToOptimize = "Ready to Optimize"
+    waitingShizukuPermission = "Waiting for Shizuku permission"
+    shizukuNotFound = "Shizuku not found"
+    shizukuDisabled = "Shizuku disabled"
+    shizukuConnecting = "Connecting to Shizuku..."
+    appsDetected = { count -> "$count apps detected" }
+    grantShizukuAccess = "Grant access via Shizuku"
+    modeSpeedNormalTitle = "Quick Optimization"
+    modeSpeedNormalDesc = "Usage-based optimization, with fast setup and balanced performance."
+    aboutSpeedNormalDesc = "Uses ART's default speed-profile mode: guided by the app's real usage profile, only compiling the \"hot\" code paths identified while you use it. Faster to generate - this is what Android itself already does in the background normally."
+    modeSpeedCompleteTitle = "Full Optimization"
+    modeSpeedCompleteDesc = "Maximum optimization, with longer compile time and better runtime performance."
+    aboutSpeedCompleteDesc = "Uses the speed mode: full, aggressive AOT compilation, recompiling the whole app at once (not usage-profile dependent). Takes longer, but maximizes performance since nothing stays interpreted/just-in-time afterward."
+    modeExtremeTitle = "Extreme Optimization"
+    modeExtremeDesc = "The absolute most performance Android can squeeze out - compiles everything, no exceptions."
+    aboutExtremeDesc = "Uses the everything mode: ART's most aggressive compiler filter, forcing AOT compilation of literally every method, including ones the speed mode itself normally skips (very large methods, for example). Takes longer than Complete mode, but squeezes out the last bit of possible performance."
+    optimizeNow = "Optimize Now"
+
+    globalStatus = "GLOBAL STATUS"
+    percentCompleted = { pct -> "$pct% Complete" }
+    processing = "Processing"
+    paused = "Paused"
+    stopped = "Stopped"
+    optimizingCount = { done, total -> "Optimizing $done of $total apps..." }
+    newOptimization = "New Optimization"
+    pauseOptimization = "Pause Optimization"
+    startOptimization = "Start Optimization"
+    statusOptimized = { mode -> "Optimized ($mode)" }
+    statusSkipped = "Skipped (already optimized)"
+    statusError = "Compile error"
+    statusOptimizing = "Compiling..."
+    statusWaiting = "In queue..."
+    statusPending = "Waiting..."
+    appDetailPackage = "Package"
+    appDetailMode = "Mode used"
+    appDetailTimestamp = "Optimized at"
+    appDetailLog = "Command output (pm compile)"
+    appDetailNoLog = "Not optimized yet - no command output to show."
+    appDetailClose = "Close"
+    selectedCount = { n -> "$n selected" }
+    cancelSelection = "Cancel"
+    optimizeSelected = { n -> "Optimize Selected ($n)" }
+    addToExceptions = "Add to exception list"
+    removeFromExceptions = "Remove from exception list"
+    excludedLabel = "Will not be optimized"
+    exceptionListButton = { n -> "Exceptions ($n)" }
+    exceptionListTitle = "Exception List"
+    exceptionListEmpty = "No apps in the exception list."
+    removeAction = "Remove"
+    addSelectionToExceptions = "Add selection to exceptions"
+    removeSelectedExceptions = "Remove Selected"
+    exceptionSelectedCount = { n -> "$n selected" }
+    removeSelectionFromList = "Remove from list"
+    restrictedAppsButton = "Restricted Apps"
+    restrictedAppsCount = { n -> "Restricted Apps ($n)" }
+    systemAppsButton = "System Apps"
+    searchAppsButton = "Search"
+    selectAllButton = "Select all"
+    deselectAllButton = "Deselect all"
+
+    settingsTitle = "Settings"
+    settingsSubtitle = "Adjust system preferences and integration options."
+    systemIntegration = "System Integration"
+    shizukuStatus = "Shizuku Status"
+    shizukuStatusDesc = "Access to protected system APIs."
+    shizukuActive = "Active"
+    shizukuInactive = "Inactive"
+    shizukuAuthorize = "Authorize"
+    shizukuInstall = "Install"
+    includeSystemApps = "Include system apps"
+    languageSection = "Language"
+    langPortuguese = "Portuguese (Brazil)"
+    langEnglish = "English"
+    langSpanish = "Spanish"
+    langRomanian = "Romanian"
+    langFrench = "French"
+    langChinese = "Chinese"
+    langJapanese = "Japanese"
+    langKorean = "Korean"
+    langHindi = "Hindi"
+    langPortugal = "Portuguese (Portugal)"
+    scheduleTitle = "Schedule"
+    scheduleSubtitle = "Create groups with whichever apps you want, and schedule whatever time works for you."
+    scheduleWarningTitle = "Warning: wireless debugging"
+    scheduleWarningDesc = "If you activate Shizuku via wireless debugging, schedules can run late when the phone goes into deep sleep (Shizuku's connection can drop). The app automatically retries every 15 minutes. With root or a USB cable, this doesn't happen."
+    scheduleExactAlarmWarningTitle = "Exact alarm permission needed"
+    scheduleExactAlarmWarningDesc = "For schedules to run at the exact minute (not just every ~15 min), Android requires an extra permission starting on version 12."
+    scheduleExactAlarmWarningButton = "Grant permission"
+    scheduleGroupsSection = "Groups"
+    scheduleCreateGroupButton = "Create group"
+    scheduleGroupsEmpty = "No groups yet. Create one with any name you like to get started."
+    scheduleGroupNamePlaceholder = "Pick a name for the group"
+    scheduleAppsCount = { n -> "$n app(s)" }
+    scheduleListSection = "Schedules"
+    scheduleCreateButton = "Create schedule"
+    scheduleNeedsGroupFirst = "Create a group first before scheduling a time."
+    scheduleListEmpty = "No schedules set up yet."
+    scheduleEveryDay = "Every day"
+    scheduleNamePlaceholder = "Pick a name for this schedule"
+    scheduleTimeLabel = "Time"
+    scheduleDaysLabel = "Days of the week"
+    scheduleDaysHint = "Leave all unchecked to run every day."
+    scheduleModeLabel = "Optimization mode"
+    scheduleSecondsLabel = "Seconds"
+    scheduleEnabledLabel = "Schedule enabled"
+    scheduleSaveButton = "Save schedule"
+    scheduleHistorySection = "History"
+    scheduleHistoryEmpty = "No scheduled runs yet."
+    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err error(s)" else "$ok ok" }
+    scheduleClearHistoryButton = "Clear"
+    appearance = "Appearance"
+    darkMode = "Dark Mode"
+    lightMode = "Light Mode"
+    aboutSection = "About"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "Lets OtimizadorDroid run advanced optimization operations without needing direct root."
+    appVersionLabel = "App version"
+    manageInShizukuApp = "Manage in the Shizuku app"
+    shizukuBatteryButton = "Exempt Shizuku from battery optimization"
+    shizukuBatteryDesc = "Over wireless debugging, Shizuku can disconnect when the phone goes into deep sleep. Exempting its battery use too helps keep the connection alive."
+    languageMenuDesc = "Choose the app language"
+    appearanceMenuDesc = "Theme, colors and visual effects"
+    aboutMenuDesc = "Optimization modes, Shizuku and version"
+    backAction = "Back"
+    liquidGlassToggle = "Glass Effect"
+    liquidGlassDesc = "Animated background and translucent glass. Turn off for a simpler, lighter look."
+    glassOpacityLabel = { pct -> "Glass transparency: $pct%" }
+    glassOpacityDesc = "Drag to make cards more see-through (more glass) or more solid (lighter on the phone)."
+    addAppButton = "Add app"
+    addAppDialogTitle = "Find app"
+    addAppSearchPlaceholder = "Search by name..."
+    addAppEmpty = "No apps found."
+    refreshAppsButton = "Refresh"
+    addAppConfirmButton = { n -> "Add to list ($n)" }
+    completedStatus = "Completed"
+    termsSection = "Terms of Use and Responsibility"
+    termsMenuDesc = "Risks, limitations and user responsibility"
     termsBody = """OtimizadorDroid performs real operations on your Android system through Shizuku, including recompiling apps (pm compile) with elevated shell privileges. By using this app, you acknowledge that:
 
 • Complete and Extreme Optimization can take a while and use battery/CPU during recompilation - Extreme especially, since it recompiles literally everything, no exceptions.
 • Although Android handles these operations safely, interrupting the process mid-way may leave an app's optimization temporarily incomplete (no permanent damage).
 • Excluding a system app by mistake doesn't affect how it works - exclusion only prevents recompilation, it never uninstalls or disables anything.
 • This app isn't affiliated with Google, the Android Open Source Project, or the Shizuku project.
-• Use is entirely at your own responsibility. The developer isn't liable for any instability, temporary slowdown, or other side effect resulting from using this app.""",
-    termsAcceptButton = "OK, I understand and accept",
-    termsGateTitle = "Before you start",
-    debugLogToggle = "Record debug log",
-    debugLogDesc = "Turn on before reproducing an issue and off after. Then use \"Export logs\" below to save everything to a .txt file.",
-    debugLogSection = "Debug Log",
-    debugLogMenuDesc = "Turn on to diagnose issues and export the result",
-    debugLogRecordingIndicator = "Recording log",
-    notificationPermissionTitle = "Notifications",
-    notificationPermissionDesc = "OtimizadorDroid genuinely runs optimization in the background, even with the screen off. To let you follow its progress, we need permission to show a notification.",
-    notificationPermissionContinue = "Continue",
-    batteryOptimizationButton = "Battery Optimization",
-    batteryOptimizationDesc = "Some phones (Xiaomi, Samsung, etc.) kill the app during optimization with the screen off, even with the notification active. Exempt it here so the run finishes reliably.",
-    batteryOptimizationActive = "Active",
-    batteryOptimizationInactive = "Inactive",
-    batteryOptimizationActivate = "Activate",
-    keepScreenOnToggle = "Keep screen on during optimization",
-    keepScreenOnDesc = "The screen may dim and look off after a few seconds, just to save battery - but the phone doesn't actually lock or go to deep sleep, so the optimization keeps running normally. Recommended for phones that don't work properly with the screen locked. Most phones don't need this.",
-    keepScreenOnMenuDesc = "Avoid the optimization stopping with the screen off",
-    screenDimDelayLabel = { s -> "Dim after $s seconds" },
-    screenDimDelayDesc = "After that time, the screen turns black right away - but the device stays awake, without actually locking or sleeping.",
-    screenDimOnlyWhileOptimizingWarning = "Warning: this feature only works while the app is actually optimizing - it doesn't keep the screen on outside of that.",
-    exportLogsButton = "Export debug and error log",
-    openLogFolderButton = "Open log folder",
-    logsSavedMessage = { filename -> "Log saved to $filename" },
-    logsSaveFailed = "Couldn't save the log.",
-    exportFolderDefault = "Saves to the Download folder by default.",
-    changeDownloadFolderButton = "Change Download folder",
-    exportFolderCustom = { name -> "Saving to: $name" },
-    exportFolderReset = "Reset to default Download folder",
-    privacySection = "Privacy Policy",
-    privacyMenuDesc = "What the app accesses, stores, and never shares",
+• Use is entirely at your own responsibility. The developer isn't liable for any instability, temporary slowdown, or other side effect resulting from using this app."""
+    termsAcceptButton = "OK, I understand and accept"
+    termsGateTitle = "Before you start"
+    debugLogToggle = "Record debug log"
+    debugLogDesc = "Turn on before reproducing an issue and off after. Then use \"Export logs\" below to save everything to a .txt file."
+    debugLogSection = "Debug Log"
+    debugLogMenuDesc = "Turn on to diagnose issues and export the result"
+    debugLogRecordingIndicator = "Recording log"
+    notificationPermissionTitle = "Notifications"
+    notificationPermissionDesc = "OtimizadorDroid genuinely runs optimization in the background, even with the screen off. To let you follow its progress, we need permission to show a notification."
+    notificationPermissionContinue = "Continue"
+    batteryOptimizationButton = "Battery Optimization"
+    batteryOptimizationDesc = "Some phones (Xiaomi, Samsung, etc.) kill the app during optimization with the screen off, even with the notification active. Exempt it here so the run finishes reliably."
+    batteryOptimizationActive = "Active"
+    batteryOptimizationInactive = "Inactive"
+    batteryOptimizationActivate = "Activate"
+    keepScreenOnToggle = "Keep screen on during optimization"
+    keepScreenOnDesc = "The screen may dim and look off after a few seconds, just to save battery - but the phone doesn't actually lock or go to deep sleep, so the optimization keeps running normally. Recommended for phones that don't work properly with the screen locked. Most phones don't need this."
+    keepScreenOnMenuDesc = "Avoid the optimization stopping with the screen off"
+    screenDimDelayLabel = { s -> "Dim after $s seconds" }
+    screenDimDelayDesc = "After that time, the screen turns black right away - but the device stays awake, without actually locking or sleeping."
+    screenDimOnlyWhileOptimizingWarning = "Warning: this feature only works while the app is actually optimizing - it doesn't keep the screen on outside of that."
+    exportLogsButton = "Export debug and error log"
+    openLogFolderButton = "Open log folder"
+    logsSavedMessage = { filename -> "Log saved to $filename" }
+    logsSaveFailed = "Couldn't save the log."
+    exportFolderDefault = "Saves to the Download folder by default."
+    changeDownloadFolderButton = "Change Download folder"
+    exportFolderCustom = { name -> "Saving to: $name" }
+    exportFolderReset = "Reset to default Download folder"
+    privacySection = "Privacy Policy"
+    privacyMenuDesc = "What the app accesses, stores, and never shares"
     privacyBody = """OTIMIZADORDROID PRIVACY POLICY
 
 1. Data the app accesses
 OtimizadorDroid accesses the list of apps installed on your phone (name and package identifier) through the Android system, to build the list of apps that can be optimized. It also generates and stores, for each app, its optimization status (whether it was compiled, when, with which mode, and the compile command's text output).
 
 2. Where that data lives
-All the data above is stored exclusively on your phone, in a local database and in the app's own preferences. OtimizadorDroid has no server of its own, doesn't request internet permission, and never automatically sends any of this data off your device.
+All the data above is stored exclusively on your phone, in a local database and in the app's own preferences. OtimizadorDroid has no server of its own, never sends any of this data off your device. The internet permission is used only to check for and download app updates from GitHub.
 
 3. Debug log and error log
 Manually turning on "Record debug log" (in Settings) makes the app log, locally to a text file, the commands it runs and their responses, including the package names of optimized apps. Similarly, if the app crashes, a technical error record is saved automatically to a local file. These files only leave your phone if you personally tap export and share the file with someone - the app never sends them on its own.
@@ -641,21 +1122,21 @@ OtimizadorDroid doesn't share, sell, or transmit any of your data to third parti
 To perform optimization, OtimizadorDroid connects to Shizuku, a third-party open-source project not affiliated with this app's developer. That connection happens entirely on your own device, no internet involved, and only serves to let Shizuku run, with the permission you granted it, the requested optimization command.
 
 6. App permissions
-Query installed apps (build the list), notifications (show progress), run in the foreground and keep the screen from sleeping (so optimization isn't interrupted), and ignore battery optimization (optional, your choice). The app does NOT request camera, microphone, contacts, location, SMS, calls, or internet.
+Query installed apps (build the list), notifications (show progress), run in the foreground and keep the screen from sleeping (so optimization isn't interrupted), and ignore battery optimization (optional, your choice). The app does NOT request camera, microphone, contacts, location, SMS or calls. The internet is used only to check for and download updates from GitHub, and the install-packages permission is used to install those updates.
 
 7. Your rights
 Since all data stays only on your phone, you have full control: you can clear the app's cache/data through Android's settings at any time, wiping everything stored locally. Uninstalling the app removes all data along with it.
 
 8. Changes
-This policy may be updated if the app starts accessing new data in the future; the latest version will always be available here, inside the app.""",
-    dataSafetySection = "Data Safety",
+This policy may be updated if the app starts accessing new data in the future; the latest version will always be available here, inside the app."""
+    dataSafetySection = "Data Safety"
     dataSafetyBody = """DATA SAFETY SUMMARY
 
 • Data collection: OtimizadorDroid collects no personal data (name, email, phone, location, contacts, photos, etc.).
 
 • Data processed on-device: installed app list and optimization status - processed and stored only locally, never sent off the phone.
 
-• Internet connection: the app doesn't request internet permission and cannot connect to any server.
+• Internet connection: used only to check for and download app updates from GitHub (github.com). None of your data is sent.
 
 • Third-party sharing: none. No advertising, analytics, or tracking SDKs.
 
@@ -665,8 +1146,8 @@ This policy may be updated if the app starts accessing new data in the future; t
 
 • Technical logs (debug/error): only exist if you turn them on manually. When on, it also records actions taken in the app (like adding/removing apps from the list or restricted apps) and your device's own info (brand, model and Android version), just to help diagnose issues specific to that device. Stays saved locally, and only leaves the device if you personally export and share the file.
 
-This summary reflects exactly the app's code behavior and can be used as a reference when filling out the "Data safety" section of the Google Play Console.""",
-    shizukuInfoSection = "About Shizuku",
+This summary reflects exactly the app's code behavior and can be used as a reference when filling out the "Data safety" section of the Google Play Console."""
+    shizukuInfoSection = "About Shizuku"
     shizukuInfoBody = """WHAT SHIZUKU IS
 
 Shizuku is a third-party, open-source project that lets regular apps perform Android system operations that would normally require root - like recompiling apps (the `pm compile` command) - using the same access level your computer has when connected via ADB.
@@ -681,192 +1162,432 @@ How it works in practice
 This connection happens entirely on your device, no internet involved. OtimizadorDroid only gets back that command's text output (e.g. success or error), nothing more.
 
 Responsibility
-Shizuku has its own code, privacy policy, and terms - we recommend checking the Shizuku project directly for details on how it works internally. OtimizadorDroid is only responsible for how it uses Shizuku's public API, as described above.""",
-)
+Shizuku has its own code, privacy policy, and terms - we recommend checking the Shizuku project directly for details on how it works internally. OtimizadorDroid is only responsible for how it uses Shizuku's public API, as described above."""
 
-val SpanishStrings = Strings(
-    navHome = "Inicio",
-    navOptimize = "Optimizar",
-    navSchedule = "Programar",
-    navSettings = "Ajustes",
-    topBarTitle = "Optimizador Droid",
+    navPerformance = "Performance"
+    navDebloat = "Remove"
 
-    systemStatus = "Estado del Sistema",
-    readyToOptimize = "Listo para Optimizar",
-    waitingShizukuPermission = "Esperando permiso de Shizuku",
-    shizukuNotFound = "Shizuku no encontrado",
-    shizukuDisabled = "Shizuku desactivado",
-    shizukuConnecting = "Conectando a Shizuku...",
-    appsDetected = { count -> "$count aplicaciones detectadas" },
-    grantShizukuAccess = "Conceder acceso vía Shizuku",
-    modeSpeedNormalTitle = "Optimización Rápida",
-    modeSpeedNormalDesc = "Optimización basada en el uso, con instalación rápida y rendimiento equilibrado.",
-    aboutSpeedNormalDesc = "Usa el modo speed-profile, predeterminado de ART: guiado por el perfil de uso real de la app, compila solo los tramos \"calientes\" identificados mientras la usas. Más rápido de generar - es lo que el propio Android hace solo en segundo plano normalmente.",
-    modeSpeedCompleteTitle = "Optimización Completa",
-    modeSpeedCompleteDesc = "Optimización máxima, con mayor tiempo de compilación y mejor rendimiento en ejecución.",
-    aboutSpeedCompleteDesc = "Usa el modo speed: compilación AOT completa y agresiva, recompila toda la app de una vez (no depende del perfil de uso). Tarda más, pero maximiza el rendimiento porque nada queda interpretado/just-in-time después.",
-    modeExtremeTitle = "Optimización Extrema",
-    modeExtremeDesc = "El máximo rendimiento que Android puede exprimir - compila absolutamente todo, sin excepciones.",
-    aboutExtremeDesc = "Usa el modo everything: el filtro de compilación más agresivo del ART, fuerza la compilación AOT de literalmente todos los métodos, incluso los que el propio modo speed normalmente omite (métodos muy grandes, por ejemplo). Tarda más que el modo Completo, pero exprime el último poco de rendimiento posible.",
-    optimizeNow = "Optimizar Ahora",
+    performanceTitle = "Performance Mode"
+    performanceSystemSection = "System Tweaks"
+    performanceRendererTitle = "Rendering Engine"
+    performanceRendererDesc = "Chooses the graphics backend (HWUI) that draws every app's interface. Automatic lets Android decide; forcing one can change smoothness and battery use depending on the device."
+    performanceRendererAuto = "Automatic"
+    performanceRendererOpenGl = "OpenGL (Compatibility)"
+    performanceRendererVulkan = "Vulkan (Performance)"
+    performanceRefreshRateTitle = "Refresh Rate"
+    performanceRefreshRateDesc = "Sets the screen's Hz limit. Battery Saver locks it at 60Hz; Smoothest raises it to whatever the device supports."
+    performanceRefreshAuto = "Automatic"
+    performanceRefreshBattery = "Battery Saver"
+    performanceRefreshSmooth = "Smoothest"
+    performancePerAppSection = "Per-App Tweaks"
+    performanceAngleTitle = "Graphics Driver"
+    performanceAngleDesc = "Forces the selected app to use the ANGLE graphics driver instead of the device's native driver - can help games with specific stutter or visual glitches."
+    performancePriorityTitle = "Background Priority"
+    performancePriorityDesc = "Keeps the selected app out of the system's hibernation (Doze/App Standby), so it keeps responding quickly even in the background."
+    performanceSearchApps = "Search app..."
+    performanceNoApps = "No apps found."
+    performanceShizukuRequiredNote = "These tweaks need Shizuku connected - grant access on the Home screen to apply them."
+    performanceHubHwuiDesc = "Renderer, caches and hardware overlays."
+    performanceHubGraphicsApi = "Override Graphics API"
+    performanceHubGraphicsApiDesc = "Force each app to use ANGLE or the native graphics driver."
+    performanceHubRefreshRateDesc = "System minimum and maximum rate, plus a specific rate per app."
+    performanceHubThreads = "Threads per App"
+    performanceHubThreadsDesc = "Background scheduling priority for each app."
+    hwuiResetTitle = "Reset HWUI tweaks"
+    hwuiResetDesc = "Returns the renderer to the system default."
+    hwuiResetButton = "Reset"
+    hwuiRestartUiTitle = "Restart System UI"
+    hwuiRestartUiDesc = "Restarts System UI so the renderer change takes effect there too."
+    hwuiRestartUiButton = "Restart"
+    graphicsApiTitle = "Override Graphics API"
+    graphicsApiDesc = "Forces apps to use ANGLE (translated to Vulkan) or the native GLES/Vulkan driver."
+    graphicsApiDefault = "Default"
+    graphicsApiNative = "Native"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "Refresh rate per app"
+    refreshRatePerAppDesc = "Pick a rate for each app - applied on launch and reverted on exit."
+    refreshRateSystemDefault = "System rate"
+    refreshRateMinLabel = "Minimum rate"
+    refreshRateMaxLabel = "Maximum rate"
+    hwuiApplyingTitle = "Applying rendering engine..."
+    hwuiApplyingDesc = "Please wait a moment. The screen may flicker during the switch."
+    debloatFilterTags = "Tags"
+    debloatFilterSystemApps = "System apps"
+    debloatTagsSearch = "Search tag..."
+    debloatTagsInfoTitle = "About tags"
+    debloatTagsInfoIntro = "Every app has a colored tag showing how safe it is to remove. The warmer the color, the higher the risk."
+    debloatLegendSystem = "Android icon: the app is a system app, meaning it came preinstalled on the device."
+    debloatSystemAppLabel = "System app"
+    debloatUserAppLabel = "Installed by you"
+    debloatSelectWarnTitle = "Heads up before selecting"
+    debloatSelectWarnBody = { app -> "You are selecting \"$app\" to be removed from the device. It only leaves your user profile and can be restored later in the Changed tab, but make sure you do not need it. See its tag below:" }
+    debloatSelectWarnConfirm = "Got it, select"
+    debloatChangedInfo = "Apps you removed are listed here. Tap Restore to bring an app back to the device."
+    debloatColorGreen = "Green"
+    debloatColorBlue = "Blue"
+    debloatColorOrange = "Orange"
+    debloatColorRed = "Red"
+    debloatColorGray = "Gray"
+    permGateTitle = "App permissions"
+    permGateDesc = "Enable the permissions below so OtimizadorDroid can work fully. You can enable them one by one or, with Shizuku authorized, all at once."
+    permSectionTitle = "Permissions"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Required to optimize, uninstall system apps and tune performance, without root."
+    permNotificationsTitle = "Notifications"
+    permNotificationsDesc = "Shows optimization progress while the app is in the background."
+    permBatteryTitle = "No battery restriction"
+    permBatteryDesc = "Stops the system from interrupting optimization with the screen off."
+    permExactAlarmTitle = "Alarms and reminders"
+    permExactAlarmDesc = "Lets scheduled optimizations start at the exact time."
+    permGranted = "Enabled"
+    permEnable = "Enable"
+    permViaShizukuTitle = "Enable everything at once"
+    permViaShizukuDesc = "Shizuku grants notifications, battery and exact alarms in one go, without opening several screens."
+    permViaShizukuNeedsShizuku = "To use this option, first authorize Shizuku in the first row of the list."
+    permEnableAllViaShizuku = "Enable all via Shizuku"
+    permGranting = "Enabling permissions..."
+    permContinue = "Continue"
+    permContinueNote = "You can continue now and enable anything missing later."
+    termsScrollHint = "Scroll to the end of the text to be able to accept."
+    debloatSelectAll = "Select all"
+    debloatSelectAllWarnBody = { n -> "You are about to select ${n} apps with this tag at once. They will be removed from your user profile and can be restored later in the Changed tab. Review the list before removing." }
+    debloatResultTitle = "Removal result"
+    debloatResultRemoved = { n -> "${n} app(s) removed successfully. They are in the Changed tab, where you can restore them." }
+    debloatResultFailedHeader = "Could not remove:"
+    debloatEssentialLabel = "System essential"
+    debloatEssentialNote = "Essential for the device to work. Removing it can freeze the phone, so we ask for an extra confirmation."
+    debloatUserAppRemoveNote = "You installed this app yourself: removal is permanent and it cannot be restored from the Changed tab."
+    threadsTitle = "Threads per App"
+    threadsDesc = "Each app's background scheduling priority, via Android's App Standby."
+    threadsRootNote = "Pinning CPU cores (big.LITTLE) needs root and isn't available here - only the priority below is applied."
+    threadsPriorityHigh = "High"
+    threadsPriorityNormal = "Normal"
+    threadsPriorityLow = "Low"
+    aboutPerformanceDesc = "Bundles advanced system tweaks (rendering engine, refresh rate, per-app graphics driver and background priority) - all through Shizuku, no root needed."
 
-    globalStatus = "ESTADO GLOBAL",
-    percentCompleted = { pct -> "$pct% Completado" },
-    processing = "Procesando",
-    paused = "Pausado",
-    stopped = "Detenido",
-    optimizingCount = { done, total -> "Optimizando $done de $total aplicaciones..." },
-    newOptimization = "Nueva Optimización",
-    pauseOptimization = "Pausar Optimización",
-    startOptimization = "Iniciar Optimización",
-    statusOptimized = { mode -> "Optimizado ($mode)" },
-    statusSkipped = "Omitido (ya optimizado)",
-    statusError = "Error al compilar",
-    statusOptimizing = "Compilando...",
-    statusWaiting = "En cola...",
-    statusPending = "Esperando...",
-    appDetailPackage = "Paquete",
-    appDetailMode = "Modo usado",
-    appDetailTimestamp = "Optimizado el",
-    appDetailLog = "Salida del comando (pm compile)",
-    appDetailNoLog = "Aún no se ha optimizado - no hay salida de comando para mostrar.",
-    appDetailClose = "Cerrar",
-    selectedCount = { n -> "$n seleccionado(s)" },
-    cancelSelection = "Cancelar",
-    optimizeSelected = { n -> "Optimizar Seleccionados ($n)" },
-    addToExceptions = "Añadir a la lista de excepción",
-    removeFromExceptions = "Quitar de la lista de excepción",
-    excludedLabel = "No se optimizará",
-    exceptionListButton = { n -> "Excepciones ($n)" },
-    exceptionListTitle = "Lista de Excepción",
-    exceptionListEmpty = "No hay apps en la lista de excepción.",
-    removeAction = "Quitar",
-    addSelectionToExceptions = "Añadir selección a excepciones",
-    removeSelectedExceptions = "Quitar Seleccionados",
-    exceptionSelectedCount = { n -> "$n seleccionado(s)" },
-    removeSelectionFromList = "Quitar de la lista",
-    restrictedAppsButton = "Apps Restringidas",
-    restrictedAppsCount = { n -> "Apps Restringidas ($n)" },
-    systemAppsButton = "Apps del Sistema",
-    searchAppsButton = "Buscar",
-    selectAllButton = "Seleccionar todo",
-    deselectAllButton = "Deseleccionar todo",
+    debloatTitle = "Uninstall System Apps"
+    debloatSearchApps = "Search system app..."
+    debloatSectionRemoved = "Removed (Backup)"
+    debloatRemovedEmpty = "No app removed yet."
+    debloatRemoveButton = "Remove"
+    debloatRestoreButton = "Restore"
+    debloatCategoryRecommended = "Recommended"
+    debloatCategoryAdvanced = "Advanced"
+    debloatCategoryExpert = "Careful"
+    debloatCategoryRisky = "Risky"
+    debloatCategoryUnknown = "Uncatalogued"
+    debloatCategoryDescRecommended = "Known bloatware - safe to remove for most people."
+    debloatCategoryDescAdvanced = "Removes a real feature, but one you can replace with another app."
+    debloatCategoryDescExpert = "Only remove it if you're sure what this app does."
+    debloatCategoryDescRisky = "Can break core phone functions - remove at your own risk."
+    debloatCategoryDescUnknown = "Not in our curated list yet - treat it with the same caution as Expert."
+    debloatConfirmRemoveTitle = "Remove app?"
+    debloatConfirmRemoveMessage = { app -> "Remove \"$app\"? It's kept under Removed (Backup) and can be restored anytime." }
+    debloatConfirmRestoreMessage = { app -> "Restore \"$app\" to the device?" }
+    debloatRiskyWarningTitle = "Warning: risky app"
+    debloatRiskyWarningBody = "Apps marked Risky are part of Android's core functions. Removing one can freeze the system, the screen, or even stop the device from booting normally. Only continue if you know exactly what you're doing."
+    debloatRiskyWarningCheckbox = "I understand the risks and take responsibility"
+    debloatConfirmButton = "Confirm"
+    debloatCancelButton = "Cancel"
+    debloatStatusRemoved = "Removed"
+    debloatFilterRisk = "Risk"
+    debloatFilterStatus = "Status"
+    debloatFilterAll = "All"
+    debloatFilterHideProtected = "Hide protected"
+    debloatFilterChanged = "Restore backup"
+    whatsNewTitle = "What's new"
+    whatsNewButton = "What's new"
+    whatsNewClose = "Got it"
+    whatsNewBody = "## Performance Mode\n• Graphics Rendering: pick Automatic, OpenGL or Vulkan and test it with a button that reads the real renderer.\n• Graphics API Mode per app, with an “applying” screen when you change it.\n• Clean Memory: closes, force-stops and removes from Recents the apps open in the background.\n• Clean Cache: clears the cache of all apps at once and shows the space freed.\n• Refresh Rate with minimum and maximum, global or per app, and a live reading of the current screen rate.\n• Density (DPI) for the whole phone or per app, with a 10-second revert countdown.\n• Emergency mode: after a reboot, rendering and graphics API go back to normal.\n• Quick Settings tiles: long-press Graphics Rendering or Clean Memory to add them.\n\n## Uninstall System Apps\n• Large catalog (Canta, UAD-ng and App Manager) with Recommended, Advanced, Careful, Risky and Uncatalogued tags.\n• System apps are hidden by default and ask for a risk confirmation to show.\n• Restore backup of removed apps.\n• Also works on Android 17.\n\n## Shizuku\n• Dog mode: re-enables Shizuku by itself so it does not drop (on by default).\n• Much faster reconnection when Shizuku drops.\n\n## Updates\n• Update menu in Settings, with auto-update and silent install through Shizuku.\n• Notification and home-page banner when a new version is out."
+    cleanCacheTitle = "Clean Cache"
+    cleanCacheHubDesc = "Clears the cache of all apps at once"
+    cleanCacheDesc = "Clears the temporary files (cache) of all apps at once and frees up space. Your data, accounts and settings are kept, but some apps may open a bit slower the first time."
+    cleanCacheButton = "Clean cache of all apps"
+    cleanCacheWorking = "Cleaning cache..."
+    cleanCacheDone = "Done! Space freed: {v}"
+    cleanCacheNone = "Done. The system did not report freed space (cache was already clean)."
+    emergencyOffWarnTitle = "⚠ Not recommended!"
+    emergencyOffWarnDesc = "Emergency mode is your safety net: if a rendering or graphics API setting leaves the phone frozen, glitchy or with a black screen, just restart and everything goes back to normal. Without it, the setting STAYS after a reboot and you may get stuck with a problem. Turning it off is at your own risk."
+    emergencyOffContinue = "Continue"
+    emergencyOffKeep = "Keep enabled"
+    emergencyOffSureTitle = "Are you really sure?"
+    emergencyOffSureDesc = "If anything goes wrong, it is on you to fix it. Do not say we did not warn you! 😅"
+    emergencyOffConfirm = "Yes, turn off"
+    cleanMemTitle = "Clean Memory"
+    cleanMemHubDesc = "Closes apps open in the background"
+    cleanMemDesc = "Shows the apps you installed that are open in the background. Cleaning closes them all and force-stops them. System apps are not touched."
+    cleanMemButton = "Clean all"
+    cleanMemWorking = "Cleaning..."
+    cleanMemRefresh = "Refresh"
+    cleanMemEmpty = "None of your apps are open in the background right now."
+    cleanMemCount = "{n} apps in the background"
+    cleanMemDone = "{n} apps closed"
+    tileAddTitle = "Add to Quick Settings"
+    tileAddDesc = "Add the \"{name}\" shortcut to the quick settings panel?"
+    tileAddAction = "Add"
+    tileAddManual = "On your Android, open the quick settings panel, tap the pencil (edit) and drag the \"{name}\" tile into the panel."
+    tileAddedMsg = "Shortcut added!"
+    tileCancel = "Cancel"
+    refreshRateNowLabel = "Current screen rate: {v} Hz"
+    dpiReading = "Reading current density..."
+    emergencyResetTitle = "Emergency mode"
+    emergencyResetDesc = "When you restart or power-cycle the phone, this setting goes back to normal by itself, so you never get stuck on a bad setting."
+    updateMenuTitle = "Update"
+    updateMenuDesc = "Check for and install new app versions."
+    updateInstalledLabel = "Installed version"
+    updateCheckButton = "Check for updates"
+    updateChecking = "Checking..."
+    updateUpToDate = "You are on the latest version."
+    updateAvailableMsg = "New version {v} available."
+    updateNowButton = "Update now"
+    updateDownloading = "Downloading update..."
+    updateInstalling = "Installing..."
+    updateAwaiting = "Confirm the installation in the Android window."
+    updateContinue = "Continue installation"
+    updateAutoTitle = "Update automatically"
+    updateAutoDesc = "When the app opens, it looks for a new version on GitHub and installs it. With Shizuku active the install is silent; otherwise Android asks for confirmation."
+    updateNotesLabel = "What is new"
+    updateAllowInstall = "Allow installing apps from this source"
+    updateOpenPage = "Open releases page"
+    updateErrNetwork = "No internet connection."
+    updateErrRate = "Too many GitHub requests. Try again later."
+    updateErrNoRelease = "No release published yet."
+    updateErrInvalid = "Invalid GitHub response."
+    updateErrStorage = "Not enough space to install."
+    updateErrSignature = "Android refused the APK (different signature or version)."
+    updateErrBlocked = "The installation was blocked by the system."
+    updateErrNoApk = "This release has no APK attached."
+    updateErrOther = "Could not install."
+    graphicsApplyingTitle = "Applying graphics mode"
+    graphicsApplyingDesc = "Please wait a moment..."
+    refreshRateLockLabel = "Lock at"
+    refreshRateSupportedNote = "Rates your device supports: {v}"
+    dpiTitle = "Density (DPI)"
+    dpiHubDesc = "Interface size for the whole phone or per app."
+    dpiDesc = "Changes pixel density: lower values make everything smaller (more fits on screen) and higher values make everything bigger."
+    dpiGlobalSection = "Whole phone"
+    dpiCurrent = "Current: {v} dpi (device default: {d})"
+    dpiDefaultChip = "Default"
+    dpiCustomLabel = "Custom"
+    dpiApply = "Apply"
+    dpiPerAppSection = "Per app"
+    dpiPerAppDesc = "Tap an app to set a DPI just for it. It applies while the app is open and goes back to normal when you leave."
+    dpiWarn = "Per app, the density switches when the app opens and closes, and the screen may flicker."
+    dpiConfirmTitle = "Keep this density?"
+    dpiConfirmDesc = "If you do not confirm, it goes back to the previous value in {s}s."
+    dpiKeep = "Keep"
+    dpiRevert = "Revert"
+    debloatSystemWarnTitle = "Danger: system apps"
+    debloatSystemWarnBody = "Removing system apps can break phone features such as calls, internet, camera or even booting. Only do it if you know what you are removing. You can restore from Restore backup, but at your own risk. Do you really want to show system apps?"
+    debloatSystemWarnConfirm = "Yes, at my own risk"
+    debloatSystemWarnCancel = "Cancel"
+    debloatSystemEmptyHint = "No apps installed by you here. Turn on \"System apps\" to see system apps."
+    hwuiTestTitle = "Test current renderer"
+    hwuiTestDesc = "Reads the real value from the system so you can confirm Vulkan or OpenGL."
+    hwuiTestButton = "Test"
+    hwuiTestVulkan = "Vulkan active (skiavk)."
+    hwuiTestOpenGl = "OpenGL active (skiagl)."
+    hwuiTestAuto = "No value set: Android uses the device default (Auto)."
+    hwuiTestError = "Could not read it. Connect Shizuku and try again."
+    hwuiTestNote = "Apps that are already open only use the new renderer after restarting."
+    shizukuDogTitle = "Watchdog mode"
+    shizukuDogDesc = "Watches and reconnects Shizuku automatically so the connection does not drop. Uses a persistent notification."
+    debloatProtectedLabel = "Protected"
+    debloatProtectedNote = "Essential to the device working - locked from removal."
+    debloatSelectedCount = { n: Int -> "$n selected" }
+    debloatBulkRemoveButton = "Remove selected"
+    debloatProcessing = "Processing..."
+    debloatErrorGeneric = "Couldn't complete the operation. Check Shizuku and try again."
+    aboutDebloatDesc = "Removes system apps (bloatware) grouped by risk, keeping every removed app backed up so you can restore it whenever you want."
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "Ajustes",
-    settingsSubtitle = "Ajusta las preferencias del sistema y las opciones de integración.",
-    systemIntegration = "Integración del Sistema",
-    shizukuStatus = "Estado de Shizuku",
-    shizukuStatusDesc = "Acceso a APIs protegidas del sistema.",
-    shizukuActive = "Activo",
-    shizukuInactive = "Inactivo",
-    shizukuAuthorize = "Autorizar",
-    shizukuInstall = "Instalar",
-    includeSystemApps = "Incluir apps del sistema",
-    languageSection = "Idioma",
-    langPortuguese = "Portugués (Brasil)",
-    langEnglish = "Inglés",
-    langSpanish = "Español",
-    langRomanian = "Rumano",
-    langFrench = "Francés",
-    langChinese = "Chino",
-    langJapanese = "Japonés",
-    langKorean = "Coreano",
-    langHindi = "Hindi",
-    langPortugal = "Portugués (Portugal)",
-    scheduleTitle = "Programar",
-    scheduleSubtitle = "Crea grupos con las apps que quieras y programa el horario que prefieras para que se optimicen solos.",
-    scheduleWarningTitle = "Atención: depuración inalámbrica",
-    scheduleWarningDesc = "Si activas Shizuku por depuración inalámbrica, los horarios pueden retrasarse cuando el teléfono entra en reposo profundo (la conexión de Shizuku puede caerse). La app reintenta automáticamente cada 15 minutos. Con root o cable USB, esto no ocurre.",
-    scheduleExactAlarmWarningTitle = "Se necesita permiso de alarma exacta",
-    scheduleExactAlarmWarningDesc = "Para que los horarios se ejecuten en el minuto exacto (no solo cada ~15 min), Android exige un permiso extra desde la versión 12.",
-    scheduleExactAlarmWarningButton = "Conceder permiso",
-    scheduleGroupsSection = "Grupos",
-    scheduleCreateGroupButton = "Crear grupo",
-    scheduleGroupsEmpty = "Aún no hay grupos. Crea uno con el nombre que quieras para empezar.",
-    scheduleGroupNamePlaceholder = "Elige un nombre para el grupo",
-    scheduleAppsCount = { n -> "$n app(s)" },
-    scheduleListSection = "Horarios",
-    scheduleCreateButton = "Crear horario",
-    scheduleNeedsGroupFirst = "Crea un grupo primero para poder programar un horario.",
-    scheduleListEmpty = "Aún no hay horarios programados.",
-    scheduleEveryDay = "Todos los días",
-    scheduleNamePlaceholder = "Elige un nombre para este horario",
-    scheduleTimeLabel = "Hora",
-    scheduleDaysLabel = "Días de la semana",
-    scheduleDaysHint = "Deja todo sin marcar para ejecutarlo todos los días.",
-    scheduleModeLabel = "Modo de optimización",
-    scheduleSecondsLabel = "Segundos",
-    scheduleEnabledLabel = "Horario activado",
-    scheduleSaveButton = "Guardar horario",
-    scheduleHistorySection = "Historial",
-    scheduleHistoryEmpty = "Aún no hay ejecuciones programadas.",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err error(es)" else "$ok ok" },
-    scheduleClearHistoryButton = "Borrar",
-    appearance = "Apariencia",
-    darkMode = "Modo Oscuro",
-    lightMode = "Modo Claro",
-    aboutSection = "Acerca de",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "Permite que OtimizadorDroid ejecute operaciones avanzadas de optimización sin necesitar root directo.",
-    appVersionLabel = "Versión de la aplicación",
-    manageInShizukuApp = "Gestionar en la app Shizuku",
-    shizukuBatteryButton = "Liberar batería para Shizuku",
-    shizukuBatteryDesc = "Con depuración inalámbrica, Shizuku puede desconectarse cuando el teléfono entra en reposo profundo. Liberar también su batería ayuda a mantener la conexión.",
-    languageMenuDesc = "Elige el idioma de la aplicación",
-    appearanceMenuDesc = "Tema, colores y efectos visuales",
-    aboutMenuDesc = "Modos de optimización, Shizuku y versión",
-    backAction = "Atrás",
-    liquidGlassToggle = "Efecto de Vidrio",
-    liquidGlassDesc = "Fondo animado y vidrio translúcido. Desactívalo para un aspecto más simple y liviano.",
-    glassOpacityLabel = { pct -> "Transparencia del vidrio: $pct%" },
-    glassOpacityDesc = "Arrastra para hacer las tarjetas más transparentes (más vidrio) o más sólidas (más liviano para el teléfono).",
-    addAppButton = "Añadir app",
-    addAppDialogTitle = "Buscar aplicación",
-    addAppSearchPlaceholder = "Buscar por nombre...",
-    addAppEmpty = "No se encontraron apps.",
-    refreshAppsButton = "Actualizar",
-    addAppConfirmButton = { n -> "Añadir a la lista ($n)" },
-    completedStatus = "Completado",
-    termsSection = "Términos de Uso y Responsabilidad",
-    termsMenuDesc = "Riesgos, limitaciones y responsabilidad del usuario",
+Performance Mode and Uninstall System Apps
+These two areas change Android system settings and can remove pre-installed apps using the same Shizuku access described above. Removing system apps is reversible (kept under "Removed" to restore), but some performance tweaks and removing apps marked Risky can affect device stability if used carelessly. Use at your own risk."""
+}
+
+val SpanishStrings = Strings().apply {
+    navHome = "Inicio"
+    navOptimize = "Optimizar"
+    navSchedule = "Programar"
+    navSettings = "Ajustes"
+    topBarTitle = "Optimizador Droid"
+
+    systemStatus = "Estado del Sistema"
+    readyToOptimize = "Listo para Optimizar"
+    waitingShizukuPermission = "Esperando permiso de Shizuku"
+    shizukuNotFound = "Shizuku no encontrado"
+    shizukuDisabled = "Shizuku desactivado"
+    shizukuConnecting = "Conectando a Shizuku..."
+    appsDetected = { count -> "$count aplicaciones detectadas" }
+    grantShizukuAccess = "Conceder acceso vía Shizuku"
+    modeSpeedNormalTitle = "Optimización Rápida"
+    modeSpeedNormalDesc = "Optimización basada en el uso, con instalación rápida y rendimiento equilibrado."
+    aboutSpeedNormalDesc = "Usa el modo speed-profile, predeterminado de ART: guiado por el perfil de uso real de la app, compila solo los tramos \"calientes\" identificados mientras la usas. Más rápido de generar - es lo que el propio Android hace solo en segundo plano normalmente."
+    modeSpeedCompleteTitle = "Optimización Completa"
+    modeSpeedCompleteDesc = "Optimización máxima, con mayor tiempo de compilación y mejor rendimiento en ejecución."
+    aboutSpeedCompleteDesc = "Usa el modo speed: compilación AOT completa y agresiva, recompila toda la app de una vez (no depende del perfil de uso). Tarda más, pero maximiza el rendimiento porque nada queda interpretado/just-in-time después."
+    modeExtremeTitle = "Optimización Extrema"
+    modeExtremeDesc = "El máximo rendimiento que Android puede exprimir - compila absolutamente todo, sin excepciones."
+    aboutExtremeDesc = "Usa el modo everything: el filtro de compilación más agresivo del ART, fuerza la compilación AOT de literalmente todos los métodos, incluso los que el propio modo speed normalmente omite (métodos muy grandes, por ejemplo). Tarda más que el modo Completo, pero exprime el último poco de rendimiento posible."
+    optimizeNow = "Optimizar Ahora"
+
+    globalStatus = "ESTADO GLOBAL"
+    percentCompleted = { pct -> "$pct% Completado" }
+    processing = "Procesando"
+    paused = "Pausado"
+    stopped = "Detenido"
+    optimizingCount = { done, total -> "Optimizando $done de $total aplicaciones..." }
+    newOptimization = "Nueva Optimización"
+    pauseOptimization = "Pausar Optimización"
+    startOptimization = "Iniciar Optimización"
+    statusOptimized = { mode -> "Optimizado ($mode)" }
+    statusSkipped = "Omitido (ya optimizado)"
+    statusError = "Error al compilar"
+    statusOptimizing = "Compilando..."
+    statusWaiting = "En cola..."
+    statusPending = "Esperando..."
+    appDetailPackage = "Paquete"
+    appDetailMode = "Modo usado"
+    appDetailTimestamp = "Optimizado el"
+    appDetailLog = "Salida del comando (pm compile)"
+    appDetailNoLog = "Aún no se ha optimizado - no hay salida de comando para mostrar."
+    appDetailClose = "Cerrar"
+    selectedCount = { n -> "$n seleccionado(s)" }
+    cancelSelection = "Cancelar"
+    optimizeSelected = { n -> "Optimizar Seleccionados ($n)" }
+    addToExceptions = "Añadir a la lista de excepción"
+    removeFromExceptions = "Quitar de la lista de excepción"
+    excludedLabel = "No se optimizará"
+    exceptionListButton = { n -> "Excepciones ($n)" }
+    exceptionListTitle = "Lista de Excepción"
+    exceptionListEmpty = "No hay apps en la lista de excepción."
+    removeAction = "Quitar"
+    addSelectionToExceptions = "Añadir selección a excepciones"
+    removeSelectedExceptions = "Quitar Seleccionados"
+    exceptionSelectedCount = { n -> "$n seleccionado(s)" }
+    removeSelectionFromList = "Quitar de la lista"
+    restrictedAppsButton = "Apps Restringidas"
+    restrictedAppsCount = { n -> "Apps Restringidas ($n)" }
+    systemAppsButton = "Apps del Sistema"
+    searchAppsButton = "Buscar"
+    selectAllButton = "Seleccionar todo"
+    deselectAllButton = "Deseleccionar todo"
+
+    settingsTitle = "Ajustes"
+    settingsSubtitle = "Ajusta las preferencias del sistema y las opciones de integración."
+    systemIntegration = "Integración del Sistema"
+    shizukuStatus = "Estado de Shizuku"
+    shizukuStatusDesc = "Acceso a APIs protegidas del sistema."
+    shizukuActive = "Activo"
+    shizukuInactive = "Inactivo"
+    shizukuAuthorize = "Autorizar"
+    shizukuInstall = "Instalar"
+    includeSystemApps = "Incluir apps del sistema"
+    languageSection = "Idioma"
+    langPortuguese = "Portugués (Brasil)"
+    langEnglish = "Inglés"
+    langSpanish = "Español"
+    langRomanian = "Rumano"
+    langFrench = "Francés"
+    langChinese = "Chino"
+    langJapanese = "Japonés"
+    langKorean = "Coreano"
+    langHindi = "Hindi"
+    langPortugal = "Portugués (Portugal)"
+    scheduleTitle = "Programar"
+    scheduleSubtitle = "Crea grupos con las apps que quieras y programa el horario que prefieras para que se optimicen solos."
+    scheduleWarningTitle = "Atención: depuración inalámbrica"
+    scheduleWarningDesc = "Si activas Shizuku por depuración inalámbrica, los horarios pueden retrasarse cuando el teléfono entra en reposo profundo (la conexión de Shizuku puede caerse). La app reintenta automáticamente cada 15 minutos. Con root o cable USB, esto no ocurre."
+    scheduleExactAlarmWarningTitle = "Se necesita permiso de alarma exacta"
+    scheduleExactAlarmWarningDesc = "Para que los horarios se ejecuten en el minuto exacto (no solo cada ~15 min), Android exige un permiso extra desde la versión 12."
+    scheduleExactAlarmWarningButton = "Conceder permiso"
+    scheduleGroupsSection = "Grupos"
+    scheduleCreateGroupButton = "Crear grupo"
+    scheduleGroupsEmpty = "Aún no hay grupos. Crea uno con el nombre que quieras para empezar."
+    scheduleGroupNamePlaceholder = "Elige un nombre para el grupo"
+    scheduleAppsCount = { n -> "$n app(s)" }
+    scheduleListSection = "Horarios"
+    scheduleCreateButton = "Crear horario"
+    scheduleNeedsGroupFirst = "Crea un grupo primero para poder programar un horario."
+    scheduleListEmpty = "Aún no hay horarios programados."
+    scheduleEveryDay = "Todos los días"
+    scheduleNamePlaceholder = "Elige un nombre para este horario"
+    scheduleTimeLabel = "Hora"
+    scheduleDaysLabel = "Días de la semana"
+    scheduleDaysHint = "Deja todo sin marcar para ejecutarlo todos los días."
+    scheduleModeLabel = "Modo de optimización"
+    scheduleSecondsLabel = "Segundos"
+    scheduleEnabledLabel = "Horario activado"
+    scheduleSaveButton = "Guardar horario"
+    scheduleHistorySection = "Historial"
+    scheduleHistoryEmpty = "Aún no hay ejecuciones programadas."
+    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err error(es)" else "$ok ok" }
+    scheduleClearHistoryButton = "Borrar"
+    appearance = "Apariencia"
+    darkMode = "Modo Oscuro"
+    lightMode = "Modo Claro"
+    aboutSection = "Acerca de"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "Permite que OtimizadorDroid ejecute operaciones avanzadas de optimización sin necesitar root directo."
+    appVersionLabel = "Versión de la aplicación"
+    manageInShizukuApp = "Gestionar en la app Shizuku"
+    shizukuBatteryButton = "Liberar batería para Shizuku"
+    shizukuBatteryDesc = "Con depuración inalámbrica, Shizuku puede desconectarse cuando el teléfono entra en reposo profundo. Liberar también su batería ayuda a mantener la conexión."
+    languageMenuDesc = "Elige el idioma de la aplicación"
+    appearanceMenuDesc = "Tema, colores y efectos visuales"
+    aboutMenuDesc = "Modos de optimización, Shizuku y versión"
+    backAction = "Atrás"
+    liquidGlassToggle = "Efecto de Vidrio"
+    liquidGlassDesc = "Fondo animado y vidrio translúcido. Desactívalo para un aspecto más simple y liviano."
+    glassOpacityLabel = { pct -> "Transparencia del vidrio: $pct%" }
+    glassOpacityDesc = "Arrastra para hacer las tarjetas más transparentes (más vidrio) o más sólidas (más liviano para el teléfono)."
+    addAppButton = "Añadir app"
+    addAppDialogTitle = "Buscar aplicación"
+    addAppSearchPlaceholder = "Buscar por nombre..."
+    addAppEmpty = "No se encontraron apps."
+    refreshAppsButton = "Actualizar"
+    addAppConfirmButton = { n -> "Añadir a la lista ($n)" }
+    completedStatus = "Completado"
+    termsSection = "Términos de Uso y Responsabilidad"
+    termsMenuDesc = "Riesgos, limitaciones y responsabilidad del usuario"
     termsBody = """OtimizadorDroid realiza operaciones reales en tu sistema Android a través de Shizuku, incluyendo la recompilación de apps (pm compile) con privilegios elevados de shell. Al usar esta aplicación, reconoces que:
 
 • Las Optimizaciones Completa y Extrema pueden tardar bastante y consumir batería/CPU durante la recompilación - la Extrema especialmente, ya que recompila literalmente todo, sin excepciones.
 • Aunque Android maneja estas operaciones de forma segura, interrumpir el proceso a la mitad puede dejar la optimización de una app temporalmente incompleta (sin daño permanente).
 • Excluir una app del sistema por error no afecta su funcionamiento - la exclusión solo impide la recompilación, nunca desinstala ni desactiva nada.
 • Esta app no está afiliada a Google, al Android Open Source Project ni al proyecto Shizuku.
-• El uso es responsabilidad exclusiva del usuario. El desarrollador no se responsabiliza por inestabilidades, lentitud temporal u otro efecto secundario derivado del uso de esta app.""",
-    termsAcceptButton = "OK, entiendo y acepto",
-    termsGateTitle = "Antes de empezar",
-    debugLogToggle = "Registrar log de depuración",
-    debugLogDesc = "Actívalo antes de reproducir un problema y desactívalo después. Luego usa \"Exportar logs\" abajo para guardar todo en un archivo .txt.",
-    debugLogSection = "Log de Depuración",
-    debugLogMenuDesc = "Actívalo para diagnosticar problemas y exporta el resultado",
-    debugLogRecordingIndicator = "Grabando log",
-    notificationPermissionTitle = "Notificaciones",
-    notificationPermissionDesc = "OtimizadorDroid realmente ejecuta la optimización en segundo plano, incluso con la pantalla apagada. Para que puedas seguir el progreso, necesitamos permiso para mostrar una notificación.",
-    notificationPermissionContinue = "Continuar",
-    batteryOptimizationButton = "Optimización de Batería",
-    batteryOptimizationDesc = "Algunos teléfonos (Xiaomi, Samsung, etc.) matan la app durante la optimización con la pantalla apagada, incluso con la notificación activa. Exceptúala aquí para que el proceso termine de forma confiable.",
-    batteryOptimizationActive = "Activada",
-    batteryOptimizationInactive = "Desactivada",
-    batteryOptimizationActivate = "Activar",
-    keepScreenOnToggle = "Mantener la pantalla encendida durante la optimización",
-    keepScreenOnDesc = "La pantalla puede oscurecerse y parecer apagada después de unos segundos, solo para ahorrar batería - pero el teléfono no se bloquea ni entra en reposo profundo de verdad, así que la optimización sigue funcionando normalmente. Recomendado para teléfonos que no funcionan bien con la pantalla bloqueada. La mayoría no necesita esto.",
-    keepScreenOnMenuDesc = "Evitar que la optimización se detenga con la pantalla apagada",
-    screenDimDelayLabel = { s -> "Oscurecer después de $s segundos" },
-    screenDimDelayDesc = "Después de ese tiempo, la pantalla se pone negra de inmediato - pero el dispositivo sigue despierto, sin bloquearse ni dormir de verdad.",
-    screenDimOnlyWhileOptimizingWarning = "Atención: esta función solo funciona mientras la app está optimizando de verdad - no mantiene la pantalla encendida fuera de eso.",
-    exportLogsButton = "Exportar log de depuración y error",
-    openLogFolderButton = "Abrir carpeta del log",
-    logsSavedMessage = { filename -> "Log guardado en $filename" },
-    logsSaveFailed = "No se pudo guardar el log.",
-    exportFolderDefault = "Guarda en la carpeta Download de forma predeterminada.",
-    changeDownloadFolderButton = "Cambiar la carpeta de Download",
-    exportFolderCustom = { name -> "Guardando en: $name" },
-    exportFolderReset = "Volver a la carpeta Download predeterminada",
-    privacySection = "Política de Privacidad",
-    privacyMenuDesc = "Qué accede, guarda y nunca comparte la app",
+• El uso es responsabilidad exclusiva del usuario. El desarrollador no se responsabiliza por inestabilidades, lentitud temporal u otro efecto secundario derivado del uso de esta app."""
+    termsAcceptButton = "OK, entiendo y acepto"
+    termsGateTitle = "Antes de empezar"
+    debugLogToggle = "Registrar log de depuración"
+    debugLogDesc = "Actívalo antes de reproducir un problema y desactívalo después. Luego usa \"Exportar logs\" abajo para guardar todo en un archivo .txt."
+    debugLogSection = "Log de Depuración"
+    debugLogMenuDesc = "Actívalo para diagnosticar problemas y exporta el resultado"
+    debugLogRecordingIndicator = "Grabando log"
+    notificationPermissionTitle = "Notificaciones"
+    notificationPermissionDesc = "OtimizadorDroid realmente ejecuta la optimización en segundo plano, incluso con la pantalla apagada. Para que puedas seguir el progreso, necesitamos permiso para mostrar una notificación."
+    notificationPermissionContinue = "Continuar"
+    batteryOptimizationButton = "Optimización de Batería"
+    batteryOptimizationDesc = "Algunos teléfonos (Xiaomi, Samsung, etc.) matan la app durante la optimización con la pantalla apagada, incluso con la notificación activa. Exceptúala aquí para que el proceso termine de forma confiable."
+    batteryOptimizationActive = "Activada"
+    batteryOptimizationInactive = "Desactivada"
+    batteryOptimizationActivate = "Activar"
+    keepScreenOnToggle = "Mantener la pantalla encendida durante la optimización"
+    keepScreenOnDesc = "La pantalla puede oscurecerse y parecer apagada después de unos segundos, solo para ahorrar batería - pero el teléfono no se bloquea ni entra en reposo profundo de verdad, así que la optimización sigue funcionando normalmente. Recomendado para teléfonos que no funcionan bien con la pantalla bloqueada. La mayoría no necesita esto."
+    keepScreenOnMenuDesc = "Evitar que la optimización se detenga con la pantalla apagada"
+    screenDimDelayLabel = { s -> "Oscurecer después de $s segundos" }
+    screenDimDelayDesc = "Después de ese tiempo, la pantalla se pone negra de inmediato - pero el dispositivo sigue despierto, sin bloquearse ni dormir de verdad."
+    screenDimOnlyWhileOptimizingWarning = "Atención: esta función solo funciona mientras la app está optimizando de verdad - no mantiene la pantalla encendida fuera de eso."
+    exportLogsButton = "Exportar log de depuración y error"
+    openLogFolderButton = "Abrir carpeta del log"
+    logsSavedMessage = { filename -> "Log guardado en $filename" }
+    logsSaveFailed = "No se pudo guardar el log."
+    exportFolderDefault = "Guarda en la carpeta Download de forma predeterminada."
+    changeDownloadFolderButton = "Cambiar la carpeta de Download"
+    exportFolderCustom = { name -> "Guardando en: $name" }
+    exportFolderReset = "Volver a la carpeta Download predeterminada"
+    privacySection = "Política de Privacidad"
+    privacyMenuDesc = "Qué accede, guarda y nunca comparte la app"
     privacyBody = """POLÍTICA DE PRIVACIDAD DE OTIMIZADORDROID
 
 1. Datos a los que accede la aplicación
@@ -891,15 +1612,15 @@ Consultar apps instaladas (armar la lista), notificaciones (mostrar el progreso)
 Como todos los datos permanecen solo en tu teléfono, tienes control total: puedes borrar la caché/datos de la app desde la configuración de Android en cualquier momento, eliminando todo lo almacenado localmente. Desinstalar la app también elimina todos los datos.
 
 8. Cambios
-Esta política puede actualizarse si la app comienza a acceder a nuevos datos en el futuro; la versión más reciente siempre estará disponible aquí, dentro de la app.""",
-    dataSafetySection = "Seguridad de los Datos",
+Esta política puede actualizarse si la app comienza a acceder a nuevos datos en el futuro; la versión más reciente siempre estará disponible aquí, dentro de la app."""
+    dataSafetySection = "Seguridad de los Datos"
     dataSafetyBody = """RESUMEN DE SEGURIDAD DE LOS DATOS
 
 • Recolección de datos: OtimizadorDroid no recolecta ningún dato personal (nombre, correo, teléfono, ubicación, contactos, fotos, etc.).
 
 • Datos procesados en el dispositivo: lista de apps instaladas y estado de optimización - procesados y guardados solo localmente, nunca enviados fuera del teléfono.
 
-• Conexión a internet: la app no solicita permiso de internet y no puede conectarse a ningún servidor.
+• Conexión a internet: solo se usa para buscar y descargar actualizaciones de la app en GitHub (github.com). No se envía ningún dato tuyo.
 
 • Compartición con terceros: ninguna. Sin SDKs de publicidad, análisis o rastreo.
 
@@ -909,8 +1630,8 @@ Esta política puede actualizarse si la app comienza a acceder a nuevos datos en
 
 • Logs técnicos (depuración/error): solo existen si los activas manualmente. Cuando está activo, también registra las acciones realizadas en la app (como agregar/quitar apps de la lista o de restringidas) e información de tu propio dispositivo (marca, modelo y versión de Android), solo para ayudar a diagnosticar problemas específicos de ese dispositivo. Se guarda localmente, y solo sale del dispositivo si tú mismo exportas y compartes el archivo.
 
-Este resumen refleja exactamente el comportamiento del código de la app y puede usarse como referencia al completar la sección "Seguridad de los datos" de Google Play Console.""",
-    shizukuInfoSection = "Sobre Shizuku",
+Este resumen refleja exactamente el comportamiento del código de la app y puede usarse como referencia al completar la sección "Seguridad de los datos" de Google Play Console."""
+    shizukuInfoSection = "Sobre Shizuku"
     shizukuInfoBody = """QUÉ ES SHIZUKU
 
 Shizuku es un proyecto de código abierto de terceros que permite que apps comunes realicen operaciones del sistema Android que normalmente requerirían root - como recompilar apps (el comando `pm compile`) - usando el mismo nivel de acceso que tiene tu computadora cuando se conecta por ADB.
@@ -925,192 +1646,432 @@ Cómo funciona en la práctica
 Esta conexión ocurre enteramente en tu dispositivo, sin internet de por medio. OtimizadorDroid solo recibe de vuelta el resultado en texto de ese comando (por ejemplo, éxito o error), nada más.
 
 Responsabilidad
-Shizuku tiene su propio código, política de privacidad y términos - recomendamos consultar directamente el proyecto Shizuku para más detalles sobre su funcionamiento interno. OtimizadorDroid solo es responsable de cómo usa la API pública de Shizuku, como se describe arriba.""",
-)
+Shizuku tiene su propio código, política de privacidad y términos - recomendamos consultar directamente el proyecto Shizuku para más detalles sobre su funcionamiento interno. OtimizadorDroid solo es responsable de cómo usa la API pública de Shizuku, como se describe arriba."""
 
-val RomanianStrings = Strings(
-    navHome = "Acasă",
-    navOptimize = "Optimizare",
-    navSchedule = "Programare",
-    navSettings = "Setări",
-    topBarTitle = "OtimizadorDroid",
+    navPerformance = "Rendimiento"
+    navDebloat = "Eliminar"
 
-    systemStatus = "Starea Sistemului",
-    readyToOptimize = "Gata de Optimizare",
-    waitingShizukuPermission = "Se așteaptă permisiunea Shizuku",
-    shizukuNotFound = "Shizuku nu a fost găsit",
-    shizukuDisabled = "Shizuku dezactivat",
-    shizukuConnecting = "Se conectează la Shizuku...",
-    appsDetected = { count -> "$count aplicații detectate" },
-    grantShizukuAccess = "Acordă acces prin Shizuku",
-    modeSpeedNormalTitle = "Optimizare Rapidă",
-    modeSpeedNormalDesc = "Optimizare bazată pe utilizare, cu instalare rapidă și performanță echilibrată.",
-    aboutSpeedNormalDesc = "Folosește modul speed-profile, implicit ART: ghidat de profilul real de utilizare al aplicației, compilează doar zonele \"fierbinți\" identificate în timp ce o folosești. Mai rapid de generat - este ceea ce Android însuși face automat în fundal.",
-    modeSpeedCompleteTitle = "Optimizare Completă",
-    modeSpeedCompleteDesc = "Optimizare maximă, cu timp de compilare mai mare și performanță mai bună la execuție.",
-    aboutSpeedCompleteDesc = "Folosește modul speed: compilare AOT completă și agresivă, recompilează întreaga aplicație deodată (nu depinde de profilul de utilizare). Durează mai mult, dar maximizează performanța deoarece nimic nu rămâne interpretat/just-in-time ulterior.",
-    modeExtremeTitle = "Optimizare Extremă",
-    modeExtremeDesc = "Performanța maximă pe care Android o poate extrage - compilează absolut totul, fără excepții.",
-    aboutExtremeDesc = "Folosește modul everything: cel mai agresiv filtru de compilare al ART, forțează compilarea AOT a literalmente fiecărei metode, inclusiv cele pe care modul speed le omite în mod normal (metode foarte mari, de exemplu). Durează mai mult decât modul Complet, dar stoarce ultima bucată posibilă de performanță.",
-    optimizeNow = "Optimizează Acum",
+    performanceTitle = "Modo Rendimiento"
+    performanceSystemSection = "Ajustes del Sistema"
+    performanceRendererTitle = "Motor de Renderizado"
+    performanceRendererDesc = "Elige el backend gráfico (HWUI) que dibuja la interfaz de las apps. Automático deja que Android decida; forzar uno puede cambiar la fluidez y el consumo de batería según el equipo."
+    performanceRendererAuto = "Automático"
+    performanceRendererOpenGl = "OpenGL (Compatibilidad)"
+    performanceRendererVulkan = "Vulkan (Rendimiento)"
+    performanceRefreshRateTitle = "Tasa de Actualización"
+    performanceRefreshRateDesc = "Define el límite de Hz de la pantalla. Ahorro de Batería la fija en 60Hz; Máxima Suavidad la eleva al máximo que soporte el equipo."
+    performanceRefreshAuto = "Automática"
+    performanceRefreshBattery = "Ahorro de Batería"
+    performanceRefreshSmooth = "Máxima Suavidad"
+    performancePerAppSection = "Ajustes por Aplicación"
+    performanceAngleTitle = "Controlador Gráfico"
+    performanceAngleDesc = "Obliga a la app elegida a usar el controlador gráfico ANGLE en lugar del controlador nativo del equipo - puede ayudar con tirones o fallos visuales en ciertos juegos."
+    performancePriorityTitle = "Prioridad en Segundo Plano"
+    performancePriorityDesc = "Mantiene a la app elegida fuera de la hibernación del sistema (Doze/App Standby), para que siga respondiendo rápido aunque esté en segundo plano."
+    performanceSearchApps = "Buscar aplicación..."
+    performanceNoApps = "No se encontraron aplicaciones."
+    performanceShizukuRequiredNote = "Estos ajustes requieren Shizuku conectado - concede el acceso en la pantalla Inicio para aplicarlos."
+    performanceHubHwuiDesc = "Renderizador, cachés y superposiciones de hardware."
+    performanceHubGraphicsApi = "Sustituir API Gráfica"
+    performanceHubGraphicsApiDesc = "Obliga a cada app a usar ANGLE o el driver gráfico nativo."
+    performanceHubRefreshRateDesc = "Tasa mínima y máxima del sistema, más una tasa específica por app."
+    performanceHubThreads = "Hilos por App"
+    performanceHubThreadsDesc = "Prioridad de programación en segundo plano de cada app."
+    hwuiResetTitle = "Restablecer ajustes de HWUI"
+    hwuiResetDesc = "Devuelve el renderizador al valor predeterminado del sistema."
+    hwuiResetButton = "Restablecer"
+    hwuiRestartUiTitle = "Reiniciar System UI"
+    hwuiRestartUiDesc = "Reinicia la System UI para que el cambio de renderizador también tenga efecto allí."
+    hwuiRestartUiButton = "Reiniciar"
+    graphicsApiTitle = "Sustituir API Gráfica"
+    graphicsApiDesc = "Obliga a las apps a usar ANGLE (traducción a Vulkan) o el driver nativo GLES/Vulkan."
+    graphicsApiDefault = "Predeterminado"
+    graphicsApiNative = "Nativo"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "Tasa de actualización por app"
+    refreshRatePerAppDesc = "Elige una tasa para cada app - se aplica al abrirla y se revierte al salir."
+    refreshRateSystemDefault = "Tasa del sistema"
+    refreshRateMinLabel = "Tasa mínima"
+    refreshRateMaxLabel = "Tasa máxima"
+    hwuiApplyingTitle = "Aplicando motor de renderizado..."
+    hwuiApplyingDesc = "Espera un momento. La pantalla puede parpadear durante el cambio."
+    debloatFilterTags = "Tags"
+    debloatFilterSystemApps = "System apps"
+    debloatTagsSearch = "Search tag..."
+    debloatTagsInfoTitle = "About tags"
+    debloatTagsInfoIntro = "Every app has a colored tag showing how safe it is to remove. The warmer the color, the higher the risk."
+    debloatLegendSystem = "Android icon: the app is a system app, meaning it came preinstalled on the device."
+    debloatSystemAppLabel = "System app"
+    debloatUserAppLabel = "Installed by you"
+    debloatSelectWarnTitle = "Heads up before selecting"
+    debloatSelectWarnBody = { app -> "You are selecting \"$app\" to be removed from the device. It only leaves your user profile and can be restored later in the Changed tab, but make sure you do not need it. See its tag below:" }
+    debloatSelectWarnConfirm = "Got it, select"
+    debloatChangedInfo = "Apps you removed are listed here. Tap Restore to bring an app back to the device."
+    debloatColorGreen = "Green"
+    debloatColorBlue = "Blue"
+    debloatColorOrange = "Orange"
+    debloatColorRed = "Red"
+    debloatColorGray = "Gray"
+    permGateTitle = "App permissions"
+    permGateDesc = "Enable the permissions below so OtimizadorDroid can work fully. You can enable them one by one or, with Shizuku authorized, all at once."
+    permSectionTitle = "Permissions"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Required to optimize, uninstall system apps and tune performance, without root."
+    permNotificationsTitle = "Notifications"
+    permNotificationsDesc = "Shows optimization progress while the app is in the background."
+    permBatteryTitle = "No battery restriction"
+    permBatteryDesc = "Stops the system from interrupting optimization with the screen off."
+    permExactAlarmTitle = "Alarms and reminders"
+    permExactAlarmDesc = "Lets scheduled optimizations start at the exact time."
+    permGranted = "Enabled"
+    permEnable = "Enable"
+    permViaShizukuTitle = "Enable everything at once"
+    permViaShizukuDesc = "Shizuku grants notifications, battery and exact alarms in one go, without opening several screens."
+    permViaShizukuNeedsShizuku = "To use this option, first authorize Shizuku in the first row of the list."
+    permEnableAllViaShizuku = "Enable all via Shizuku"
+    permGranting = "Enabling permissions..."
+    permContinue = "Continue"
+    permContinueNote = "You can continue now and enable anything missing later."
+    termsScrollHint = "Scroll to the end of the text to be able to accept."
+    debloatSelectAll = "Select all"
+    debloatSelectAllWarnBody = { n -> "You are about to select ${n} apps with this tag at once. They will be removed from your user profile and can be restored later in the Changed tab. Review the list before removing." }
+    debloatResultTitle = "Removal result"
+    debloatResultRemoved = { n -> "${n} app(s) removed successfully. They are in the Changed tab, where you can restore them." }
+    debloatResultFailedHeader = "Could not remove:"
+    debloatEssentialLabel = "System essential"
+    debloatEssentialNote = "Essential for the device to work. Removing it can freeze the phone, so we ask for an extra confirmation."
+    debloatUserAppRemoveNote = "You installed this app yourself: removal is permanent and it cannot be restored from the Changed tab."
+    threadsTitle = "Hilos por App"
+    threadsDesc = "Prioridad de programación en segundo plano de cada app, vía App Standby de Android."
+    threadsRootNote = "Fijar núcleos de CPU (big.LITTLE) requiere root y no está disponible aquí - solo se aplica la prioridad de abajo."
+    threadsPriorityHigh = "Alta"
+    threadsPriorityNormal = "Normal"
+    threadsPriorityLow = "Baja"
+    aboutPerformanceDesc = "Reúne ajustes avanzados del sistema (motor gráfico, tasa de actualización, controlador gráfico y prioridad en segundo plano por app) - todo vía Shizuku, sin necesitar root."
 
-    globalStatus = "STARE GLOBALĂ",
-    percentCompleted = { pct -> "$pct% Finalizat" },
-    processing = "Se procesează",
-    paused = "Pauzat",
-    stopped = "Oprit",
-    optimizingCount = { done, total -> "Se optimizează $done din $total aplicații..." },
-    newOptimization = "Optimizare Nouă",
-    pauseOptimization = "Pauzează Optimizarea",
-    startOptimization = "Începe Optimizarea",
-    statusOptimized = { mode -> "Optimizat ($mode)" },
-    statusSkipped = "Omis (deja optimizat)",
-    statusError = "Eroare la compilare",
-    statusOptimizing = "Se compilează...",
-    statusWaiting = "În așteptare...",
-    statusPending = "Se așteaptă...",
-    appDetailPackage = "Pachet",
-    appDetailMode = "Mod utilizat",
-    appDetailTimestamp = "Optimizat la",
-    appDetailLog = "Rezultatul comenzii (pm compile)",
-    appDetailNoLog = "Nu a fost încă optimizat - nu există rezultat de afișat.",
-    appDetailClose = "Închide",
-    selectedCount = { n -> "$n selectat(e)" },
-    cancelSelection = "Anulează",
-    optimizeSelected = { n -> "Optimizează Selectate ($n)" },
-    addToExceptions = "Adaugă la lista de excepții",
-    removeFromExceptions = "Elimină din lista de excepții",
-    excludedLabel = "Nu va fi optimizat",
-    exceptionListButton = { n -> "Excepții ($n)" },
-    exceptionListTitle = "Lista de Excepții",
-    exceptionListEmpty = "Niciun app în lista de excepții.",
-    removeAction = "Elimină",
-    addSelectionToExceptions = "Adaugă selecția la excepții",
-    removeSelectedExceptions = "Elimină Selectate",
-    exceptionSelectedCount = { n -> "$n selectat(e)" },
-    removeSelectionFromList = "Elimină din listă",
-    restrictedAppsButton = "Aplicații Restricționate",
-    restrictedAppsCount = { n -> "Aplicații Restricționate ($n)" },
-    systemAppsButton = "Aplicații de Sistem",
-    searchAppsButton = "Caută",
-    selectAllButton = "Selectează tot",
-    deselectAllButton = "Deselectează tot",
+    debloatTitle = "Desinstalar Apps del Sistema"
+    debloatSearchApps = "Buscar app del sistema..."
+    debloatSectionRemoved = "Eliminados (Copia de Seguridad)"
+    debloatRemovedEmpty = "Aún no se ha eliminado ninguna app."
+    debloatRemoveButton = "Eliminar"
+    debloatRestoreButton = "Restaurar"
+    debloatCategoryRecommended = "Recomendado"
+    debloatCategoryAdvanced = "Avanzado"
+    debloatCategoryExpert = "Experto"
+    debloatCategoryRisky = "Arriesgado"
+    debloatCategoryUnknown = "Sin Catalogar"
+    debloatCategoryDescRecommended = "Bloatware conocido - seguro de eliminar para la mayoría de las personas."
+    debloatCategoryDescAdvanced = "Elimina una función real, pero reemplazable por otra app."
+    debloatCategoryDescExpert = "Elimínalo solo si sabes con certeza qué hace esta app."
+    debloatCategoryDescRisky = "Puede dañar funciones centrales del teléfono - elimínalo bajo tu propio riesgo."
+    debloatCategoryDescUnknown = "Aún no está en nuestra lista curada - trátalo con la misma cautela que Experto."
+    debloatConfirmRemoveTitle = "¿Eliminar aplicación?"
+    debloatConfirmRemoveMessage = { app -> "¿Eliminar \"$app\"? Queda guardada en Eliminados (Copia de Seguridad) y puede restaurarse en cualquier momento." }
+    debloatConfirmRestoreMessage = { app -> "¿Restaurar \"$app\" en el equipo?" }
+    debloatRiskyWarningTitle = "Atención: app de riesgo"
+    debloatRiskyWarningBody = "Las apps marcadas como Arriesgado forman parte de funciones centrales de Android. Eliminar una puede bloquear el sistema, la pantalla o incluso impedir que el equipo arranque con normalidad. Continúa solo si sabes exactamente lo que haces."
+    debloatRiskyWarningCheckbox = "Entiendo los riesgos y asumo la responsabilidad"
+    debloatConfirmButton = "Confirmar"
+    debloatCancelButton = "Cancelar"
+    debloatStatusRemoved = "Eliminado"
+    debloatFilterRisk = "Riesgo"
+    debloatFilterStatus = "Estado"
+    debloatFilterAll = "Todos"
+    debloatFilterHideProtected = "Ocultar protegidos"
+    debloatFilterChanged = "Modificados"
+    whatsNewTitle = "What's new"
+    whatsNewButton = "What's new"
+    whatsNewClose = "Got it"
+    whatsNewBody = "## Performance Mode\n• Graphics Rendering: pick Automatic, OpenGL or Vulkan and test it with a button that reads the real renderer.\n• Graphics API Mode per app, with an “applying” screen when you change it.\n• Clean Memory: closes, force-stops and removes from Recents the apps open in the background.\n• Clean Cache: clears the cache of all apps at once and shows the space freed.\n• Refresh Rate with minimum and maximum, global or per app, and a live reading of the current screen rate.\n• Density (DPI) for the whole phone or per app, with a 10-second revert countdown.\n• Emergency mode: after a reboot, rendering and graphics API go back to normal.\n• Quick Settings tiles: long-press Graphics Rendering or Clean Memory to add them.\n\n## Uninstall System Apps\n• Large catalog (Canta, UAD-ng and App Manager) with Recommended, Advanced, Careful, Risky and Uncatalogued tags.\n• System apps are hidden by default and ask for a risk confirmation to show.\n• Restore backup of removed apps.\n• Also works on Android 17.\n\n## Shizuku\n• Dog mode: re-enables Shizuku by itself so it does not drop (on by default).\n• Much faster reconnection when Shizuku drops.\n\n## Updates\n• Update menu in Settings, with auto-update and silent install through Shizuku.\n• Notification and home-page banner when a new version is out."
+    cleanCacheTitle = "Clean Cache"
+    cleanCacheHubDesc = "Clears the cache of all apps at once"
+    cleanCacheDesc = "Clears the temporary files (cache) of all apps at once and frees up space. Your data, accounts and settings are kept, but some apps may open a bit slower the first time."
+    cleanCacheButton = "Clean cache of all apps"
+    cleanCacheWorking = "Cleaning cache..."
+    cleanCacheDone = "Done! Space freed: {v}"
+    cleanCacheNone = "Done. The system did not report freed space (cache was already clean)."
+    emergencyOffWarnTitle = "⚠ Not recommended!"
+    emergencyOffWarnDesc = "Emergency mode is your safety net: if a rendering or graphics API setting leaves the phone frozen, glitchy or with a black screen, just restart and everything goes back to normal. Without it, the setting STAYS after a reboot and you may get stuck with a problem. Turning it off is at your own risk."
+    emergencyOffContinue = "Continue"
+    emergencyOffKeep = "Keep enabled"
+    emergencyOffSureTitle = "Are you really sure?"
+    emergencyOffSureDesc = "If anything goes wrong, it is on you to fix it. Do not say we did not warn you! 😅"
+    emergencyOffConfirm = "Yes, turn off"
+    cleanMemTitle = "Clean Memory"
+    cleanMemHubDesc = "Closes apps open in the background"
+    cleanMemDesc = "Shows the apps you installed that are open in the background. Cleaning closes them all and force-stops them. System apps are not touched."
+    cleanMemButton = "Clean all"
+    cleanMemWorking = "Cleaning..."
+    cleanMemRefresh = "Refresh"
+    cleanMemEmpty = "None of your apps are open in the background right now."
+    cleanMemCount = "{n} apps in the background"
+    cleanMemDone = "{n} apps closed"
+    tileAddTitle = "Add to Quick Settings"
+    tileAddDesc = "Add the \"{name}\" shortcut to the quick settings panel?"
+    tileAddAction = "Add"
+    tileAddManual = "On your Android, open the quick settings panel, tap the pencil (edit) and drag the \"{name}\" tile into the panel."
+    tileAddedMsg = "Shortcut added!"
+    tileCancel = "Cancel"
+    refreshRateNowLabel = "Current screen rate: {v} Hz"
+    dpiReading = "Reading current density..."
+    emergencyResetTitle = "Emergency mode"
+    emergencyResetDesc = "When you restart or power-cycle the phone, this setting goes back to normal by itself, so you never get stuck on a bad setting."
+    updateMenuTitle = "Update"
+    updateMenuDesc = "Check for and install new app versions."
+    updateInstalledLabel = "Installed version"
+    updateCheckButton = "Check for updates"
+    updateChecking = "Checking..."
+    updateUpToDate = "You are on the latest version."
+    updateAvailableMsg = "New version {v} available."
+    updateNowButton = "Update now"
+    updateDownloading = "Downloading update..."
+    updateInstalling = "Installing..."
+    updateAwaiting = "Confirm the installation in the Android window."
+    updateContinue = "Continue installation"
+    updateAutoTitle = "Update automatically"
+    updateAutoDesc = "When the app opens, it looks for a new version on GitHub and installs it. With Shizuku active the install is silent; otherwise Android asks for confirmation."
+    updateNotesLabel = "What is new"
+    updateAllowInstall = "Allow installing apps from this source"
+    updateOpenPage = "Open releases page"
+    updateErrNetwork = "No internet connection."
+    updateErrRate = "Too many GitHub requests. Try again later."
+    updateErrNoRelease = "No release published yet."
+    updateErrInvalid = "Invalid GitHub response."
+    updateErrStorage = "Not enough space to install."
+    updateErrSignature = "Android refused the APK (different signature or version)."
+    updateErrBlocked = "The installation was blocked by the system."
+    updateErrNoApk = "This release has no APK attached."
+    updateErrOther = "Could not install."
+    graphicsApplyingTitle = "Applying graphics mode"
+    graphicsApplyingDesc = "Please wait a moment..."
+    refreshRateLockLabel = "Lock at"
+    refreshRateSupportedNote = "Rates your device supports: {v}"
+    dpiTitle = "Density (DPI)"
+    dpiHubDesc = "Interface size for the whole phone or per app."
+    dpiDesc = "Changes pixel density: lower values make everything smaller (more fits on screen) and higher values make everything bigger."
+    dpiGlobalSection = "Whole phone"
+    dpiCurrent = "Current: {v} dpi (device default: {d})"
+    dpiDefaultChip = "Default"
+    dpiCustomLabel = "Custom"
+    dpiApply = "Apply"
+    dpiPerAppSection = "Per app"
+    dpiPerAppDesc = "Tap an app to set a DPI just for it. It applies while the app is open and goes back to normal when you leave."
+    dpiWarn = "Per app, the density switches when the app opens and closes, and the screen may flicker."
+    dpiConfirmTitle = "Keep this density?"
+    dpiConfirmDesc = "If you do not confirm, it goes back to the previous value in {s}s."
+    dpiKeep = "Keep"
+    dpiRevert = "Revert"
+    debloatSystemWarnTitle = "Danger: system apps"
+    debloatSystemWarnBody = "Removing system apps can break phone features such as calls, internet, camera or even booting. Only do it if you know what you are removing. You can restore from Restore backup, but at your own risk. Do you really want to show system apps?"
+    debloatSystemWarnConfirm = "Yes, at my own risk"
+    debloatSystemWarnCancel = "Cancel"
+    debloatSystemEmptyHint = "No apps installed by you here. Turn on \"System apps\" to see system apps."
+    hwuiTestTitle = "Test current renderer"
+    hwuiTestDesc = "Reads the real value from the system so you can confirm Vulkan or OpenGL."
+    hwuiTestButton = "Test"
+    hwuiTestVulkan = "Vulkan active (skiavk)."
+    hwuiTestOpenGl = "OpenGL active (skiagl)."
+    hwuiTestAuto = "No value set: Android uses the device default (Auto)."
+    hwuiTestError = "Could not read it. Connect Shizuku and try again."
+    hwuiTestNote = "Apps that are already open only use the new renderer after restarting."
+    shizukuDogTitle = "Watchdog mode"
+    shizukuDogDesc = "Watches and reconnects Shizuku automatically so the connection does not drop. Uses a persistent notification."
+    debloatProtectedLabel = "Protegido"
+    debloatProtectedNote = "Esencial para el funcionamiento del dispositivo - bloqueado para eliminar."
+    debloatSelectedCount = { n: Int -> "$n seleccionado(s)" }
+    debloatBulkRemoveButton = "Eliminar seleccionados"
+    debloatProcessing = "Procesando..."
+    debloatErrorGeneric = "No se pudo completar la operación. Revisa Shizuku e inténtalo de nuevo."
+    aboutDebloatDesc = "Elimina apps del sistema (bloatware) agrupadas por riesgo, guardando siempre las eliminadas como copia de seguridad para restaurarlas cuando quieras."
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "Setări",
-    settingsSubtitle = "Ajustează preferințele sistemului și opțiunile de integrare.",
-    systemIntegration = "Integrare cu Sistemul",
-    shizukuStatus = "Stare Shizuku",
-    shizukuStatusDesc = "Acces la API-uri protejate ale sistemului.",
-    shizukuActive = "Activ",
-    shizukuInactive = "Inactiv",
-    shizukuAuthorize = "Autorizează",
-    shizukuInstall = "Instalează",
-    includeSystemApps = "Include aplicațiile de sistem",
-    languageSection = "Limbă",
-    langPortuguese = "Portugheză (Brazilia)",
-    langEnglish = "Engleză",
-    langSpanish = "Spaniolă",
-    langRomanian = "Română",
-    langFrench = "Franceză",
-    langChinese = "Chineză",
-    langJapanese = "Japoneză",
-    langKorean = "Coreeană",
-    langHindi = "Hindi",
-    langPortugal = "Portugheză (Portugalia)",
-    scheduleTitle = "Programare",
-    scheduleSubtitle = "Creează grupuri cu aplicațiile pe care le dorești și programează ora care ți se potrivește.",
-    scheduleWarningTitle = "Atenție: depanare wireless",
-    scheduleWarningDesc = "Dacă activezi Shizuku prin depanare wireless, programările pot întârzia când telefonul intră în somn profund (conexiunea Shizuku se poate întrerupe). Aplicația reîncearcă automat la fiecare 15 minute. Cu root sau cablu USB, acest lucru nu se întâmplă.",
-    scheduleExactAlarmWarningTitle = "Este necesară permisiunea pentru alarme exacte",
-    scheduleExactAlarmWarningDesc = "Pentru ca programările să ruleze exact la minutul stabilit (nu doar la fiecare ~15 min), Android solicită o permisiune suplimentară începând cu versiunea 12.",
-    scheduleExactAlarmWarningButton = "Acordă permisiunea",
-    scheduleGroupsSection = "Grupuri",
-    scheduleCreateGroupButton = "Creează grup",
-    scheduleGroupsEmpty = "Niciun grup încă. Creează unul cu numele pe care îl dorești pentru a începe.",
-    scheduleGroupNamePlaceholder = "Alege un nume pentru grup",
-    scheduleAppsCount = { n -> "$n aplicație/aplicații" },
-    scheduleListSection = "Programări",
-    scheduleCreateButton = "Creează programare",
-    scheduleNeedsGroupFirst = "Creează mai întâi un grup pentru a putea programa o oră.",
-    scheduleListEmpty = "Nicio programare configurată încă.",
-    scheduleEveryDay = "În fiecare zi",
-    scheduleNamePlaceholder = "Alege un nume pentru această programare",
-    scheduleTimeLabel = "Ora",
-    scheduleDaysLabel = "Zilele săptămânii",
-    scheduleDaysHint = "Lasă totul nebifat pentru a rula în fiecare zi.",
-    scheduleModeLabel = "Mod de optimizare",
-    scheduleSecondsLabel = "Secunde",
-    scheduleEnabledLabel = "Programare activată",
-    scheduleSaveButton = "Salvează programarea",
-    scheduleHistorySection = "Istoric",
-    scheduleHistoryEmpty = "Nicio execuție programată încă.",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err eroare/erori" else "$ok ok" },
-    scheduleClearHistoryButton = "Șterge",
-    appearance = "Aspect",
-    darkMode = "Mod Întunecat",
-    lightMode = "Mod Luminos",
-    aboutSection = "Despre",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "Permite ca OtimizadorDroid să ruleze operațiuni avansate de optimizare fără a necesita root direct.",
-    appVersionLabel = "Versiunea aplicației",
-    manageInShizukuApp = "Gestionează în aplicația Shizuku",
-    shizukuBatteryButton = "Exceptează bateria pentru Shizuku",
-    shizukuBatteryDesc = "Prin depanare wireless, Shizuku se poate deconecta când telefonul intră în somn profund. Exceptarea bateriei sale ajută la menținerea conexiunii.",
-    languageMenuDesc = "Alege limba aplicației",
-    appearanceMenuDesc = "Temă, culori și efecte vizuale",
-    aboutMenuDesc = "Moduri de optimizare, Shizuku și versiune",
-    backAction = "Înapoi",
-    liquidGlassToggle = "Efect de Sticlă",
-    liquidGlassDesc = "Fundal animat și sticlă translucidă. Dezactivează pentru un aspect mai simplu și mai ușor.",
-    glassOpacityLabel = { pct -> "Transparența sticlei: $pct%" },
-    glassOpacityDesc = "Trage pentru a face cardurile mai transparente (mai multă sticlă) sau mai solide (mai ușor pentru telefon).",
-    addAppButton = "Adaugă aplicație",
-    addAppDialogTitle = "Găsește aplicație",
-    addAppSearchPlaceholder = "Caută după nume...",
-    addAppEmpty = "Nicio aplicație găsită.",
-    refreshAppsButton = "Actualizează",
-    addAppConfirmButton = { n -> "Adaugă la listă ($n)" },
-    completedStatus = "Finalizat",
-    termsSection = "Termeni de Utilizare și Responsabilitate",
-    termsMenuDesc = "Riscuri, limitări și responsabilitatea utilizatorului",
+Modo Rendimiento y Desinstalar Apps del Sistema
+Estas dos áreas cambian configuraciones del sistema Android y pueden eliminar apps preinstaladas usando el mismo acceso de Shizuku descrito arriba. Eliminar apps del sistema es reversible (se guarda en "Eliminados" para restaurar), pero algunos ajustes de rendimiento y la eliminación de apps marcadas como Arriesgado pueden afectar la estabilidad del equipo si se usan sin cuidado. Úsalo bajo tu propio riesgo."""
+}
+
+val RomanianStrings = Strings().apply {
+    navHome = "Acasă"
+    navOptimize = "Optimizare"
+    navSchedule = "Programare"
+    navSettings = "Setări"
+    topBarTitle = "OtimizadorDroid"
+
+    systemStatus = "Starea Sistemului"
+    readyToOptimize = "Gata de Optimizare"
+    waitingShizukuPermission = "Se așteaptă permisiunea Shizuku"
+    shizukuNotFound = "Shizuku nu a fost găsit"
+    shizukuDisabled = "Shizuku dezactivat"
+    shizukuConnecting = "Se conectează la Shizuku..."
+    appsDetected = { count -> "$count aplicații detectate" }
+    grantShizukuAccess = "Acordă acces prin Shizuku"
+    modeSpeedNormalTitle = "Optimizare Rapidă"
+    modeSpeedNormalDesc = "Optimizare bazată pe utilizare, cu instalare rapidă și performanță echilibrată."
+    aboutSpeedNormalDesc = "Folosește modul speed-profile, implicit ART: ghidat de profilul real de utilizare al aplicației, compilează doar zonele \"fierbinți\" identificate în timp ce o folosești. Mai rapid de generat - este ceea ce Android însuși face automat în fundal."
+    modeSpeedCompleteTitle = "Optimizare Completă"
+    modeSpeedCompleteDesc = "Optimizare maximă, cu timp de compilare mai mare și performanță mai bună la execuție."
+    aboutSpeedCompleteDesc = "Folosește modul speed: compilare AOT completă și agresivă, recompilează întreaga aplicație deodată (nu depinde de profilul de utilizare). Durează mai mult, dar maximizează performanța deoarece nimic nu rămâne interpretat/just-in-time ulterior."
+    modeExtremeTitle = "Optimizare Extremă"
+    modeExtremeDesc = "Performanța maximă pe care Android o poate extrage - compilează absolut totul, fără excepții."
+    aboutExtremeDesc = "Folosește modul everything: cel mai agresiv filtru de compilare al ART, forțează compilarea AOT a literalmente fiecărei metode, inclusiv cele pe care modul speed le omite în mod normal (metode foarte mari, de exemplu). Durează mai mult decât modul Complet, dar stoarce ultima bucată posibilă de performanță."
+    optimizeNow = "Optimizează Acum"
+
+    globalStatus = "STARE GLOBALĂ"
+    percentCompleted = { pct -> "$pct% Finalizat" }
+    processing = "Se procesează"
+    paused = "Pauzat"
+    stopped = "Oprit"
+    optimizingCount = { done, total -> "Se optimizează $done din $total aplicații..." }
+    newOptimization = "Optimizare Nouă"
+    pauseOptimization = "Pauzează Optimizarea"
+    startOptimization = "Începe Optimizarea"
+    statusOptimized = { mode -> "Optimizat ($mode)" }
+    statusSkipped = "Omis (deja optimizat)"
+    statusError = "Eroare la compilare"
+    statusOptimizing = "Se compilează..."
+    statusWaiting = "În așteptare..."
+    statusPending = "Se așteaptă..."
+    appDetailPackage = "Pachet"
+    appDetailMode = "Mod utilizat"
+    appDetailTimestamp = "Optimizat la"
+    appDetailLog = "Rezultatul comenzii (pm compile)"
+    appDetailNoLog = "Nu a fost încă optimizat - nu există rezultat de afișat."
+    appDetailClose = "Închide"
+    selectedCount = { n -> "$n selectat(e)" }
+    cancelSelection = "Anulează"
+    optimizeSelected = { n -> "Optimizează Selectate ($n)" }
+    addToExceptions = "Adaugă la lista de excepții"
+    removeFromExceptions = "Elimină din lista de excepții"
+    excludedLabel = "Nu va fi optimizat"
+    exceptionListButton = { n -> "Excepții ($n)" }
+    exceptionListTitle = "Lista de Excepții"
+    exceptionListEmpty = "Niciun app în lista de excepții."
+    removeAction = "Elimină"
+    addSelectionToExceptions = "Adaugă selecția la excepții"
+    removeSelectedExceptions = "Elimină Selectate"
+    exceptionSelectedCount = { n -> "$n selectat(e)" }
+    removeSelectionFromList = "Elimină din listă"
+    restrictedAppsButton = "Aplicații Restricționate"
+    restrictedAppsCount = { n -> "Aplicații Restricționate ($n)" }
+    systemAppsButton = "Aplicații de Sistem"
+    searchAppsButton = "Caută"
+    selectAllButton = "Selectează tot"
+    deselectAllButton = "Deselectează tot"
+
+    settingsTitle = "Setări"
+    settingsSubtitle = "Ajustează preferințele sistemului și opțiunile de integrare."
+    systemIntegration = "Integrare cu Sistemul"
+    shizukuStatus = "Stare Shizuku"
+    shizukuStatusDesc = "Acces la API-uri protejate ale sistemului."
+    shizukuActive = "Activ"
+    shizukuInactive = "Inactiv"
+    shizukuAuthorize = "Autorizează"
+    shizukuInstall = "Instalează"
+    includeSystemApps = "Include aplicațiile de sistem"
+    languageSection = "Limbă"
+    langPortuguese = "Portugheză (Brazilia)"
+    langEnglish = "Engleză"
+    langSpanish = "Spaniolă"
+    langRomanian = "Română"
+    langFrench = "Franceză"
+    langChinese = "Chineză"
+    langJapanese = "Japoneză"
+    langKorean = "Coreeană"
+    langHindi = "Hindi"
+    langPortugal = "Portugheză (Portugalia)"
+    scheduleTitle = "Programare"
+    scheduleSubtitle = "Creează grupuri cu aplicațiile pe care le dorești și programează ora care ți se potrivește."
+    scheduleWarningTitle = "Atenție: depanare wireless"
+    scheduleWarningDesc = "Dacă activezi Shizuku prin depanare wireless, programările pot întârzia când telefonul intră în somn profund (conexiunea Shizuku se poate întrerupe). Aplicația reîncearcă automat la fiecare 15 minute. Cu root sau cablu USB, acest lucru nu se întâmplă."
+    scheduleExactAlarmWarningTitle = "Este necesară permisiunea pentru alarme exacte"
+    scheduleExactAlarmWarningDesc = "Pentru ca programările să ruleze exact la minutul stabilit (nu doar la fiecare ~15 min), Android solicită o permisiune suplimentară începând cu versiunea 12."
+    scheduleExactAlarmWarningButton = "Acordă permisiunea"
+    scheduleGroupsSection = "Grupuri"
+    scheduleCreateGroupButton = "Creează grup"
+    scheduleGroupsEmpty = "Niciun grup încă. Creează unul cu numele pe care îl dorești pentru a începe."
+    scheduleGroupNamePlaceholder = "Alege un nume pentru grup"
+    scheduleAppsCount = { n -> "$n aplicație/aplicații" }
+    scheduleListSection = "Programări"
+    scheduleCreateButton = "Creează programare"
+    scheduleNeedsGroupFirst = "Creează mai întâi un grup pentru a putea programa o oră."
+    scheduleListEmpty = "Nicio programare configurată încă."
+    scheduleEveryDay = "În fiecare zi"
+    scheduleNamePlaceholder = "Alege un nume pentru această programare"
+    scheduleTimeLabel = "Ora"
+    scheduleDaysLabel = "Zilele săptămânii"
+    scheduleDaysHint = "Lasă totul nebifat pentru a rula în fiecare zi."
+    scheduleModeLabel = "Mod de optimizare"
+    scheduleSecondsLabel = "Secunde"
+    scheduleEnabledLabel = "Programare activată"
+    scheduleSaveButton = "Salvează programarea"
+    scheduleHistorySection = "Istoric"
+    scheduleHistoryEmpty = "Nicio execuție programată încă."
+    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err eroare/erori" else "$ok ok" }
+    scheduleClearHistoryButton = "Șterge"
+    appearance = "Aspect"
+    darkMode = "Mod Întunecat"
+    lightMode = "Mod Luminos"
+    aboutSection = "Despre"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "Permite ca OtimizadorDroid să ruleze operațiuni avansate de optimizare fără a necesita root direct."
+    appVersionLabel = "Versiunea aplicației"
+    manageInShizukuApp = "Gestionează în aplicația Shizuku"
+    shizukuBatteryButton = "Exceptează bateria pentru Shizuku"
+    shizukuBatteryDesc = "Prin depanare wireless, Shizuku se poate deconecta când telefonul intră în somn profund. Exceptarea bateriei sale ajută la menținerea conexiunii."
+    languageMenuDesc = "Alege limba aplicației"
+    appearanceMenuDesc = "Temă, culori și efecte vizuale"
+    aboutMenuDesc = "Moduri de optimizare, Shizuku și versiune"
+    backAction = "Înapoi"
+    liquidGlassToggle = "Efect de Sticlă"
+    liquidGlassDesc = "Fundal animat și sticlă translucidă. Dezactivează pentru un aspect mai simplu și mai ușor."
+    glassOpacityLabel = { pct -> "Transparența sticlei: $pct%" }
+    glassOpacityDesc = "Trage pentru a face cardurile mai transparente (mai multă sticlă) sau mai solide (mai ușor pentru telefon)."
+    addAppButton = "Adaugă aplicație"
+    addAppDialogTitle = "Găsește aplicație"
+    addAppSearchPlaceholder = "Caută după nume..."
+    addAppEmpty = "Nicio aplicație găsită."
+    refreshAppsButton = "Actualizează"
+    addAppConfirmButton = { n -> "Adaugă la listă ($n)" }
+    completedStatus = "Finalizat"
+    termsSection = "Termeni de Utilizare și Responsabilitate"
+    termsMenuDesc = "Riscuri, limitări și responsabilitatea utilizatorului"
     termsBody = """OtimizadorDroid efectuează operațiuni reale asupra sistemului Android prin Shizuku, inclusiv recompilarea aplicațiilor (pm compile) cu privilegii shell ridicate. Prin utilizarea acestei aplicații, recunoști că:
 
 • Optimizările Completă și Extremă pot dura mult și pot consuma baterie/procesor în timpul recompilării - Extrema în special, deoarece recompilează literalmente totul, fără excepții.
 • Deși Android gestionează aceste operațiuni în siguranță, întreruperea procesului la jumătate poate lăsa optimizarea unei aplicații temporar incompletă (fără daune permanente).
 • Excluderea din greșeală a unei aplicații de sistem nu îi afectează funcționarea - excluderea doar împiedică recompilarea, nu dezinstalează și nu dezactivează nimic.
 • Această aplicație nu este afiliată cu Google, Android Open Source Project sau proiectul Shizuku.
-• Utilizarea este responsabilitatea exclusivă a utilizatorului. Dezvoltatorul nu este responsabil pentru instabilități, încetiniri temporare sau alte efecte secundare rezultate din utilizarea acestei aplicații.""",
-    termsAcceptButton = "OK, am înțeles și accept",
-    termsGateTitle = "Înainte de a începe",
-    debugLogToggle = "Înregistrează jurnal de depanare",
-    debugLogDesc = "Activează înainte de a reproduce o problemă și dezactivează după. Apoi folosește \"Exportă jurnale\" mai jos pentru a salva totul într-un fișier .txt.",
-    debugLogSection = "Jurnal de Depanare",
-    debugLogMenuDesc = "Activează pentru a diagnostica probleme și exportă rezultatul",
-    debugLogRecordingIndicator = "Se înregistrează jurnalul",
-    notificationPermissionTitle = "Notificări",
-    notificationPermissionDesc = "OtimizadorDroid rulează efectiv optimizarea în fundal, chiar și cu ecranul stins. Pentru a putea urmări progresul, avem nevoie de permisiune pentru a afișa o notificare.",
-    notificationPermissionContinue = "Continuă",
-    batteryOptimizationButton = "Optimizare Baterie",
-    batteryOptimizationDesc = "Unele telefoane (Xiaomi, Samsung etc.) opresc aplicația în timpul optimizării cu ecranul stins, chiar și cu notificarea activă. Exceptează aici pentru ca procesul să se termine cu încredere.",
-    batteryOptimizationActive = "Activată",
-    batteryOptimizationInactive = "Dezactivată",
-    batteryOptimizationActivate = "Activează",
-    keepScreenOnToggle = "Menține ecranul aprins în timpul optimizării",
-    keepScreenOnDesc = "Ecranul se poate întuneca și părea oprit după câteva secunde, doar pentru a economisi bateria - dar telefonul nu se blochează și nici nu intră cu adevărat în repaus profund, așa că optimizarea continuă normal. Recomandat pentru telefoanele care nu funcționează corect cu ecranul blocat. Majoritatea nu au nevoie de asta.",
-    keepScreenOnMenuDesc = "Evită oprirea optimizării cu ecranul stins",
-    screenDimDelayLabel = { s -> "Întunecă după $s secunde" },
-    screenDimDelayDesc = "După acest timp, ecranul devine negru imediat - dar dispozitivul rămâne treaz, fără să se blocheze sau să adoarmă cu adevărat.",
-    screenDimOnlyWhileOptimizingWarning = "Atenție: această funcție funcționează doar în timp ce aplicația optimizează efectiv - nu menține ecranul pornit în afara acestei situații.",
-    exportLogsButton = "Exportă jurnal de depanare și erori",
-    openLogFolderButton = "Deschide folderul jurnalului",
-    logsSavedMessage = { filename -> "Jurnal salvat in $filename" },
-    logsSaveFailed = "Nu s-a putut salva jurnalul.",
-    exportFolderDefault = "Salvează implicit in folderul Download.",
-    changeDownloadFolderButton = "Schimbă folderul Download",
-    exportFolderCustom = { name -> "Salvare in: $name" },
-    exportFolderReset = "Revino la folderul Download implicit",
-    privacySection = "Politica de Confidențialitate",
-    privacyMenuDesc = "Ce accesează, salvează și nu partajează niciodată aplicația",
+• Utilizarea este responsabilitatea exclusivă a utilizatorului. Dezvoltatorul nu este responsabil pentru instabilități, încetiniri temporare sau alte efecte secundare rezultate din utilizarea acestei aplicații."""
+    termsAcceptButton = "OK, am înțeles și accept"
+    termsGateTitle = "Înainte de a începe"
+    debugLogToggle = "Înregistrează jurnal de depanare"
+    debugLogDesc = "Activează înainte de a reproduce o problemă și dezactivează după. Apoi folosește \"Exportă jurnale\" mai jos pentru a salva totul într-un fișier .txt."
+    debugLogSection = "Jurnal de Depanare"
+    debugLogMenuDesc = "Activează pentru a diagnostica probleme și exportă rezultatul"
+    debugLogRecordingIndicator = "Se înregistrează jurnalul"
+    notificationPermissionTitle = "Notificări"
+    notificationPermissionDesc = "OtimizadorDroid rulează efectiv optimizarea în fundal, chiar și cu ecranul stins. Pentru a putea urmări progresul, avem nevoie de permisiune pentru a afișa o notificare."
+    notificationPermissionContinue = "Continuă"
+    batteryOptimizationButton = "Optimizare Baterie"
+    batteryOptimizationDesc = "Unele telefoane (Xiaomi, Samsung etc.) opresc aplicația în timpul optimizării cu ecranul stins, chiar și cu notificarea activă. Exceptează aici pentru ca procesul să se termine cu încredere."
+    batteryOptimizationActive = "Activată"
+    batteryOptimizationInactive = "Dezactivată"
+    batteryOptimizationActivate = "Activează"
+    keepScreenOnToggle = "Menține ecranul aprins în timpul optimizării"
+    keepScreenOnDesc = "Ecranul se poate întuneca și părea oprit după câteva secunde, doar pentru a economisi bateria - dar telefonul nu se blochează și nici nu intră cu adevărat în repaus profund, așa că optimizarea continuă normal. Recomandat pentru telefoanele care nu funcționează corect cu ecranul blocat. Majoritatea nu au nevoie de asta."
+    keepScreenOnMenuDesc = "Evită oprirea optimizării cu ecranul stins"
+    screenDimDelayLabel = { s -> "Întunecă după $s secunde" }
+    screenDimDelayDesc = "După acest timp, ecranul devine negru imediat - dar dispozitivul rămâne treaz, fără să se blocheze sau să adoarmă cu adevărat."
+    screenDimOnlyWhileOptimizingWarning = "Atenție: această funcție funcționează doar în timp ce aplicația optimizează efectiv - nu menține ecranul pornit în afara acestei situații."
+    exportLogsButton = "Exportă jurnal de depanare și erori"
+    openLogFolderButton = "Deschide folderul jurnalului"
+    logsSavedMessage = { filename -> "Jurnal salvat in $filename" }
+    logsSaveFailed = "Nu s-a putut salva jurnalul."
+    exportFolderDefault = "Salvează implicit in folderul Download."
+    changeDownloadFolderButton = "Schimbă folderul Download"
+    exportFolderCustom = { name -> "Salvare in: $name" }
+    exportFolderReset = "Revino la folderul Download implicit"
+    privacySection = "Politica de Confidențialitate"
+    privacyMenuDesc = "Ce accesează, salvează și nu partajează niciodată aplicația"
     privacyBody = """POLITICA DE CONFIDENȚIALITATE OTIMIZADORDROID
 
 1. Datele la care aplicația are acces
@@ -1135,15 +2096,15 @@ Interogarea aplicațiilor instalate (construirea listei), notificări (afișarea
 Deoarece toate datele rămân doar pe telefonul tău, ai control total: poți șterge memoria cache/datele aplicației prin setările Android în orice moment, ștergând tot ce este stocat local. Dezinstalarea aplicației elimină și toate datele.
 
 8. Modificări
-Această politică poate fi actualizată dacă aplicația începe să acceseze date noi în viitor; cea mai recentă versiune va fi întotdeauna disponibilă aici, în aplicație.""",
-    dataSafetySection = "Siguranța Datelor",
+Această politică poate fi actualizată dacă aplicația începe să acceseze date noi în viitor; cea mai recentă versiune va fi întotdeauna disponibilă aici, în aplicație."""
+    dataSafetySection = "Siguranța Datelor"
     dataSafetyBody = """REZUMATUL SIGURANȚEI DATELOR
 
 • Colectarea datelor: OtimizadorDroid nu colectează date personale (nume, e-mail, telefon, locație, contacte, fotografii etc.).
 
 • Date procesate pe dispozitiv: lista aplicațiilor instalate și starea de optimizare - procesate și stocate doar local, niciodată trimise în afara telefonului.
 
-• Conexiune la internet: aplicația nu solicită permisiunea de internet și nu se poate conecta la niciun server.
+• Conexiune la internet: folosită doar pentru a verifica și descărca actualizări ale aplicației de pe GitHub (github.com). Niciun dat al tău nu este trimis.
 
 • Partajare cu terți: niciuna. Fără SDK-uri de publicitate, analiză sau urmărire.
 
@@ -1153,8 +2114,8 @@ Această politică poate fi actualizată dacă aplicația începe să acceseze d
 
 • Jurnale tehnice (depanare/eroare): există doar dacă le activezi manual. Când sunt active, se înregistrează și acțiunile efectuate în aplicație (precum adăugarea/eliminarea aplicațiilor din listă sau din cele restricționate) și informații despre propriul dispozitiv (marcă, model și versiune Android), doar pentru a ajuta la diagnosticarea problemelor specifice acelui dispozitiv. Rămân salvate local și părăsesc dispozitivul doar dacă tu însuți exporți și distribui fișierul.
 
-Acest rezumat reflectă exact comportamentul codului aplicației și poate fi folosit ca referință la completarea secțiunii "Siguranța datelor" din Google Play Console.""",
-    shizukuInfoSection = "Despre Shizuku",
+Acest rezumat reflectă exact comportamentul codului aplicației și poate fi folosit ca referință la completarea secțiunii "Siguranța datelor" din Google Play Console."""
+    shizukuInfoSection = "Despre Shizuku"
     shizukuInfoBody = """CE ESTE SHIZUKU
 
 Shizuku este un proiect open-source terț care permite aplicațiilor obișnuite să efectueze operațiuni de sistem Android care în mod normal ar necesita root - cum ar fi recompilarea aplicațiilor (comanda `pm compile`) - folosind același nivel de acces pe care îl are computerul tău atunci când este conectat prin ADB.
@@ -1169,192 +2130,432 @@ Cum funcționează în practică
 Această conexiune are loc în întregime pe dispozitivul tău, fără a implica internetul. OtimizadorDroid primește înapoi doar rezultatul text al acelei comenzi (de exemplu, succes sau eroare), nimic mai mult.
 
 Responsabilitate
-Shizuku are propriul cod, politică de confidențialitate și termeni - recomandăm să consulți direct proiectul Shizuku pentru detalii despre funcționarea sa internă. OtimizadorDroid este responsabilă doar pentru modul în care folosește API-ul public al Shizuku, așa cum este descris mai sus.""",
-)
+Shizuku are propriul cod, politică de confidențialitate și termeni - recomandăm să consulți direct proiectul Shizuku pentru detalii despre funcționarea sa internă. OtimizadorDroid este responsabilă doar pentru modul în care folosește API-ul public al Shizuku, așa cum este descris mai sus."""
 
-val FrenchStrings = Strings(
-    navHome = "Accueil",
-    navOptimize = "Optimiser",
-    navSchedule = "Planifier",
-    navSettings = "Paramètres",
-    topBarTitle = "Droid Optimizer",
+    navPerformance = "Performanță"
+    navDebloat = "Eliminare"
 
-    systemStatus = "État du Système",
-    readyToOptimize = "Prêt à optimiser",
-    waitingShizukuPermission = "En attente de l'autorisation Shizuku",
-    shizukuNotFound = "Shizuku introuvable",
-    shizukuDisabled = "Shizuku désactivé",
-    shizukuConnecting = "Connexion à Shizuku...",
-    appsDetected = { count -> "$count applications détectées" },
-    grantShizukuAccess = "Autoriser l'accès via Shizuku",
-    modeSpeedNormalTitle = "Optimisation Rapide",
-    modeSpeedNormalDesc = "Optimisation basée sur l'usage, configuration rapide et performance équilibrée.",
-    aboutSpeedNormalDesc = "Utilise le mode speed-profile par défaut d'ART : guidé par le profil d'usage réel de l'app, ne compile que les portions \"actives\" identifiées pendant l'utilisation. Plus rapide à générer - c'est ce qu'Android fait déjà lui-même en arrière-plan normalement.",
-    modeSpeedCompleteTitle = "Optimisation Complète",
-    modeSpeedCompleteDesc = "Optimisation maximale, avec un temps de compilation plus long et de meilleures performances.",
-    aboutSpeedCompleteDesc = "Utilise le mode speed : compilation AOT complète et agressive, recompile toute l'application en une fois (indépendant du profil d'usage). Prend plus de temps, mais maximise les performances car rien ne reste interprété/just-in-time ensuite.",
-    modeExtremeTitle = "Optimisation Extrême",
-    modeExtremeDesc = "Le maximum de performance qu'Android peut extraire - compile absolument tout, sans exception.",
-    aboutExtremeDesc = "Utilise le mode everything : le filtre de compilation le plus agressif de l'ART, forçant la compilation AOT de littéralement toutes les méthodes, y compris celles que le mode speed lui-même ignore normalement (méthodes très volumineuses, par exemple). Prend plus de temps que le mode Complet, mais extrait le dernier peu de performance possible.",
-    optimizeNow = "Optimiser Maintenant",
+    performanceTitle = "Mod Performanță"
+    performanceSystemSection = "Ajustări de Sistem"
+    performanceRendererTitle = "Motor de Randare"
+    performanceRendererDesc = "Alege motorul grafic (HWUI) care desenează interfața aplicațiilor. Automat lasă Android să decidă; forțarea unuia poate schimba fluiditatea și consumul bateriei în funcție de telefon."
+    performanceRendererAuto = "Automat"
+    performanceRendererOpenGl = "OpenGL (Compatibilitate)"
+    performanceRendererVulkan = "Vulkan (Performanță)"
+    performanceRefreshRateTitle = "Rată de Reîmprospătare"
+    performanceRefreshRateDesc = "Setează limita de Hz a ecranului. Economisire Baterie o blochează la 60Hz; Maximă Fluiditate o ridică la maximul suportat de telefon."
+    performanceRefreshAuto = "Automată"
+    performanceRefreshBattery = "Economisire Baterie"
+    performanceRefreshSmooth = "Maximă Fluiditate"
+    performancePerAppSection = "Ajustări per Aplicație"
+    performanceAngleTitle = "Driver Grafic"
+    performanceAngleDesc = "Forțează aplicația selectată să folosească driverul grafic ANGLE în loc de driverul nativ al telefonului - poate ajuta la jocuri cu blocaje sau erori vizuale specifice."
+    performancePriorityTitle = "Prioritate în Fundal"
+    performancePriorityDesc = "Menține aplicația selectată în afara hibernării sistemului (Doze/App Standby), ca să continue să răspundă rapid chiar și în fundal."
+    performanceSearchApps = "Caută aplicație..."
+    performanceNoApps = "Nicio aplicație găsită."
+    performanceShizukuRequiredNote = "Aceste ajustări necesită Shizuku conectat - acordă accesul în ecranul Acasă pentru a le aplica."
+    performanceHubHwuiDesc = "Randor, cache-uri și suprapuneri hardware."
+    performanceHubGraphicsApi = "Suprascrie API-ul grafic"
+    performanceHubGraphicsApiDesc = "Forțează fiecare aplicație să folosească ANGLE sau driverul grafic nativ."
+    performanceHubRefreshRateDesc = "Rata minimă și maximă a sistemului, plus o rată specifică pentru fiecare aplicație."
+    performanceHubThreads = "Fire de execuție per aplicație"
+    performanceHubThreadsDesc = "Prioritatea de planificare în fundal a fiecărei aplicații."
+    hwuiResetTitle = "Resetează ajustările HWUI"
+    hwuiResetDesc = "Readuce randorul la valoarea implicită a sistemului."
+    hwuiResetButton = "Resetează"
+    hwuiRestartUiTitle = "Repornește System UI"
+    hwuiRestartUiDesc = "Repornește System UI pentru ca schimbarea randorului să se aplice și acolo."
+    hwuiRestartUiButton = "Repornește"
+    graphicsApiTitle = "Suprascrie API-ul grafic"
+    graphicsApiDesc = "Forțează aplicațiile să folosească ANGLE (tradus în Vulkan) sau driverul nativ GLES/Vulkan."
+    graphicsApiDefault = "Implicit"
+    graphicsApiNative = "Nativ"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "Rata de reîmprospătare per aplicație"
+    refreshRatePerAppDesc = "Alege o rată pentru fiecare aplicație - se aplică la deschidere și revine la ieșire."
+    refreshRateSystemDefault = "Rata sistemului"
+    refreshRateMinLabel = "Rată minimă"
+    refreshRateMaxLabel = "Rată maximă"
+    hwuiApplyingTitle = "Se aplică motorul de randare..."
+    hwuiApplyingDesc = "Așteaptă o clipă. Ecranul poate clipi în timpul schimbării."
+    debloatFilterTags = "Tags"
+    debloatFilterSystemApps = "System apps"
+    debloatTagsSearch = "Search tag..."
+    debloatTagsInfoTitle = "About tags"
+    debloatTagsInfoIntro = "Every app has a colored tag showing how safe it is to remove. The warmer the color, the higher the risk."
+    debloatLegendSystem = "Android icon: the app is a system app, meaning it came preinstalled on the device."
+    debloatSystemAppLabel = "System app"
+    debloatUserAppLabel = "Installed by you"
+    debloatSelectWarnTitle = "Heads up before selecting"
+    debloatSelectWarnBody = { app -> "You are selecting \"$app\" to be removed from the device. It only leaves your user profile and can be restored later in the Changed tab, but make sure you do not need it. See its tag below:" }
+    debloatSelectWarnConfirm = "Got it, select"
+    debloatChangedInfo = "Apps you removed are listed here. Tap Restore to bring an app back to the device."
+    debloatColorGreen = "Green"
+    debloatColorBlue = "Blue"
+    debloatColorOrange = "Orange"
+    debloatColorRed = "Red"
+    debloatColorGray = "Gray"
+    permGateTitle = "App permissions"
+    permGateDesc = "Enable the permissions below so OtimizadorDroid can work fully. You can enable them one by one or, with Shizuku authorized, all at once."
+    permSectionTitle = "Permissions"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Required to optimize, uninstall system apps and tune performance, without root."
+    permNotificationsTitle = "Notifications"
+    permNotificationsDesc = "Shows optimization progress while the app is in the background."
+    permBatteryTitle = "No battery restriction"
+    permBatteryDesc = "Stops the system from interrupting optimization with the screen off."
+    permExactAlarmTitle = "Alarms and reminders"
+    permExactAlarmDesc = "Lets scheduled optimizations start at the exact time."
+    permGranted = "Enabled"
+    permEnable = "Enable"
+    permViaShizukuTitle = "Enable everything at once"
+    permViaShizukuDesc = "Shizuku grants notifications, battery and exact alarms in one go, without opening several screens."
+    permViaShizukuNeedsShizuku = "To use this option, first authorize Shizuku in the first row of the list."
+    permEnableAllViaShizuku = "Enable all via Shizuku"
+    permGranting = "Enabling permissions..."
+    permContinue = "Continue"
+    permContinueNote = "You can continue now and enable anything missing later."
+    termsScrollHint = "Scroll to the end of the text to be able to accept."
+    debloatSelectAll = "Select all"
+    debloatSelectAllWarnBody = { n -> "You are about to select ${n} apps with this tag at once. They will be removed from your user profile and can be restored later in the Changed tab. Review the list before removing." }
+    debloatResultTitle = "Removal result"
+    debloatResultRemoved = { n -> "${n} app(s) removed successfully. They are in the Changed tab, where you can restore them." }
+    debloatResultFailedHeader = "Could not remove:"
+    debloatEssentialLabel = "System essential"
+    debloatEssentialNote = "Essential for the device to work. Removing it can freeze the phone, so we ask for an extra confirmation."
+    debloatUserAppRemoveNote = "You installed this app yourself: removal is permanent and it cannot be restored from the Changed tab."
+    threadsTitle = "Fire de execuție per aplicație"
+    threadsDesc = "Prioritatea de planificare în fundal a fiecărei aplicații, prin App Standby din Android."
+    threadsRootNote = "Fixarea nucleelor CPU (big.LITTLE) necesită root și nu este disponibilă aici - se aplică doar prioritatea de mai jos."
+    threadsPriorityHigh = "Ridicată"
+    threadsPriorityNormal = "Normală"
+    threadsPriorityLow = "Scăzută"
+    aboutPerformanceDesc = "Reunește ajustări avansate de sistem (motor grafic, rată de reîmprospătare, driver grafic și prioritate în fundal per aplicație) - toate prin Shizuku, fără a necesita root."
 
-    globalStatus = "STATUT GLOBAL",
-    percentCompleted = { pct -> "$pct% Terminé" },
-    processing = "En cours",
-    paused = "En pause",
-    stopped = "Arrêté",
-    optimizingCount = { done, total -> "Optimisation de $done sur $total applications..." },
-    newOptimization = "Nouvelle Optimisation",
-    pauseOptimization = "Suspendre l'Optimisation",
-    startOptimization = "Démarrer l'Optimisation",
-    statusOptimized = { mode -> "Optimisé ($mode)" },
-    statusSkipped = "Ignoré (déjà optimisé)",
-    statusError = "Erreur de compilation",
-    statusOptimizing = "Compilation...",
-    statusWaiting = "En file d'attente...",
-    statusPending = "En attente...",
-    appDetailPackage = "Paquet",
-    appDetailMode = "Mode utilisé",
-    appDetailTimestamp = "Optimisé le",
-    appDetailLog = "Résultat de la commande (pm compile)",
-    appDetailNoLog = "Pas encore optimisé - aucun résultat à afficher.",
-    appDetailClose = "Fermer",
-    selectedCount = { n -> "$n sélectionné(s)" },
-    cancelSelection = "Annuler",
-    optimizeSelected = { n -> "Optimiser la Sélection ($n)" },
-    addToExceptions = "Ajouter à la liste d'exceptions",
-    removeFromExceptions = "Retirer de la liste d'exceptions",
-    excludedLabel = "Ne sera pas optimisé",
-    exceptionListButton = { n -> "Exceptions ($n)" },
-    exceptionListTitle = "Liste d'Exceptions",
-    exceptionListEmpty = "Aucune application dans la liste d'exceptions.",
-    removeAction = "Retirer",
-    addSelectionToExceptions = "Ajouter la sélection aux exceptions",
-    removeSelectedExceptions = "Retirer la Sélection",
-    exceptionSelectedCount = { n -> "$n sélectionné(s)" },
-    removeSelectionFromList = "Retirer de la liste",
-    restrictedAppsButton = "Applications Restreintes",
-    restrictedAppsCount = { n -> "Applications Restreintes ($n)" },
-    systemAppsButton = "Applications Système",
-    searchAppsButton = "Rechercher",
-    selectAllButton = "Tout sélectionner",
-    deselectAllButton = "Tout désélectionner",
+    debloatTitle = "Dezinstalează Aplicații de Sistem"
+    debloatSearchApps = "Caută aplicație de sistem..."
+    debloatSectionRemoved = "Eliminate (Backup)"
+    debloatRemovedEmpty = "Nicio aplicație eliminată încă."
+    debloatRemoveButton = "Elimină"
+    debloatRestoreButton = "Restaurează"
+    debloatCategoryRecommended = "Recomandat"
+    debloatCategoryAdvanced = "Avansat"
+    debloatCategoryExpert = "Expert"
+    debloatCategoryRisky = "Riscant"
+    debloatCategoryUnknown = "Necatalogat"
+    debloatCategoryDescRecommended = "Bloatware cunoscut - sigur de eliminat pentru majoritatea oamenilor."
+    debloatCategoryDescAdvanced = "Elimină o funcție reală, dar înlocuibilă cu altă aplicație."
+    debloatCategoryDescExpert = "Elimină doar dacă ești sigur ce face această aplicație."
+    debloatCategoryDescRisky = "Poate afecta funcții centrale ale telefonului - elimină pe propriul risc."
+    debloatCategoryDescUnknown = "Încă nu este în lista noastră curată - tratează cu aceeași prudență ca Expert."
+    debloatConfirmRemoveTitle = "Elimini aplicația?"
+    debloatConfirmRemoveMessage = { app -> "Elimini \"$app\"? Rămâne salvată în Eliminate (Backup) și poate fi restaurată oricând." }
+    debloatConfirmRestoreMessage = { app -> "Restaurezi \"$app\" pe telefon?" }
+    debloatRiskyWarningTitle = "Atenție: aplicație riscantă"
+    debloatRiskyWarningBody = "Aplicațiile marcate Riscant fac parte din funcțiile centrale ale Android. Eliminarea uneia poate bloca sistemul, ecranul sau chiar împiedica telefonul să pornească normal. Continuă doar dacă știi exact ce faci."
+    debloatRiskyWarningCheckbox = "Înțeleg riscurile și îmi asum responsabilitatea"
+    debloatConfirmButton = "Confirmă"
+    debloatCancelButton = "Anulează"
+    debloatStatusRemoved = "Eliminat"
+    debloatFilterRisk = "Risc"
+    debloatFilterStatus = "Stare"
+    debloatFilterAll = "Toate"
+    debloatFilterHideProtected = "Ascunde protejate"
+    debloatFilterChanged = "Modificate"
+    whatsNewTitle = "What's new"
+    whatsNewButton = "What's new"
+    whatsNewClose = "Got it"
+    whatsNewBody = "## Performance Mode\n• Graphics Rendering: pick Automatic, OpenGL or Vulkan and test it with a button that reads the real renderer.\n• Graphics API Mode per app, with an “applying” screen when you change it.\n• Clean Memory: closes, force-stops and removes from Recents the apps open in the background.\n• Clean Cache: clears the cache of all apps at once and shows the space freed.\n• Refresh Rate with minimum and maximum, global or per app, and a live reading of the current screen rate.\n• Density (DPI) for the whole phone or per app, with a 10-second revert countdown.\n• Emergency mode: after a reboot, rendering and graphics API go back to normal.\n• Quick Settings tiles: long-press Graphics Rendering or Clean Memory to add them.\n\n## Uninstall System Apps\n• Large catalog (Canta, UAD-ng and App Manager) with Recommended, Advanced, Careful, Risky and Uncatalogued tags.\n• System apps are hidden by default and ask for a risk confirmation to show.\n• Restore backup of removed apps.\n• Also works on Android 17.\n\n## Shizuku\n• Dog mode: re-enables Shizuku by itself so it does not drop (on by default).\n• Much faster reconnection when Shizuku drops.\n\n## Updates\n• Update menu in Settings, with auto-update and silent install through Shizuku.\n• Notification and home-page banner when a new version is out."
+    cleanCacheTitle = "Clean Cache"
+    cleanCacheHubDesc = "Clears the cache of all apps at once"
+    cleanCacheDesc = "Clears the temporary files (cache) of all apps at once and frees up space. Your data, accounts and settings are kept, but some apps may open a bit slower the first time."
+    cleanCacheButton = "Clean cache of all apps"
+    cleanCacheWorking = "Cleaning cache..."
+    cleanCacheDone = "Done! Space freed: {v}"
+    cleanCacheNone = "Done. The system did not report freed space (cache was already clean)."
+    emergencyOffWarnTitle = "⚠ Not recommended!"
+    emergencyOffWarnDesc = "Emergency mode is your safety net: if a rendering or graphics API setting leaves the phone frozen, glitchy or with a black screen, just restart and everything goes back to normal. Without it, the setting STAYS after a reboot and you may get stuck with a problem. Turning it off is at your own risk."
+    emergencyOffContinue = "Continue"
+    emergencyOffKeep = "Keep enabled"
+    emergencyOffSureTitle = "Are you really sure?"
+    emergencyOffSureDesc = "If anything goes wrong, it is on you to fix it. Do not say we did not warn you! 😅"
+    emergencyOffConfirm = "Yes, turn off"
+    cleanMemTitle = "Clean Memory"
+    cleanMemHubDesc = "Closes apps open in the background"
+    cleanMemDesc = "Shows the apps you installed that are open in the background. Cleaning closes them all and force-stops them. System apps are not touched."
+    cleanMemButton = "Clean all"
+    cleanMemWorking = "Cleaning..."
+    cleanMemRefresh = "Refresh"
+    cleanMemEmpty = "None of your apps are open in the background right now."
+    cleanMemCount = "{n} apps in the background"
+    cleanMemDone = "{n} apps closed"
+    tileAddTitle = "Add to Quick Settings"
+    tileAddDesc = "Add the \"{name}\" shortcut to the quick settings panel?"
+    tileAddAction = "Add"
+    tileAddManual = "On your Android, open the quick settings panel, tap the pencil (edit) and drag the \"{name}\" tile into the panel."
+    tileAddedMsg = "Shortcut added!"
+    tileCancel = "Cancel"
+    refreshRateNowLabel = "Current screen rate: {v} Hz"
+    dpiReading = "Reading current density..."
+    emergencyResetTitle = "Emergency mode"
+    emergencyResetDesc = "When you restart or power-cycle the phone, this setting goes back to normal by itself, so you never get stuck on a bad setting."
+    updateMenuTitle = "Update"
+    updateMenuDesc = "Check for and install new app versions."
+    updateInstalledLabel = "Installed version"
+    updateCheckButton = "Check for updates"
+    updateChecking = "Checking..."
+    updateUpToDate = "You are on the latest version."
+    updateAvailableMsg = "New version {v} available."
+    updateNowButton = "Update now"
+    updateDownloading = "Downloading update..."
+    updateInstalling = "Installing..."
+    updateAwaiting = "Confirm the installation in the Android window."
+    updateContinue = "Continue installation"
+    updateAutoTitle = "Update automatically"
+    updateAutoDesc = "When the app opens, it looks for a new version on GitHub and installs it. With Shizuku active the install is silent; otherwise Android asks for confirmation."
+    updateNotesLabel = "What is new"
+    updateAllowInstall = "Allow installing apps from this source"
+    updateOpenPage = "Open releases page"
+    updateErrNetwork = "No internet connection."
+    updateErrRate = "Too many GitHub requests. Try again later."
+    updateErrNoRelease = "No release published yet."
+    updateErrInvalid = "Invalid GitHub response."
+    updateErrStorage = "Not enough space to install."
+    updateErrSignature = "Android refused the APK (different signature or version)."
+    updateErrBlocked = "The installation was blocked by the system."
+    updateErrNoApk = "This release has no APK attached."
+    updateErrOther = "Could not install."
+    graphicsApplyingTitle = "Applying graphics mode"
+    graphicsApplyingDesc = "Please wait a moment..."
+    refreshRateLockLabel = "Lock at"
+    refreshRateSupportedNote = "Rates your device supports: {v}"
+    dpiTitle = "Density (DPI)"
+    dpiHubDesc = "Interface size for the whole phone or per app."
+    dpiDesc = "Changes pixel density: lower values make everything smaller (more fits on screen) and higher values make everything bigger."
+    dpiGlobalSection = "Whole phone"
+    dpiCurrent = "Current: {v} dpi (device default: {d})"
+    dpiDefaultChip = "Default"
+    dpiCustomLabel = "Custom"
+    dpiApply = "Apply"
+    dpiPerAppSection = "Per app"
+    dpiPerAppDesc = "Tap an app to set a DPI just for it. It applies while the app is open and goes back to normal when you leave."
+    dpiWarn = "Per app, the density switches when the app opens and closes, and the screen may flicker."
+    dpiConfirmTitle = "Keep this density?"
+    dpiConfirmDesc = "If you do not confirm, it goes back to the previous value in {s}s."
+    dpiKeep = "Keep"
+    dpiRevert = "Revert"
+    debloatSystemWarnTitle = "Danger: system apps"
+    debloatSystemWarnBody = "Removing system apps can break phone features such as calls, internet, camera or even booting. Only do it if you know what you are removing. You can restore from Restore backup, but at your own risk. Do you really want to show system apps?"
+    debloatSystemWarnConfirm = "Yes, at my own risk"
+    debloatSystemWarnCancel = "Cancel"
+    debloatSystemEmptyHint = "No apps installed by you here. Turn on \"System apps\" to see system apps."
+    hwuiTestTitle = "Test current renderer"
+    hwuiTestDesc = "Reads the real value from the system so you can confirm Vulkan or OpenGL."
+    hwuiTestButton = "Test"
+    hwuiTestVulkan = "Vulkan active (skiavk)."
+    hwuiTestOpenGl = "OpenGL active (skiagl)."
+    hwuiTestAuto = "No value set: Android uses the device default (Auto)."
+    hwuiTestError = "Could not read it. Connect Shizuku and try again."
+    hwuiTestNote = "Apps that are already open only use the new renderer after restarting."
+    shizukuDogTitle = "Watchdog mode"
+    shizukuDogDesc = "Watches and reconnects Shizuku automatically so the connection does not drop. Uses a persistent notification."
+    debloatProtectedLabel = "Protejat"
+    debloatProtectedNote = "Esențial pentru funcționarea aparatului - blocat pentru eliminare."
+    debloatSelectedCount = { n: Int -> "$n selectat(e)" }
+    debloatBulkRemoveButton = "Elimină selectatele"
+    debloatProcessing = "Se procesează..."
+    debloatErrorGeneric = "Nu s-a putut finaliza operațiunea. Verifică Shizuku și încearcă din nou."
+    aboutDebloatDesc = "Elimină aplicații de sistem (bloatware) grupate după risc, păstrând mereu o copie a celor eliminate pentru a le restaura oricând."
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "Paramètres",
-    settingsSubtitle = "Ajustez les préférences système et les options d'intégration.",
-    systemIntegration = "Intégration Système",
-    shizukuStatus = "Statut de Shizuku",
-    shizukuStatusDesc = "Accès aux API système protégées.",
-    shizukuActive = "Actif",
-    shizukuInactive = "Inactif",
-    shizukuAuthorize = "Autoriser",
-    shizukuInstall = "Installer",
-    includeSystemApps = "Inclure les applications système",
-    languageSection = "Langue",
-    langPortuguese = "Portugais (Brésil)",
-    langEnglish = "Anglais",
-    langSpanish = "Espagnol",
-    langRomanian = "Roumain",
-    langFrench = "Français",
-    langChinese = "Chinois",
-    langJapanese = "Japonais",
-    langKorean = "Coréen",
-    langHindi = "Hindi",
-    langPortugal = "Portugais (Portugal)",
-    scheduleTitle = "Planifier",
-    scheduleSubtitle = "Créez des groupes avec les applications de votre choix et programmez l'horaire qui vous convient.",
-    scheduleWarningTitle = "Attention : débogage sans fil",
-    scheduleWarningDesc = "Si vous activez Shizuku via le débogage sans fil, les horaires peuvent être retardés lorsque le téléphone entre en veille profonde (la connexion de Shizuku peut se couper). L'application réessaie automatiquement toutes les 15 minutes. Avec root ou un câble USB, cela n'arrive pas.",
-    scheduleExactAlarmWarningTitle = "Autorisation d'alarme exacte requise",
-    scheduleExactAlarmWarningDesc = "Pour que les horaires s'exécutent à la minute exacte (pas seulement toutes les ~15 min), Android exige une autorisation supplémentaire depuis la version 12.",
-    scheduleExactAlarmWarningButton = "Accorder l'autorisation",
-    scheduleGroupsSection = "Groupes",
-    scheduleCreateGroupButton = "Créer un groupe",
-    scheduleGroupsEmpty = "Aucun groupe pour l'instant. Créez-en un avec le nom de votre choix pour commencer.",
-    scheduleGroupNamePlaceholder = "Choisissez un nom pour le groupe",
-    scheduleAppsCount = { n -> "$n application(s)" },
-    scheduleListSection = "Horaires",
-    scheduleCreateButton = "Créer un horaire",
-    scheduleNeedsGroupFirst = "Créez d'abord un groupe pour pouvoir planifier un horaire.",
-    scheduleListEmpty = "Aucun horaire configuré pour l'instant.",
-    scheduleEveryDay = "Tous les jours",
-    scheduleNamePlaceholder = "Choisissez un nom pour cet horaire",
-    scheduleTimeLabel = "Heure",
-    scheduleDaysLabel = "Jours de la semaine",
-    scheduleDaysHint = "Laissez tout décoché pour exécuter tous les jours.",
-    scheduleModeLabel = "Mode d'optimisation",
-    scheduleSecondsLabel = "Secondes",
-    scheduleEnabledLabel = "Horaire activé",
-    scheduleSaveButton = "Enregistrer l'horaire",
-    scheduleHistorySection = "Historique",
-    scheduleHistoryEmpty = "Aucune exécution programmée pour l'instant.",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erreur(s)" else "$ok ok" },
-    scheduleClearHistoryButton = "Effacer",
-    appearance = "Apparence",
-    darkMode = "Mode Sombre",
-    lightMode = "Mode Clair",
-    aboutSection = "À propos",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "Permet à OtimizadorDroid d'exécuter des opérations d'optimisation avancées sans avoir besoin du root direct.",
-    appVersionLabel = "Version de l'application",
-    manageInShizukuApp = "Gérer dans l'application Shizuku",
-    shizukuBatteryButton = "Exempter Shizuku de l'optimisation de la batterie",
-    shizukuBatteryDesc = "En débogage sans fil, Shizuku peut se déconnecter lorsque le téléphone entre en veille profonde. L'exempter aussi de l'optimisation de la batterie aide à maintenir la connexion.",
-    languageMenuDesc = "Choisir la langue de l'application",
-    appearanceMenuDesc = "Thème, couleurs et effets visuels",
-    aboutMenuDesc = "Modes d'optimisation, Shizuku et version",
-    backAction = "Retour",
-    liquidGlassToggle = "Effet Verre",
-    liquidGlassDesc = "Fond animé et verre translucide. Désactivez pour un aspect plus simple et léger.",
-    glassOpacityLabel = { pct -> "Transparence du verre : $pct%" },
-    glassOpacityDesc = "Faites glisser pour rendre les cartes plus transparentes (plus de verre) ou plus solides (plus léger pour le téléphone).",
-    addAppButton = "Ajouter une app",
-    addAppDialogTitle = "Trouver une application",
-    addAppSearchPlaceholder = "Rechercher par nom...",
-    addAppEmpty = "Aucune application trouvée.",
-    refreshAppsButton = "Actualiser",
-    addAppConfirmButton = { n -> "Ajouter à la liste ($n)" },
-    completedStatus = "Terminé",
-    termsSection = "Conditions d'Utilisation et Responsabilité",
-    termsMenuDesc = "Risques, limitations et responsabilité de l'utilisateur",
+Mod Performanță și Dezinstalează Aplicații de Sistem
+Aceste două secțiuni modifică setări de sistem Android și pot elimina aplicații preinstalate folosind același acces Shizuku descris mai sus. Eliminarea aplicațiilor de sistem este reversibilă (rămâne salvată în "Eliminate" pentru restaurare), dar unele ajustări de performanță și eliminarea aplicațiilor marcate Riscant pot afecta stabilitatea telefonului dacă sunt folosite neglijent. Folosește pe propriul risc."""
+}
+
+val FrenchStrings = Strings().apply {
+    navHome = "Accueil"
+    navOptimize = "Optimiser"
+    navSchedule = "Planifier"
+    navSettings = "Paramètres"
+    topBarTitle = "Droid Optimizer"
+
+    systemStatus = "État du Système"
+    readyToOptimize = "Prêt à optimiser"
+    waitingShizukuPermission = "En attente de l'autorisation Shizuku"
+    shizukuNotFound = "Shizuku introuvable"
+    shizukuDisabled = "Shizuku désactivé"
+    shizukuConnecting = "Connexion à Shizuku..."
+    appsDetected = { count -> "$count applications détectées" }
+    grantShizukuAccess = "Autoriser l'accès via Shizuku"
+    modeSpeedNormalTitle = "Optimisation Rapide"
+    modeSpeedNormalDesc = "Optimisation basée sur l'usage, configuration rapide et performance équilibrée."
+    aboutSpeedNormalDesc = "Utilise le mode speed-profile par défaut d'ART : guidé par le profil d'usage réel de l'app, ne compile que les portions \"actives\" identifiées pendant l'utilisation. Plus rapide à générer - c'est ce qu'Android fait déjà lui-même en arrière-plan normalement."
+    modeSpeedCompleteTitle = "Optimisation Complète"
+    modeSpeedCompleteDesc = "Optimisation maximale, avec un temps de compilation plus long et de meilleures performances."
+    aboutSpeedCompleteDesc = "Utilise le mode speed : compilation AOT complète et agressive, recompile toute l'application en une fois (indépendant du profil d'usage). Prend plus de temps, mais maximise les performances car rien ne reste interprété/just-in-time ensuite."
+    modeExtremeTitle = "Optimisation Extrême"
+    modeExtremeDesc = "Le maximum de performance qu'Android peut extraire - compile absolument tout, sans exception."
+    aboutExtremeDesc = "Utilise le mode everything : le filtre de compilation le plus agressif de l'ART, forçant la compilation AOT de littéralement toutes les méthodes, y compris celles que le mode speed lui-même ignore normalement (méthodes très volumineuses, par exemple). Prend plus de temps que le mode Complet, mais extrait le dernier peu de performance possible."
+    optimizeNow = "Optimiser Maintenant"
+
+    globalStatus = "STATUT GLOBAL"
+    percentCompleted = { pct -> "$pct% Terminé" }
+    processing = "En cours"
+    paused = "En pause"
+    stopped = "Arrêté"
+    optimizingCount = { done, total -> "Optimisation de $done sur $total applications..." }
+    newOptimization = "Nouvelle Optimisation"
+    pauseOptimization = "Suspendre l'Optimisation"
+    startOptimization = "Démarrer l'Optimisation"
+    statusOptimized = { mode -> "Optimisé ($mode)" }
+    statusSkipped = "Ignoré (déjà optimisé)"
+    statusError = "Erreur de compilation"
+    statusOptimizing = "Compilation..."
+    statusWaiting = "En file d'attente..."
+    statusPending = "En attente..."
+    appDetailPackage = "Paquet"
+    appDetailMode = "Mode utilisé"
+    appDetailTimestamp = "Optimisé le"
+    appDetailLog = "Résultat de la commande (pm compile)"
+    appDetailNoLog = "Pas encore optimisé - aucun résultat à afficher."
+    appDetailClose = "Fermer"
+    selectedCount = { n -> "$n sélectionné(s)" }
+    cancelSelection = "Annuler"
+    optimizeSelected = { n -> "Optimiser la Sélection ($n)" }
+    addToExceptions = "Ajouter à la liste d'exceptions"
+    removeFromExceptions = "Retirer de la liste d'exceptions"
+    excludedLabel = "Ne sera pas optimisé"
+    exceptionListButton = { n -> "Exceptions ($n)" }
+    exceptionListTitle = "Liste d'Exceptions"
+    exceptionListEmpty = "Aucune application dans la liste d'exceptions."
+    removeAction = "Retirer"
+    addSelectionToExceptions = "Ajouter la sélection aux exceptions"
+    removeSelectedExceptions = "Retirer la Sélection"
+    exceptionSelectedCount = { n -> "$n sélectionné(s)" }
+    removeSelectionFromList = "Retirer de la liste"
+    restrictedAppsButton = "Applications Restreintes"
+    restrictedAppsCount = { n -> "Applications Restreintes ($n)" }
+    systemAppsButton = "Applications Système"
+    searchAppsButton = "Rechercher"
+    selectAllButton = "Tout sélectionner"
+    deselectAllButton = "Tout désélectionner"
+
+    settingsTitle = "Paramètres"
+    settingsSubtitle = "Ajustez les préférences système et les options d'intégration."
+    systemIntegration = "Intégration Système"
+    shizukuStatus = "Statut de Shizuku"
+    shizukuStatusDesc = "Accès aux API système protégées."
+    shizukuActive = "Actif"
+    shizukuInactive = "Inactif"
+    shizukuAuthorize = "Autoriser"
+    shizukuInstall = "Installer"
+    includeSystemApps = "Inclure les applications système"
+    languageSection = "Langue"
+    langPortuguese = "Portugais (Brésil)"
+    langEnglish = "Anglais"
+    langSpanish = "Espagnol"
+    langRomanian = "Roumain"
+    langFrench = "Français"
+    langChinese = "Chinois"
+    langJapanese = "Japonais"
+    langKorean = "Coréen"
+    langHindi = "Hindi"
+    langPortugal = "Portugais (Portugal)"
+    scheduleTitle = "Planifier"
+    scheduleSubtitle = "Créez des groupes avec les applications de votre choix et programmez l'horaire qui vous convient."
+    scheduleWarningTitle = "Attention : débogage sans fil"
+    scheduleWarningDesc = "Si vous activez Shizuku via le débogage sans fil, les horaires peuvent être retardés lorsque le téléphone entre en veille profonde (la connexion de Shizuku peut se couper). L'application réessaie automatiquement toutes les 15 minutes. Avec root ou un câble USB, cela n'arrive pas."
+    scheduleExactAlarmWarningTitle = "Autorisation d'alarme exacte requise"
+    scheduleExactAlarmWarningDesc = "Pour que les horaires s'exécutent à la minute exacte (pas seulement toutes les ~15 min), Android exige une autorisation supplémentaire depuis la version 12."
+    scheduleExactAlarmWarningButton = "Accorder l'autorisation"
+    scheduleGroupsSection = "Groupes"
+    scheduleCreateGroupButton = "Créer un groupe"
+    scheduleGroupsEmpty = "Aucun groupe pour l'instant. Créez-en un avec le nom de votre choix pour commencer."
+    scheduleGroupNamePlaceholder = "Choisissez un nom pour le groupe"
+    scheduleAppsCount = { n -> "$n application(s)" }
+    scheduleListSection = "Horaires"
+    scheduleCreateButton = "Créer un horaire"
+    scheduleNeedsGroupFirst = "Créez d'abord un groupe pour pouvoir planifier un horaire."
+    scheduleListEmpty = "Aucun horaire configuré pour l'instant."
+    scheduleEveryDay = "Tous les jours"
+    scheduleNamePlaceholder = "Choisissez un nom pour cet horaire"
+    scheduleTimeLabel = "Heure"
+    scheduleDaysLabel = "Jours de la semaine"
+    scheduleDaysHint = "Laissez tout décoché pour exécuter tous les jours."
+    scheduleModeLabel = "Mode d'optimisation"
+    scheduleSecondsLabel = "Secondes"
+    scheduleEnabledLabel = "Horaire activé"
+    scheduleSaveButton = "Enregistrer l'horaire"
+    scheduleHistorySection = "Historique"
+    scheduleHistoryEmpty = "Aucune exécution programmée pour l'instant."
+    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erreur(s)" else "$ok ok" }
+    scheduleClearHistoryButton = "Effacer"
+    appearance = "Apparence"
+    darkMode = "Mode Sombre"
+    lightMode = "Mode Clair"
+    aboutSection = "À propos"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "Permet à OtimizadorDroid d'exécuter des opérations d'optimisation avancées sans avoir besoin du root direct."
+    appVersionLabel = "Version de l'application"
+    manageInShizukuApp = "Gérer dans l'application Shizuku"
+    shizukuBatteryButton = "Exempter Shizuku de l'optimisation de la batterie"
+    shizukuBatteryDesc = "En débogage sans fil, Shizuku peut se déconnecter lorsque le téléphone entre en veille profonde. L'exempter aussi de l'optimisation de la batterie aide à maintenir la connexion."
+    languageMenuDesc = "Choisir la langue de l'application"
+    appearanceMenuDesc = "Thème, couleurs et effets visuels"
+    aboutMenuDesc = "Modes d'optimisation, Shizuku et version"
+    backAction = "Retour"
+    liquidGlassToggle = "Effet Verre"
+    liquidGlassDesc = "Fond animé et verre translucide. Désactivez pour un aspect plus simple et léger."
+    glassOpacityLabel = { pct -> "Transparence du verre : $pct%" }
+    glassOpacityDesc = "Faites glisser pour rendre les cartes plus transparentes (plus de verre) ou plus solides (plus léger pour le téléphone)."
+    addAppButton = "Ajouter une app"
+    addAppDialogTitle = "Trouver une application"
+    addAppSearchPlaceholder = "Rechercher par nom..."
+    addAppEmpty = "Aucune application trouvée."
+    refreshAppsButton = "Actualiser"
+    addAppConfirmButton = { n -> "Ajouter à la liste ($n)" }
+    completedStatus = "Terminé"
+    termsSection = "Conditions d'Utilisation et Responsabilité"
+    termsMenuDesc = "Risques, limitations et responsabilité de l'utilisateur"
     termsBody = """OtimizadorDroid effectue de véritables opérations sur votre système Android via Shizuku, y compris la recompilation d'applications (pm compile) avec des privilèges shell élevés. En utilisant cette application, vous reconnaissez que :
 
 • Les optimisations Complète et Extrême peuvent prendre du temps et utiliser la batterie/le processeur pendant la recompilation - l'Extrême en particulier, car elle recompile littéralement tout, sans exception.
 • Bien qu'Android gère ces opérations en toute sécurité, interrompre le processus en cours de route peut laisser l'optimisation d'une application temporairement incomplète (aucun dommage permanent).
 • Exclure une application système par erreur n'affecte pas son fonctionnement - l'exclusion empêche seulement la recompilation, elle ne désinstalle ni ne désactive jamais rien.
 • Cette application n'est affiliée ni à Google, ni à l'Android Open Source Project, ni au projet Shizuku.
-• L'utilisation se fait entièrement sous votre propre responsabilité. Le développeur n'est pas responsable des instabilités, ralentissements temporaires ou autres effets secondaires résultant de l'utilisation de cette application.""",
-    termsAcceptButton = "OK, je comprends et j'accepte",
-    termsGateTitle = "Avant de commencer",
-    debugLogToggle = "Enregistrer le journal de débogage",
-    debugLogDesc = "Activez avant de reproduire un problème et désactivez après. Utilisez ensuite \"Exporter les journaux\" ci-dessous pour tout sauvegarder dans un fichier .txt.",
-    debugLogSection = "Journal de Débogage",
-    debugLogMenuDesc = "Activez pour diagnostiquer des problèmes et exportez le résultat",
-    debugLogRecordingIndicator = "Enregistrement du journal",
-    notificationPermissionTitle = "Notifications",
-    notificationPermissionDesc = "OtimizadorDroid exécute réellement l'optimisation en arrière-plan, même écran éteint. Pour vous permettre de suivre sa progression, nous avons besoin de l'autorisation d'afficher une notification.",
-    notificationPermissionContinue = "Continuer",
-    batteryOptimizationButton = "Optimisation de la Batterie",
-    batteryOptimizationDesc = "Certains téléphones (Xiaomi, Samsung, etc.) arrêtent l'application pendant l'optimisation écran éteint, même avec la notification active. Exemptez-la ici pour que le processus se termine de manière fiable.",
-    batteryOptimizationActive = "Activée",
-    batteryOptimizationInactive = "Désactivée",
-    batteryOptimizationActivate = "Activer",
-    keepScreenOnToggle = "Garder l'écran allumé pendant l'optimisation",
-    keepScreenOnDesc = "L'écran peut s'assombrir et paraître éteint après quelques secondes, juste pour économiser la batterie - mais le téléphone ne se verrouille pas et n'entre pas vraiment en veille profonde, donc l'optimisation continue normalement. Recommandé pour les téléphones qui ne fonctionnent pas correctement avec l'écran verrouillé. La plupart n'en ont pas besoin.",
-    keepScreenOnMenuDesc = "Éviter que l'optimisation s'arrête avec l'écran éteint",
-    screenDimDelayLabel = { s -> "Assombrir après $s secondes" },
-    screenDimDelayDesc = "Après ce délai, l'écran devient noir immédiatement - mais l'appareil reste éveillé, sans se verrouiller ni s'endormir vraiment.",
-    screenDimOnlyWhileOptimizingWarning = "Attention : cette fonctionnalité ne fonctionne que pendant que l'application optimise réellement - elle ne garde pas l'écran allumé en dehors de ça.",
-    exportLogsButton = "Exporter le journal de débogage et d'erreurs",
-    openLogFolderButton = "Ouvrir le dossier du journal",
-    logsSavedMessage = { filename -> "Journal enregistré sous $filename" },
-    logsSaveFailed = "Impossible d'enregistrer le journal.",
-    exportFolderDefault = "Enregistre dans le dossier Téléchargements par défaut.",
-    changeDownloadFolderButton = "Changer le dossier de Téléchargements",
-    exportFolderCustom = { name -> "Enregistrement dans : $name" },
-    exportFolderReset = "Revenir au dossier Téléchargements par défaut",
-    privacySection = "Politique de Confidentialité",
-    privacyMenuDesc = "Ce que l'application accède, stocke et ne partage jamais",
+• L'utilisation se fait entièrement sous votre propre responsabilité. Le développeur n'est pas responsable des instabilités, ralentissements temporaires ou autres effets secondaires résultant de l'utilisation de cette application."""
+    termsAcceptButton = "OK, je comprends et j'accepte"
+    termsGateTitle = "Avant de commencer"
+    debugLogToggle = "Enregistrer le journal de débogage"
+    debugLogDesc = "Activez avant de reproduire un problème et désactivez après. Utilisez ensuite \"Exporter les journaux\" ci-dessous pour tout sauvegarder dans un fichier .txt."
+    debugLogSection = "Journal de Débogage"
+    debugLogMenuDesc = "Activez pour diagnostiquer des problèmes et exportez le résultat"
+    debugLogRecordingIndicator = "Enregistrement du journal"
+    notificationPermissionTitle = "Notifications"
+    notificationPermissionDesc = "OtimizadorDroid exécute réellement l'optimisation en arrière-plan, même écran éteint. Pour vous permettre de suivre sa progression, nous avons besoin de l'autorisation d'afficher une notification."
+    notificationPermissionContinue = "Continuer"
+    batteryOptimizationButton = "Optimisation de la Batterie"
+    batteryOptimizationDesc = "Certains téléphones (Xiaomi, Samsung, etc.) arrêtent l'application pendant l'optimisation écran éteint, même avec la notification active. Exemptez-la ici pour que le processus se termine de manière fiable."
+    batteryOptimizationActive = "Activée"
+    batteryOptimizationInactive = "Désactivée"
+    batteryOptimizationActivate = "Activer"
+    keepScreenOnToggle = "Garder l'écran allumé pendant l'optimisation"
+    keepScreenOnDesc = "L'écran peut s'assombrir et paraître éteint après quelques secondes, juste pour économiser la batterie - mais le téléphone ne se verrouille pas et n'entre pas vraiment en veille profonde, donc l'optimisation continue normalement. Recommandé pour les téléphones qui ne fonctionnent pas correctement avec l'écran verrouillé. La plupart n'en ont pas besoin."
+    keepScreenOnMenuDesc = "Éviter que l'optimisation s'arrête avec l'écran éteint"
+    screenDimDelayLabel = { s -> "Assombrir après $s secondes" }
+    screenDimDelayDesc = "Après ce délai, l'écran devient noir immédiatement - mais l'appareil reste éveillé, sans se verrouiller ni s'endormir vraiment."
+    screenDimOnlyWhileOptimizingWarning = "Attention : cette fonctionnalité ne fonctionne que pendant que l'application optimise réellement - elle ne garde pas l'écran allumé en dehors de ça."
+    exportLogsButton = "Exporter le journal de débogage et d'erreurs"
+    openLogFolderButton = "Ouvrir le dossier du journal"
+    logsSavedMessage = { filename -> "Journal enregistré sous $filename" }
+    logsSaveFailed = "Impossible d'enregistrer le journal."
+    exportFolderDefault = "Enregistre dans le dossier Téléchargements par défaut."
+    changeDownloadFolderButton = "Changer le dossier de Téléchargements"
+    exportFolderCustom = { name -> "Enregistrement dans : $name" }
+    exportFolderReset = "Revenir au dossier Téléchargements par défaut"
+    privacySection = "Politique de Confidentialité"
+    privacyMenuDesc = "Ce que l'application accède, stocke et ne partage jamais"
     privacyBody = """POLITIQUE DE CONFIDENTIALITÉ D'OTIMIZADORDROID
 
 1. Données auxquelles l'application accède
@@ -1379,15 +2580,15 @@ Consulter les applications installées (construire la liste), notifications (aff
 Comme toutes les données restent uniquement sur votre téléphone, vous avez un contrôle total : vous pouvez effacer le cache/les données de l'application via les paramètres Android à tout moment, effaçant tout ce qui est stocké localement. Désinstaller l'application supprime également toutes les données.
 
 8. Modifications
-Cette politique peut être mise à jour si l'application commence à accéder à de nouvelles données à l'avenir ; la dernière version sera toujours disponible ici, dans l'application.""",
-    dataSafetySection = "Sécurité des Données",
+Cette politique peut être mise à jour si l'application commence à accéder à de nouvelles données à l'avenir ; la dernière version sera toujours disponible ici, dans l'application."""
+    dataSafetySection = "Sécurité des Données"
     dataSafetyBody = """RÉSUMÉ DE LA SÉCURITÉ DES DONNÉES
 
 • Collecte de données : OtimizadorDroid ne collecte aucune donnée personnelle (nom, e-mail, téléphone, localisation, contacts, photos, etc.).
 
 • Données traitées sur l'appareil : liste des applications installées et statut d'optimisation - traitées et stockées uniquement localement, jamais envoyées hors du téléphone.
 
-• Connexion internet : l'application ne demande pas la permission internet et ne peut se connecter à aucun serveur.
+• Connexion internet : utilisée uniquement pour vérifier et télécharger les mises à jour de l'application sur GitHub (github.com). Aucune de vos données n'est envoyée.
 
 • Partage avec des tiers : aucun. Pas de SDK publicitaire, d'analyse ou de suivi.
 
@@ -1397,8 +2598,8 @@ Cette politique peut être mise à jour si l'application commence à accéder à
 
 • Journaux techniques (débogage/erreur) : n'existent que si vous les activez manuellement. Une fois activés, ils enregistrent aussi les actions effectuées dans l'application (comme ajouter/retirer des apps de la liste ou des restreintes) et les informations de votre propre appareil (marque, modèle et version d'Android), uniquement pour aider à diagnostiquer des problèmes spécifiques à cet appareil. Restent enregistrés localement, et ne quittent l'appareil que si vous exportez et partagez personnellement le fichier.
 
-Ce résumé reflète exactement le comportement du code de l'application et peut être utilisé comme référence pour remplir la section \"Sécurité des données\" de la Google Play Console.""",
-    shizukuInfoSection = "À propos de Shizuku",
+Ce résumé reflète exactement le comportement du code de l'application et peut être utilisé comme référence pour remplir la section \"Sécurité des données\" de la Google Play Console."""
+    shizukuInfoSection = "À propos de Shizuku"
     shizukuInfoBody = """CE QU'EST SHIZUKU
 
 Shizuku est un projet tiers open-source qui permet aux applications ordinaires d'effectuer des opérations système Android qui nécessiteraient normalement le root - comme recompiler des applications (la commande `pm compile`) - en utilisant le même niveau d'accès que votre ordinateur a lorsqu'il est connecté via ADB.
@@ -1413,192 +2614,432 @@ Comment cela fonctionne en pratique
 Cette connexion se fait entièrement sur votre appareil, sans internet. OtimizadorDroid ne récupère que le résultat texte de cette commande (par exemple succès ou erreur), rien de plus.
 
 Responsabilité
-Shizuku a son propre code, sa politique de confidentialité et ses conditions - nous recommandons de consulter directement le projet Shizuku pour les détails de son fonctionnement interne. OtimizadorDroid n'est responsable que de la façon dont il utilise l'API publique de Shizuku, comme décrit ci-dessus.""",
-)
+Shizuku a son propre code, sa politique de confidentialité et ses conditions - nous recommandons de consulter directement le projet Shizuku pour les détails de son fonctionnement interne. OtimizadorDroid n'est responsable que de la façon dont il utilise l'API publique de Shizuku, comme décrit ci-dessus."""
 
-val ChineseStrings = Strings(
-    navHome = "首页",
-    navOptimize = "优化",
-    navSchedule = "排程",
-    navSettings = "设置",
-    topBarTitle = "Droid Optimizer",
+    navPerformance = "Performance"
+    navDebloat = "Supprimer"
 
-    systemStatus = "系统状态",
-    readyToOptimize = "准备优化",
-    waitingShizukuPermission = "等待 Shizuku 权限",
-    shizukuNotFound = "未找到 Shizuku",
-    shizukuDisabled = "Shizuku 已禁用",
-    shizukuConnecting = "正在连接 Shizuku...",
-    appsDetected = { count -> "检测到 $count 个应用" },
-    grantShizukuAccess = "通过 Shizuku 授权访问",
-    modeSpeedNormalTitle = "快速优化",
-    modeSpeedNormalDesc = "基于使用情况的优化，设置快速，性能均衡。",
-    aboutSpeedNormalDesc = "使用 ART 默认的 speed-profile 模式：根据应用的实际使用情况，只编译使用中识别出的\"热点\"代码。生成速度更快 - 这本来就是 Android 系统在后台自动执行的操作。",
-    modeSpeedCompleteTitle = "完整优化",
-    modeSpeedCompleteDesc = "最大化优化，编译时间更长，运行性能更好。",
-    aboutSpeedCompleteDesc = "使用 speed 模式：完整、彻底的 AOT 编译，一次性重新编译整个应用（不依赖使用配置文件）。耗时更长，但由于之后不再需要解释执行/即时编译，性能得到最大化。",
-    modeExtremeTitle = "极限优化",
-    modeExtremeDesc = "Android 能榨取的最大性能 - 毫无例外地编译一切。",
-    aboutExtremeDesc = "使用 everything 模式：ART 中最激进的编译过滤器，强制对几乎所有方法进行 AOT 编译，包括 speed 模式通常会跳过的方法（例如非常大的方法）。比完整模式耗时更长，但能榨取最后一点可能的性能。",
-    optimizeNow = "立即优化",
+    performanceTitle = "Mode Performance"
+    performanceSystemSection = "Réglages Système"
+    performanceRendererTitle = "Moteur de Rendu"
+    performanceRendererDesc = "Choisit le moteur graphique (HWUI) qui dessine l'interface des applis. Automatique laisse Android décider ; en forcer un peut changer la fluidité et la consommation de batterie selon l'appareil."
+    performanceRendererAuto = "Automatique"
+    performanceRendererOpenGl = "OpenGL (Compatibilité)"
+    performanceRendererVulkan = "Vulkan (Performance)"
+    performanceRefreshRateTitle = "Taux de Rafraîchissement"
+    performanceRefreshRateDesc = "Définit la limite de Hz de l'écran. Économie de Batterie la verrouille à 60Hz ; Fluidité Maximale la pousse au maximum supporté par l'appareil."
+    performanceRefreshAuto = "Automatique"
+    performanceRefreshBattery = "Économie de Batterie"
+    performanceRefreshSmooth = "Fluidité Maximale"
+    performancePerAppSection = "Réglages par Application"
+    performanceAngleTitle = "Pilote Graphique"
+    performanceAngleDesc = "Force l'appli sélectionnée à utiliser le pilote graphique ANGLE au lieu du pilote natif de l'appareil - peut aider les jeux avec des saccades ou des bugs visuels spécifiques."
+    performancePriorityTitle = "Priorité en Arrière-plan"
+    performancePriorityDesc = "Maintient l'appli sélectionnée hors de la mise en veille du système (Doze/App Standby), pour qu'elle continue à répondre rapidement même en arrière-plan."
+    performanceSearchApps = "Rechercher une appli..."
+    performanceNoApps = "Aucune appli trouvée."
+    performanceShizukuRequiredNote = "Ces réglages nécessitent Shizuku connecté - accordez l'accès sur l'écran Accueil pour les appliquer."
+    performanceHubHwuiDesc = "Moteur de rendu, caches et superpositions matérielles."
+    performanceHubGraphicsApi = "Remplacer l'API graphique"
+    performanceHubGraphicsApiDesc = "Force chaque app à utiliser ANGLE ou le pilote graphique natif."
+    performanceHubRefreshRateDesc = "Taux minimum et maximum du système, plus un taux spécifique par app."
+    performanceHubThreads = "Threads par App"
+    performanceHubThreadsDesc = "Priorité d'ordonnancement en arrière-plan de chaque app."
+    hwuiResetTitle = "Réinitialiser les réglages HWUI"
+    hwuiResetDesc = "Remet le moteur de rendu à la valeur par défaut du système."
+    hwuiResetButton = "Réinitialiser"
+    hwuiRestartUiTitle = "Redémarrer System UI"
+    hwuiRestartUiDesc = "Redémarre System UI pour que le changement de moteur de rendu s'y applique aussi."
+    hwuiRestartUiButton = "Redémarrer"
+    graphicsApiTitle = "Remplacer l'API graphique"
+    graphicsApiDesc = "Force les apps à utiliser ANGLE (traduit vers Vulkan) ou le pilote natif GLES/Vulkan."
+    graphicsApiDefault = "Par défaut"
+    graphicsApiNative = "Natif"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "Taux de rafraîchissement par app"
+    refreshRatePerAppDesc = "Choisissez un taux pour chaque app - appliqué à l'ouverture et annulé à la fermeture."
+    refreshRateSystemDefault = "Taux du système"
+    refreshRateMinLabel = "Taux minimum"
+    refreshRateMaxLabel = "Taux maximum"
+    hwuiApplyingTitle = "Application du moteur de rendu..."
+    hwuiApplyingDesc = "Patientez un instant. L'écran peut clignoter pendant le changement."
+    debloatFilterTags = "Tags"
+    debloatFilterSystemApps = "System apps"
+    debloatTagsSearch = "Search tag..."
+    debloatTagsInfoTitle = "About tags"
+    debloatTagsInfoIntro = "Every app has a colored tag showing how safe it is to remove. The warmer the color, the higher the risk."
+    debloatLegendSystem = "Android icon: the app is a system app, meaning it came preinstalled on the device."
+    debloatSystemAppLabel = "System app"
+    debloatUserAppLabel = "Installed by you"
+    debloatSelectWarnTitle = "Heads up before selecting"
+    debloatSelectWarnBody = { app -> "You are selecting \"$app\" to be removed from the device. It only leaves your user profile and can be restored later in the Changed tab, but make sure you do not need it. See its tag below:" }
+    debloatSelectWarnConfirm = "Got it, select"
+    debloatChangedInfo = "Apps you removed are listed here. Tap Restore to bring an app back to the device."
+    debloatColorGreen = "Green"
+    debloatColorBlue = "Blue"
+    debloatColorOrange = "Orange"
+    debloatColorRed = "Red"
+    debloatColorGray = "Gray"
+    permGateTitle = "App permissions"
+    permGateDesc = "Enable the permissions below so OtimizadorDroid can work fully. You can enable them one by one or, with Shizuku authorized, all at once."
+    permSectionTitle = "Permissions"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Required to optimize, uninstall system apps and tune performance, without root."
+    permNotificationsTitle = "Notifications"
+    permNotificationsDesc = "Shows optimization progress while the app is in the background."
+    permBatteryTitle = "No battery restriction"
+    permBatteryDesc = "Stops the system from interrupting optimization with the screen off."
+    permExactAlarmTitle = "Alarms and reminders"
+    permExactAlarmDesc = "Lets scheduled optimizations start at the exact time."
+    permGranted = "Enabled"
+    permEnable = "Enable"
+    permViaShizukuTitle = "Enable everything at once"
+    permViaShizukuDesc = "Shizuku grants notifications, battery and exact alarms in one go, without opening several screens."
+    permViaShizukuNeedsShizuku = "To use this option, first authorize Shizuku in the first row of the list."
+    permEnableAllViaShizuku = "Enable all via Shizuku"
+    permGranting = "Enabling permissions..."
+    permContinue = "Continue"
+    permContinueNote = "You can continue now and enable anything missing later."
+    termsScrollHint = "Scroll to the end of the text to be able to accept."
+    debloatSelectAll = "Select all"
+    debloatSelectAllWarnBody = { n -> "You are about to select ${n} apps with this tag at once. They will be removed from your user profile and can be restored later in the Changed tab. Review the list before removing." }
+    debloatResultTitle = "Removal result"
+    debloatResultRemoved = { n -> "${n} app(s) removed successfully. They are in the Changed tab, where you can restore them." }
+    debloatResultFailedHeader = "Could not remove:"
+    debloatEssentialLabel = "System essential"
+    debloatEssentialNote = "Essential for the device to work. Removing it can freeze the phone, so we ask for an extra confirmation."
+    debloatUserAppRemoveNote = "You installed this app yourself: removal is permanent and it cannot be restored from the Changed tab."
+    threadsTitle = "Threads par App"
+    threadsDesc = "Priorité d'ordonnancement en arrière-plan de chaque app, via l'App Standby d'Android."
+    threadsRootNote = "Épingler les cœurs CPU (big.LITTLE) nécessite le root et n'est pas disponible ici - seule la priorité ci-dessous est appliquée."
+    threadsPriorityHigh = "Haute"
+    threadsPriorityNormal = "Normale"
+    threadsPriorityLow = "Basse"
+    aboutPerformanceDesc = "Regroupe des réglages système avancés (moteur graphique, taux de rafraîchissement, pilote graphique et priorité en arrière-plan par appli) - tout via Shizuku, sans root."
 
-    globalStatus = "全局状态",
-    percentCompleted = { pct -> "已完成 $pct%" },
-    processing = "处理中",
-    paused = "已暂停",
-    stopped = "已停止",
-    optimizingCount = { done, total -> "正在优化第 $done / $total 个应用..." },
-    newOptimization = "新的优化",
-    pauseOptimization = "暂停优化",
-    startOptimization = "开始优化",
-    statusOptimized = { mode -> "已优化（$mode）" },
-    statusSkipped = "已跳过（已优化）",
-    statusError = "编译错误",
-    statusOptimizing = "编译中...",
-    statusWaiting = "排队中...",
-    statusPending = "等待中...",
-    appDetailPackage = "软件包",
-    appDetailMode = "使用的模式",
-    appDetailTimestamp = "优化时间",
-    appDetailLog = "命令输出（pm compile）",
-    appDetailNoLog = "尚未优化 - 没有可显示的命令输出。",
-    appDetailClose = "关闭",
-    selectedCount = { n -> "已选择 $n 个" },
-    cancelSelection = "取消",
-    optimizeSelected = { n -> "优化所选（$n）" },
-    addToExceptions = "添加到例外列表",
-    removeFromExceptions = "从例外列表中移除",
-    excludedLabel = "不会被优化",
-    exceptionListButton = { n -> "例外（$n）" },
-    exceptionListTitle = "例外列表",
-    exceptionListEmpty = "例外列表中没有应用。",
-    removeAction = "移除",
-    addSelectionToExceptions = "将所选添加到例外",
-    removeSelectedExceptions = "移除所选",
-    exceptionSelectedCount = { n -> "已选择 $n 个" },
-    removeSelectionFromList = "从列表中移除",
-    restrictedAppsButton = "受限应用",
-    restrictedAppsCount = { n -> "受限应用（$n）" },
-    systemAppsButton = "系统应用",
-    searchAppsButton = "搜索",
-    selectAllButton = "全选",
-    deselectAllButton = "取消全选",
+    debloatTitle = "Désinstaller des Applis Système"
+    debloatSearchApps = "Rechercher une appli système..."
+    debloatSectionRemoved = "Supprimées (Sauvegarde)"
+    debloatRemovedEmpty = "Aucune appli supprimée pour l'instant."
+    debloatRemoveButton = "Supprimer"
+    debloatRestoreButton = "Restaurer"
+    debloatCategoryRecommended = "Recommandé"
+    debloatCategoryAdvanced = "Avancé"
+    debloatCategoryExpert = "Expert"
+    debloatCategoryRisky = "Risqué"
+    debloatCategoryUnknown = "Non Répertorié"
+    debloatCategoryDescRecommended = "Bloatware connu - sans danger à supprimer pour la plupart des gens."
+    debloatCategoryDescAdvanced = "Supprime une fonction réelle, mais remplaçable par une autre appli."
+    debloatCategoryDescExpert = "À supprimer seulement si vous êtes sûr de ce que fait cette appli."
+    debloatCategoryDescRisky = "Peut casser des fonctions centrales du téléphone - à vos risques et périls."
+    debloatCategoryDescUnknown = "Pas encore dans notre liste organisée - à traiter avec la même prudence qu'Expert."
+    debloatConfirmRemoveTitle = "Supprimer l'application ?"
+    debloatConfirmRemoveMessage = { app -> "Supprimer \"$app\" ? Elle reste dans Supprimées (Sauvegarde) et peut être restaurée à tout moment." }
+    debloatConfirmRestoreMessage = { app -> "Restaurer \"$app\" sur l'appareil ?" }
+    debloatRiskyWarningTitle = "Attention : appli à risque"
+    debloatRiskyWarningBody = "Les applis marquées Risqué font partie des fonctions centrales d'Android. En supprimer une peut bloquer le système, l'écran, voire empêcher l'appareil de démarrer normalement. Ne continuez que si vous savez exactement ce que vous faites."
+    debloatRiskyWarningCheckbox = "Je comprends les risques et j'en assume la responsabilité"
+    debloatConfirmButton = "Confirmer"
+    debloatCancelButton = "Annuler"
+    debloatStatusRemoved = "Supprimée"
+    debloatFilterRisk = "Risque"
+    debloatFilterStatus = "Statut"
+    debloatFilterAll = "Tous"
+    debloatFilterHideProtected = "Masquer protégés"
+    debloatFilterChanged = "Modifiés"
+    whatsNewTitle = "What's new"
+    whatsNewButton = "What's new"
+    whatsNewClose = "Got it"
+    whatsNewBody = "## Performance Mode\n• Graphics Rendering: pick Automatic, OpenGL or Vulkan and test it with a button that reads the real renderer.\n• Graphics API Mode per app, with an “applying” screen when you change it.\n• Clean Memory: closes, force-stops and removes from Recents the apps open in the background.\n• Clean Cache: clears the cache of all apps at once and shows the space freed.\n• Refresh Rate with minimum and maximum, global or per app, and a live reading of the current screen rate.\n• Density (DPI) for the whole phone or per app, with a 10-second revert countdown.\n• Emergency mode: after a reboot, rendering and graphics API go back to normal.\n• Quick Settings tiles: long-press Graphics Rendering or Clean Memory to add them.\n\n## Uninstall System Apps\n• Large catalog (Canta, UAD-ng and App Manager) with Recommended, Advanced, Careful, Risky and Uncatalogued tags.\n• System apps are hidden by default and ask for a risk confirmation to show.\n• Restore backup of removed apps.\n• Also works on Android 17.\n\n## Shizuku\n• Dog mode: re-enables Shizuku by itself so it does not drop (on by default).\n• Much faster reconnection when Shizuku drops.\n\n## Updates\n• Update menu in Settings, with auto-update and silent install through Shizuku.\n• Notification and home-page banner when a new version is out."
+    cleanCacheTitle = "Clean Cache"
+    cleanCacheHubDesc = "Clears the cache of all apps at once"
+    cleanCacheDesc = "Clears the temporary files (cache) of all apps at once and frees up space. Your data, accounts and settings are kept, but some apps may open a bit slower the first time."
+    cleanCacheButton = "Clean cache of all apps"
+    cleanCacheWorking = "Cleaning cache..."
+    cleanCacheDone = "Done! Space freed: {v}"
+    cleanCacheNone = "Done. The system did not report freed space (cache was already clean)."
+    emergencyOffWarnTitle = "⚠ Not recommended!"
+    emergencyOffWarnDesc = "Emergency mode is your safety net: if a rendering or graphics API setting leaves the phone frozen, glitchy or with a black screen, just restart and everything goes back to normal. Without it, the setting STAYS after a reboot and you may get stuck with a problem. Turning it off is at your own risk."
+    emergencyOffContinue = "Continue"
+    emergencyOffKeep = "Keep enabled"
+    emergencyOffSureTitle = "Are you really sure?"
+    emergencyOffSureDesc = "If anything goes wrong, it is on you to fix it. Do not say we did not warn you! 😅"
+    emergencyOffConfirm = "Yes, turn off"
+    cleanMemTitle = "Clean Memory"
+    cleanMemHubDesc = "Closes apps open in the background"
+    cleanMemDesc = "Shows the apps you installed that are open in the background. Cleaning closes them all and force-stops them. System apps are not touched."
+    cleanMemButton = "Clean all"
+    cleanMemWorking = "Cleaning..."
+    cleanMemRefresh = "Refresh"
+    cleanMemEmpty = "None of your apps are open in the background right now."
+    cleanMemCount = "{n} apps in the background"
+    cleanMemDone = "{n} apps closed"
+    tileAddTitle = "Add to Quick Settings"
+    tileAddDesc = "Add the \"{name}\" shortcut to the quick settings panel?"
+    tileAddAction = "Add"
+    tileAddManual = "On your Android, open the quick settings panel, tap the pencil (edit) and drag the \"{name}\" tile into the panel."
+    tileAddedMsg = "Shortcut added!"
+    tileCancel = "Cancel"
+    refreshRateNowLabel = "Current screen rate: {v} Hz"
+    dpiReading = "Reading current density..."
+    emergencyResetTitle = "Emergency mode"
+    emergencyResetDesc = "When you restart or power-cycle the phone, this setting goes back to normal by itself, so you never get stuck on a bad setting."
+    updateMenuTitle = "Update"
+    updateMenuDesc = "Check for and install new app versions."
+    updateInstalledLabel = "Installed version"
+    updateCheckButton = "Check for updates"
+    updateChecking = "Checking..."
+    updateUpToDate = "You are on the latest version."
+    updateAvailableMsg = "New version {v} available."
+    updateNowButton = "Update now"
+    updateDownloading = "Downloading update..."
+    updateInstalling = "Installing..."
+    updateAwaiting = "Confirm the installation in the Android window."
+    updateContinue = "Continue installation"
+    updateAutoTitle = "Update automatically"
+    updateAutoDesc = "When the app opens, it looks for a new version on GitHub and installs it. With Shizuku active the install is silent; otherwise Android asks for confirmation."
+    updateNotesLabel = "What is new"
+    updateAllowInstall = "Allow installing apps from this source"
+    updateOpenPage = "Open releases page"
+    updateErrNetwork = "No internet connection."
+    updateErrRate = "Too many GitHub requests. Try again later."
+    updateErrNoRelease = "No release published yet."
+    updateErrInvalid = "Invalid GitHub response."
+    updateErrStorage = "Not enough space to install."
+    updateErrSignature = "Android refused the APK (different signature or version)."
+    updateErrBlocked = "The installation was blocked by the system."
+    updateErrNoApk = "This release has no APK attached."
+    updateErrOther = "Could not install."
+    graphicsApplyingTitle = "Applying graphics mode"
+    graphicsApplyingDesc = "Please wait a moment..."
+    refreshRateLockLabel = "Lock at"
+    refreshRateSupportedNote = "Rates your device supports: {v}"
+    dpiTitle = "Density (DPI)"
+    dpiHubDesc = "Interface size for the whole phone or per app."
+    dpiDesc = "Changes pixel density: lower values make everything smaller (more fits on screen) and higher values make everything bigger."
+    dpiGlobalSection = "Whole phone"
+    dpiCurrent = "Current: {v} dpi (device default: {d})"
+    dpiDefaultChip = "Default"
+    dpiCustomLabel = "Custom"
+    dpiApply = "Apply"
+    dpiPerAppSection = "Per app"
+    dpiPerAppDesc = "Tap an app to set a DPI just for it. It applies while the app is open and goes back to normal when you leave."
+    dpiWarn = "Per app, the density switches when the app opens and closes, and the screen may flicker."
+    dpiConfirmTitle = "Keep this density?"
+    dpiConfirmDesc = "If you do not confirm, it goes back to the previous value in {s}s."
+    dpiKeep = "Keep"
+    dpiRevert = "Revert"
+    debloatSystemWarnTitle = "Danger: system apps"
+    debloatSystemWarnBody = "Removing system apps can break phone features such as calls, internet, camera or even booting. Only do it if you know what you are removing. You can restore from Restore backup, but at your own risk. Do you really want to show system apps?"
+    debloatSystemWarnConfirm = "Yes, at my own risk"
+    debloatSystemWarnCancel = "Cancel"
+    debloatSystemEmptyHint = "No apps installed by you here. Turn on \"System apps\" to see system apps."
+    hwuiTestTitle = "Test current renderer"
+    hwuiTestDesc = "Reads the real value from the system so you can confirm Vulkan or OpenGL."
+    hwuiTestButton = "Test"
+    hwuiTestVulkan = "Vulkan active (skiavk)."
+    hwuiTestOpenGl = "OpenGL active (skiagl)."
+    hwuiTestAuto = "No value set: Android uses the device default (Auto)."
+    hwuiTestError = "Could not read it. Connect Shizuku and try again."
+    hwuiTestNote = "Apps that are already open only use the new renderer after restarting."
+    shizukuDogTitle = "Watchdog mode"
+    shizukuDogDesc = "Watches and reconnects Shizuku automatically so the connection does not drop. Uses a persistent notification."
+    debloatProtectedLabel = "Protégé"
+    debloatProtectedNote = "Essentiel au fonctionnement de l'appareil - verrouillé contre la suppression."
+    debloatSelectedCount = { n: Int -> "$n sélectionné(s)" }
+    debloatBulkRemoveButton = "Supprimer la sélection"
+    debloatProcessing = "Traitement en cours..."
+    debloatErrorGeneric = "Impossible de terminer l'opération. Vérifiez Shizuku et réessayez."
+    aboutDebloatDesc = "Supprime les applis système (bloatware) regroupées par risque, en gardant toujours une sauvegarde de celles supprimées pour les restaurer quand vous le souhaitez."
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "设置",
-    settingsSubtitle = "调整系统偏好和集成选项。",
-    systemIntegration = "系统集成",
-    shizukuStatus = "Shizuku 状态",
-    shizukuStatusDesc = "访问受保护的系统 API。",
-    shizukuActive = "已启用",
-    shizukuInactive = "未启用",
-    shizukuAuthorize = "授权",
-    shizukuInstall = "安装",
-    includeSystemApps = "包含系统应用",
-    languageSection = "语言",
-    langPortuguese = "葡萄牙语（巴西）",
-    langEnglish = "英语",
-    langSpanish = "西班牙语",
-    langRomanian = "罗马尼亚语",
-    langFrench = "法语",
-    langChinese = "中文",
-    langJapanese = "日语",
-    langKorean = "韩语",
-    langHindi = "印地语",
-    langPortugal = "葡萄牙语（葡萄牙）",
-    scheduleTitle = "排程",
-    scheduleSubtitle = "创建您想要的应用分组，并设置您喜欢的时间，让它们自动优化。",
-    scheduleWarningTitle = "注意：无线调试",
-    scheduleWarningDesc = "如果您通过无线调试激活 Shizuku，手机深度休眠时排程可能会延迟执行（Shizuku 的连接可能会断开）。应用会每 15 分钟自动重试一次。使用 root 或 USB 数据线则不会出现此问题。",
-    scheduleExactAlarmWarningTitle = "需要精确闹钟权限",
-    scheduleExactAlarmWarningDesc = "要让排程在精确的分钟执行（而不仅仅是每约15分钟检查一次），Android 12 及以上版本需要额外授予权限。",
-    scheduleExactAlarmWarningButton = "授予权限",
-    scheduleGroupsSection = "分组",
-    scheduleCreateGroupButton = "创建分组",
-    scheduleGroupsEmpty = "还没有分组。创建一个您想要的分组名称即可开始。",
-    scheduleGroupNamePlaceholder = "为分组选择一个名称",
-    scheduleAppsCount = { n -> "$n 个应用" },
-    scheduleListSection = "排程列表",
-    scheduleCreateButton = "创建排程",
-    scheduleNeedsGroupFirst = "请先创建一个分组，然后才能设置排程时间。",
-    scheduleListEmpty = "还没有设置任何排程。",
-    scheduleEveryDay = "每天",
-    scheduleNamePlaceholder = "为此排程选择一个名称",
-    scheduleTimeLabel = "时间",
-    scheduleDaysLabel = "星期几",
-    scheduleDaysHint = "全部不选则每天都执行。",
-    scheduleModeLabel = "优化模式",
-    scheduleSecondsLabel = "秒",
-    scheduleEnabledLabel = "启用排程",
-    scheduleSaveButton = "保存排程",
-    scheduleHistorySection = "历史记录",
-    scheduleHistoryEmpty = "还没有执行过的排程。",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok 成功，$err 个错误" else "$ok 成功" },
-    scheduleClearHistoryButton = "清除",
-    appearance = "外观",
-    darkMode = "深色模式",
-    lightMode = "浅色模式",
-    aboutSection = "关于",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "让 OtimizadorDroid 无需直接 root 即可执行高级优化操作。",
-    appVersionLabel = "应用版本",
-    manageInShizukuApp = "在 Shizuku 应用中管理",
-    shizukuBatteryButton = "为 Shizuku 豁免电池优化",
-    shizukuBatteryDesc = "在无线调试模式下，手机深度休眠时 Shizuku 可能会断开连接。为它也豁免电池优化有助于保持连接。",
-    languageMenuDesc = "选择应用语言",
-    appearanceMenuDesc = "主题、颜色和视觉效果",
-    aboutMenuDesc = "优化模式、Shizuku 和版本信息",
-    backAction = "返回",
-    liquidGlassToggle = "玻璃效果",
-    liquidGlassDesc = "动态背景和半透明玻璃效果。关闭后界面更简洁、更轻量。",
-    glassOpacityLabel = { pct -> "玻璃透明度：$pct%" },
-    glassOpacityDesc = "拖动以使卡片更透明（更像玻璃）或更实心（手机负担更轻）。",
-    addAppButton = "添加应用",
-    addAppDialogTitle = "查找应用",
-    addAppSearchPlaceholder = "按名称搜索...",
-    addAppEmpty = "未找到应用。",
-    refreshAppsButton = "刷新",
-    addAppConfirmButton = { n -> "添加到列表（$n）" },
-    completedStatus = "已完成",
-    termsSection = "使用条款与责任声明",
-    termsMenuDesc = "风险、限制和用户责任",
+Mode Performance et Désinstaller des Applis Système
+Ces deux sections modifient des réglages système Android et peuvent supprimer des applis préinstallées via le même accès Shizuku décrit ci-dessus. La suppression d'applis système est réversible (conservée dans "Supprimées" pour restauration), mais certains réglages de performance et la suppression d'applis marquées Risqué peuvent affecter la stabilité de l'appareil si utilisés sans précaution. À utiliser à vos risques et périls."""
+}
+
+val ChineseStrings = Strings().apply {
+    navHome = "首页"
+    navOptimize = "优化"
+    navSchedule = "排程"
+    navSettings = "设置"
+    topBarTitle = "Droid Optimizer"
+
+    systemStatus = "系统状态"
+    readyToOptimize = "准备优化"
+    waitingShizukuPermission = "等待 Shizuku 权限"
+    shizukuNotFound = "未找到 Shizuku"
+    shizukuDisabled = "Shizuku 已禁用"
+    shizukuConnecting = "正在连接 Shizuku..."
+    appsDetected = { count -> "检测到 $count 个应用" }
+    grantShizukuAccess = "通过 Shizuku 授权访问"
+    modeSpeedNormalTitle = "快速优化"
+    modeSpeedNormalDesc = "基于使用情况的优化，设置快速，性能均衡。"
+    aboutSpeedNormalDesc = "使用 ART 默认的 speed-profile 模式：根据应用的实际使用情况，只编译使用中识别出的\"热点\"代码。生成速度更快 - 这本来就是 Android 系统在后台自动执行的操作。"
+    modeSpeedCompleteTitle = "完整优化"
+    modeSpeedCompleteDesc = "最大化优化，编译时间更长，运行性能更好。"
+    aboutSpeedCompleteDesc = "使用 speed 模式：完整、彻底的 AOT 编译，一次性重新编译整个应用（不依赖使用配置文件）。耗时更长，但由于之后不再需要解释执行/即时编译，性能得到最大化。"
+    modeExtremeTitle = "极限优化"
+    modeExtremeDesc = "Android 能榨取的最大性能 - 毫无例外地编译一切。"
+    aboutExtremeDesc = "使用 everything 模式：ART 中最激进的编译过滤器，强制对几乎所有方法进行 AOT 编译，包括 speed 模式通常会跳过的方法（例如非常大的方法）。比完整模式耗时更长，但能榨取最后一点可能的性能。"
+    optimizeNow = "立即优化"
+
+    globalStatus = "全局状态"
+    percentCompleted = { pct -> "已完成 $pct%" }
+    processing = "处理中"
+    paused = "已暂停"
+    stopped = "已停止"
+    optimizingCount = { done, total -> "正在优化第 $done / $total 个应用..." }
+    newOptimization = "新的优化"
+    pauseOptimization = "暂停优化"
+    startOptimization = "开始优化"
+    statusOptimized = { mode -> "已优化（$mode）" }
+    statusSkipped = "已跳过（已优化）"
+    statusError = "编译错误"
+    statusOptimizing = "编译中..."
+    statusWaiting = "排队中..."
+    statusPending = "等待中..."
+    appDetailPackage = "软件包"
+    appDetailMode = "使用的模式"
+    appDetailTimestamp = "优化时间"
+    appDetailLog = "命令输出（pm compile）"
+    appDetailNoLog = "尚未优化 - 没有可显示的命令输出。"
+    appDetailClose = "关闭"
+    selectedCount = { n -> "已选择 $n 个" }
+    cancelSelection = "取消"
+    optimizeSelected = { n -> "优化所选（$n）" }
+    addToExceptions = "添加到例外列表"
+    removeFromExceptions = "从例外列表中移除"
+    excludedLabel = "不会被优化"
+    exceptionListButton = { n -> "例外（$n）" }
+    exceptionListTitle = "例外列表"
+    exceptionListEmpty = "例外列表中没有应用。"
+    removeAction = "移除"
+    addSelectionToExceptions = "将所选添加到例外"
+    removeSelectedExceptions = "移除所选"
+    exceptionSelectedCount = { n -> "已选择 $n 个" }
+    removeSelectionFromList = "从列表中移除"
+    restrictedAppsButton = "受限应用"
+    restrictedAppsCount = { n -> "受限应用（$n）" }
+    systemAppsButton = "系统应用"
+    searchAppsButton = "搜索"
+    selectAllButton = "全选"
+    deselectAllButton = "取消全选"
+
+    settingsTitle = "设置"
+    settingsSubtitle = "调整系统偏好和集成选项。"
+    systemIntegration = "系统集成"
+    shizukuStatus = "Shizuku 状态"
+    shizukuStatusDesc = "访问受保护的系统 API。"
+    shizukuActive = "已启用"
+    shizukuInactive = "未启用"
+    shizukuAuthorize = "授权"
+    shizukuInstall = "安装"
+    includeSystemApps = "包含系统应用"
+    languageSection = "语言"
+    langPortuguese = "葡萄牙语（巴西）"
+    langEnglish = "英语"
+    langSpanish = "西班牙语"
+    langRomanian = "罗马尼亚语"
+    langFrench = "法语"
+    langChinese = "中文"
+    langJapanese = "日语"
+    langKorean = "韩语"
+    langHindi = "印地语"
+    langPortugal = "葡萄牙语（葡萄牙）"
+    scheduleTitle = "排程"
+    scheduleSubtitle = "创建您想要的应用分组，并设置您喜欢的时间，让它们自动优化。"
+    scheduleWarningTitle = "注意：无线调试"
+    scheduleWarningDesc = "如果您通过无线调试激活 Shizuku，手机深度休眠时排程可能会延迟执行（Shizuku 的连接可能会断开）。应用会每 15 分钟自动重试一次。使用 root 或 USB 数据线则不会出现此问题。"
+    scheduleExactAlarmWarningTitle = "需要精确闹钟权限"
+    scheduleExactAlarmWarningDesc = "要让排程在精确的分钟执行（而不仅仅是每约15分钟检查一次），Android 12 及以上版本需要额外授予权限。"
+    scheduleExactAlarmWarningButton = "授予权限"
+    scheduleGroupsSection = "分组"
+    scheduleCreateGroupButton = "创建分组"
+    scheduleGroupsEmpty = "还没有分组。创建一个您想要的分组名称即可开始。"
+    scheduleGroupNamePlaceholder = "为分组选择一个名称"
+    scheduleAppsCount = { n -> "$n 个应用" }
+    scheduleListSection = "排程列表"
+    scheduleCreateButton = "创建排程"
+    scheduleNeedsGroupFirst = "请先创建一个分组，然后才能设置排程时间。"
+    scheduleListEmpty = "还没有设置任何排程。"
+    scheduleEveryDay = "每天"
+    scheduleNamePlaceholder = "为此排程选择一个名称"
+    scheduleTimeLabel = "时间"
+    scheduleDaysLabel = "星期几"
+    scheduleDaysHint = "全部不选则每天都执行。"
+    scheduleModeLabel = "优化模式"
+    scheduleSecondsLabel = "秒"
+    scheduleEnabledLabel = "启用排程"
+    scheduleSaveButton = "保存排程"
+    scheduleHistorySection = "历史记录"
+    scheduleHistoryEmpty = "还没有执行过的排程。"
+    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok 成功，$err 个错误" else "$ok 成功" }
+    scheduleClearHistoryButton = "清除"
+    appearance = "外观"
+    darkMode = "深色模式"
+    lightMode = "浅色模式"
+    aboutSection = "关于"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "让 OtimizadorDroid 无需直接 root 即可执行高级优化操作。"
+    appVersionLabel = "应用版本"
+    manageInShizukuApp = "在 Shizuku 应用中管理"
+    shizukuBatteryButton = "为 Shizuku 豁免电池优化"
+    shizukuBatteryDesc = "在无线调试模式下，手机深度休眠时 Shizuku 可能会断开连接。为它也豁免电池优化有助于保持连接。"
+    languageMenuDesc = "选择应用语言"
+    appearanceMenuDesc = "主题、颜色和视觉效果"
+    aboutMenuDesc = "优化模式、Shizuku 和版本信息"
+    backAction = "返回"
+    liquidGlassToggle = "玻璃效果"
+    liquidGlassDesc = "动态背景和半透明玻璃效果。关闭后界面更简洁、更轻量。"
+    glassOpacityLabel = { pct -> "玻璃透明度：$pct%" }
+    glassOpacityDesc = "拖动以使卡片更透明（更像玻璃）或更实心（手机负担更轻）。"
+    addAppButton = "添加应用"
+    addAppDialogTitle = "查找应用"
+    addAppSearchPlaceholder = "按名称搜索..."
+    addAppEmpty = "未找到应用。"
+    refreshAppsButton = "刷新"
+    addAppConfirmButton = { n -> "添加到列表（$n）" }
+    completedStatus = "已完成"
+    termsSection = "使用条款与责任声明"
+    termsMenuDesc = "风险、限制和用户责任"
     termsBody = """OtimizadorDroid 通过 Shizuku 在您的 Android 系统上执行真实操作，包括以提升的 shell 权限重新编译应用（pm compile）。使用本应用即表示您确认：
 
 • 完整优化和极限优化都可能需要较长时间，并在重新编译期间占用电池/CPU 资源 - 极限优化尤其如此，因为它会毫无例外地重新编译一切。
 • 尽管 Android 会安全地处理这些操作，但中途中断进程可能会使某个应用的优化暂时处于不完整状态（不会造成永久性损坏）。
 • 误将系统应用排除不会影响其正常运行 - 排除只是阻止重新编译，绝不会卸载或禁用任何内容。
 • 本应用与 Google、Android 开源项目（AOSP）或 Shizuku 项目均无任何关联。
-• 使用本应用完全由您自行承担责任。开发者对因使用本应用而产生的任何不稳定、暂时性变慢或其他副作用不承担责任。""",
-    termsAcceptButton = "好的，我理解并接受",
-    termsGateTitle = "开始之前",
-    debugLogToggle = "记录调试日志",
-    debugLogDesc = "在重现问题之前开启，之后关闭。然后使用下方的\"导出日志\"将所有内容保存为 .txt 文件。",
-    debugLogSection = "调试日志",
-    debugLogMenuDesc = "开启以诊断问题并导出结果",
-    debugLogRecordingIndicator = "正在记录日志",
-    notificationPermissionTitle = "通知",
-    notificationPermissionDesc = "OtimizadorDroid 会真正地在后台运行优化，即使屏幕关闭也是如此。为了让您能跟踪进度，我们需要显示通知的权限。",
-    notificationPermissionContinue = "继续",
-    batteryOptimizationButton = "电池优化",
-    batteryOptimizationDesc = "一些手机（小米、三星等）会在屏幕关闭时终止正在优化的应用，即使通知处于活动状态。请在此豁免，以便优化能够可靠地完成。",
-    batteryOptimizationActive = "已启用",
-    batteryOptimizationInactive = "未启用",
-    batteryOptimizationActivate = "启用",
-    keepScreenOnToggle = "优化时保持屏幕常亮",
-    keepScreenOnDesc = "屏幕可能会在几秒后变暗，看起来像关闭了一样，这只是为了省电 - 但手机实际上并没有锁屏或进入深度休眠，所以优化会继续正常运行。推荐给锁屏时优化无法正常工作的手机使用，大多数手机不需要这个选项。",
-    keepScreenOnMenuDesc = "避免屏幕熄灭时优化中断",
-    screenDimDelayLabel = { s -> "$s 秒后变暗" },
-    screenDimDelayDesc = "这段时间过后，屏幕会立即变黑 - 但设备仍保持唤醒状态，不会真正锁定或休眠。",
-    screenDimOnlyWhileOptimizingWarning = "注意：此功能仅在应用实际进行优化时才有效 - 在此之外不会保持屏幕常亮。",
-    exportLogsButton = "导出调试和错误日志",
-    openLogFolderButton = "打开日志文件夹",
-    logsSavedMessage = { filename -> "日志已保存到 $filename" },
-    logsSaveFailed = "无法保存日志。",
-    exportFolderDefault = "默认保存到下载文件夹。",
-    changeDownloadFolderButton = "更改下载文件夹",
-    exportFolderCustom = { name -> "保存到：$name" },
-    exportFolderReset = "恢复为默认下载文件夹",
-    privacySection = "隐私政策",
-    privacyMenuDesc = "应用访问、存储的内容，以及绝不共享的内容",
+• 使用本应用完全由您自行承担责任。开发者对因使用本应用而产生的任何不稳定、暂时性变慢或其他副作用不承担责任。"""
+    termsAcceptButton = "好的，我理解并接受"
+    termsGateTitle = "开始之前"
+    debugLogToggle = "记录调试日志"
+    debugLogDesc = "在重现问题之前开启，之后关闭。然后使用下方的\"导出日志\"将所有内容保存为 .txt 文件。"
+    debugLogSection = "调试日志"
+    debugLogMenuDesc = "开启以诊断问题并导出结果"
+    debugLogRecordingIndicator = "正在记录日志"
+    notificationPermissionTitle = "通知"
+    notificationPermissionDesc = "OtimizadorDroid 会真正地在后台运行优化，即使屏幕关闭也是如此。为了让您能跟踪进度，我们需要显示通知的权限。"
+    notificationPermissionContinue = "继续"
+    batteryOptimizationButton = "电池优化"
+    batteryOptimizationDesc = "一些手机（小米、三星等）会在屏幕关闭时终止正在优化的应用，即使通知处于活动状态。请在此豁免，以便优化能够可靠地完成。"
+    batteryOptimizationActive = "已启用"
+    batteryOptimizationInactive = "未启用"
+    batteryOptimizationActivate = "启用"
+    keepScreenOnToggle = "优化时保持屏幕常亮"
+    keepScreenOnDesc = "屏幕可能会在几秒后变暗，看起来像关闭了一样，这只是为了省电 - 但手机实际上并没有锁屏或进入深度休眠，所以优化会继续正常运行。推荐给锁屏时优化无法正常工作的手机使用，大多数手机不需要这个选项。"
+    keepScreenOnMenuDesc = "避免屏幕熄灭时优化中断"
+    screenDimDelayLabel = { s -> "$s 秒后变暗" }
+    screenDimDelayDesc = "这段时间过后，屏幕会立即变黑 - 但设备仍保持唤醒状态，不会真正锁定或休眠。"
+    screenDimOnlyWhileOptimizingWarning = "注意：此功能仅在应用实际进行优化时才有效 - 在此之外不会保持屏幕常亮。"
+    exportLogsButton = "导出调试和错误日志"
+    openLogFolderButton = "打开日志文件夹"
+    logsSavedMessage = { filename -> "日志已保存到 $filename" }
+    logsSaveFailed = "无法保存日志。"
+    exportFolderDefault = "默认保存到下载文件夹。"
+    changeDownloadFolderButton = "更改下载文件夹"
+    exportFolderCustom = { name -> "保存到：$name" }
+    exportFolderReset = "恢复为默认下载文件夹"
+    privacySection = "隐私政策"
+    privacyMenuDesc = "应用访问、存储的内容，以及绝不共享的内容"
     privacyBody = """OTIMIZADORDROID 隐私政策
 
 1. 应用访问的数据
@@ -1623,15 +3064,15 @@ OtimizadorDroid 不会与第三方、自有或第三方服务器、广告网络�
 由于所有数据仅保留在您的手机上，您拥有完全的控制权：您可以随时通过 Android 设置清除应用的缓存/数据，从而清除所有本地存储的内容。卸载应用也会一并删除所有数据。
 
 8. 变更
-如果本应用未来开始访问新的数据类型，本政策可能会随之更新；最新版本将始终在此处的应用内提供。""",
-    dataSafetySection = "数据安全",
+如果本应用未来开始访问新的数据类型，本政策可能会随之更新；最新版本将始终在此处的应用内提供。"""
+    dataSafetySection = "数据安全"
     dataSafetyBody = """数据安全摘要
 
 • 数据收集：OtimizadorDroid 不收集任何个人数据（姓名、电子邮件、电话、位置、通讯录、照片等）。
 
 • 设备端处理的数据：已安装应用列表和优化状态 - 仅在本地处理和存储，绝不会发送到手机之外。
 
-• 互联网连接：本应用不请求互联网权限，也无法连接到任何服务器。
+• 互联网连接：仅用于从 GitHub（github.com）检查并下载应用更新，不会发送您的任何数据。
 
 • 第三方共享：无。没有广告、分析或跟踪 SDK。
 
@@ -1641,8 +3082,8 @@ OtimizadorDroid 不会与第三方、自有或第三方服务器、广告网络�
 
 • 技术日志（调试/错误）：仅在您手动开启时才会存在。开启后，还会记录您在应用中执行的操作（例如从列表或受限应用中添加/移除应用）以及您设备本身的信息（品牌、型号和 Android 版本），仅用于帮助诊断该设备特有的问题。日志保存在本地，只有在您本人导出并分享文件时才会离开设备。
 
-此摘要准确反映了本应用代码的实际行为，可作为填写 Google Play 管理中心"数据安全"部分的参考。""",
-    shizukuInfoSection = "关于 Shizuku",
+此摘要准确反映了本应用代码的实际行为，可作为填写 Google Play 管理中心"数据安全"部分的参考。"""
+    shizukuInfoSection = "关于 Shizuku"
     shizukuInfoBody = """什么是 Shizuku
 
 Shizuku 是一个第三方开源项目，它让普通应用能够执行原本需要 root 权限才能进行的 Android 系统操作 - 例如重新编译应用（`pm compile` 命令） - 其权限级别与通过 ADB 连接电脑时相同。
@@ -1657,192 +3098,432 @@ OtimizadorDroid 与 Shizuku 项目及其开发者没有任何隶属、赞助或�
 此连接完全在您的设备上进行，不涉及互联网。OtimizadorDroid 仅获取该命令的文本输出结果（例如成功或错误），仅此而已。
 
 责任说明
-Shizuku 拥有其自己的代码、隐私政策和条款 - 我们建议您直接查阅 Shizuku 项目以了解其内部工作原理的详细信息。OtimizadorDroid 仅对其如何使用 Shizuku 的公共 API（如上所述）负责。""",
-)
+Shizuku 拥有其自己的代码、隐私政策和条款 - 我们建议您直接查阅 Shizuku 项目以了解其内部工作原理的详细信息。OtimizadorDroid 仅对其如何使用 Shizuku 的公共 API（如上所述）负责。"""
 
-val JapaneseStrings = Strings(
-    navHome = "ホーム",
-    navOptimize = "最適化",
-    navSchedule = "スケジュール",
-    navSettings = "設定",
-    topBarTitle = "Droid Optimizer",
+    navPerformance = "性能"
+    navDebloat = "卸载"
 
-    systemStatus = "システム状態",
-    readyToOptimize = "最適化の準備完了",
-    waitingShizukuPermission = "Shizuku の権限を待っています",
-    shizukuNotFound = "Shizuku が見つかりません",
-    shizukuDisabled = "Shizuku は無効です",
-    shizukuConnecting = "Shizuku に接続中...",
-    appsDetected = { count -> "$count 個のアプリを検出しました" },
-    grantShizukuAccess = "Shizuku 経由でアクセスを許可",
-    modeSpeedNormalTitle = "クイック最適化",
-    modeSpeedNormalDesc = "使用状況に基づく最適化。設定が速く、パフォーマンスもバランスが取れています。",
-    aboutSpeedNormalDesc = "ART のデフォルトの speed-profile モードを使用します：アプリの実際の使用状況プロファイルに基づき、使用中に特定された「ホット」なコード部分のみをコンパイルします。生成が速い - これは Android がバックグラウンドで通常自動的に行っていることです。",
-    modeSpeedCompleteTitle = "完全最適化",
-    modeSpeedCompleteDesc = "最大限の最適化。コンパイル時間は長くなりますが、実行時のパフォーマンスが向上します。",
-    aboutSpeedCompleteDesc = "speed モードを使用します：完全かつ積極的な AOT コンパイルで、アプリ全体を一度に再コンパイルします（使用状況プロファイルに依存しません）。時間はかかりますが、その後はインタープリタ/JIT 実行が一切残らないため、パフォーマンスが最大化されます。",
-    modeExtremeTitle = "エクストリーム最適化",
-    modeExtremeDesc = "Android が引き出せる最大限のパフォーマンス - 例外なくすべてをコンパイルします。",
-    aboutExtremeDesc = "everything モードを使用します：ART の中で最も積極的なコンパイルフィルターで、speed モード自体が通常スキップするメソッド（非常に大きなメソッドなど）も含め、文字通りすべてのメソッドを強制的に AOT コンパイルします。完全モードより時間がかかりますが、可能な限り最後のパフォーマンスまで引き出します。",
-    optimizeNow = "今すぐ最適化",
+    performanceTitle = "性能模式"
+    performanceSystemSection = "系统调整"
+    performanceRendererTitle = "渲染引擎"
+    performanceRendererDesc = "选择绘制应用界面所用的图形后端（HWUI）。自动由 Android 决定；强制选择某一项可能会改变流畅度和耗电量，具体取决于设备。"
+    performanceRendererAuto = "自动"
+    performanceRendererOpenGl = "OpenGL（兼容性）"
+    performanceRendererVulkan = "Vulkan（性能）"
+    performanceRefreshRateTitle = "刷新率"
+    performanceRefreshRateDesc = "设置屏幕的 Hz 上限。省电模式锁定在 60Hz；最流畅会提升到设备支持的最大值。"
+    performanceRefreshAuto = "自动"
+    performanceRefreshBattery = "省电模式"
+    performanceRefreshSmooth = "最流畅"
+    performancePerAppSection = "按应用调整"
+    performanceAngleTitle = "图形驱动"
+    performanceAngleDesc = "强制所选应用使用 ANGLE 图形驱动而非设备原生驱动 - 有助于解决某些游戏的卡顿或画面异常。"
+    performancePriorityTitle = "后台优先级"
+    performancePriorityDesc = "让所选应用不进入系统休眠（Doze/应用待机），使其在后台也能保持快速响应。"
+    performanceSearchApps = "搜索应用..."
+    performanceNoApps = "未找到应用。"
+    performanceShizukuRequiredNote = "这些调整需要已连接的 Shizuku - 请在首页授予访问权限后再应用。"
+    performanceHubHwuiDesc = "渲染器、缓存和硬件叠加层。"
+    performanceHubGraphicsApi = "替换图形 API"
+    performanceHubGraphicsApiDesc = "强制每个应用使用 ANGLE 或原生图形驱动。"
+    performanceHubRefreshRateDesc = "系统的最低和最高刷新率，以及每个应用的特定刷新率。"
+    performanceHubThreads = "按应用设置线程"
+    performanceHubThreadsDesc = "每个应用的后台调度优先级。"
+    hwuiResetTitle = "重置 HWUI 调整"
+    hwuiResetDesc = "将渲染器恢复为系统默认值。"
+    hwuiResetButton = "重置"
+    hwuiRestartUiTitle = "重启 System UI"
+    hwuiRestartUiDesc = "重启 System UI，使渲染器更改在那里也生效。"
+    hwuiRestartUiButton = "重启"
+    graphicsApiTitle = "替换图形 API"
+    graphicsApiDesc = "强制应用使用 ANGLE（转译为 Vulkan）或原生 GLES/Vulkan 驱动。"
+    graphicsApiDefault = "默认"
+    graphicsApiNative = "原生"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "按应用设置刷新率"
+    refreshRatePerAppDesc = "为每个应用选择刷新率 - 打开时应用，退出时恢复。"
+    refreshRateSystemDefault = "系统刷新率"
+    refreshRateMinLabel = "最低刷新率"
+    refreshRateMaxLabel = "最高刷新率"
+    hwuiApplyingTitle = "正在应用渲染引擎..."
+    hwuiApplyingDesc = "请稍候，切换期间屏幕可能会闪烁。"
+    debloatFilterTags = "Tags"
+    debloatFilterSystemApps = "System apps"
+    debloatTagsSearch = "Search tag..."
+    debloatTagsInfoTitle = "About tags"
+    debloatTagsInfoIntro = "Every app has a colored tag showing how safe it is to remove. The warmer the color, the higher the risk."
+    debloatLegendSystem = "Android icon: the app is a system app, meaning it came preinstalled on the device."
+    debloatSystemAppLabel = "System app"
+    debloatUserAppLabel = "Installed by you"
+    debloatSelectWarnTitle = "Heads up before selecting"
+    debloatSelectWarnBody = { app -> "You are selecting \"$app\" to be removed from the device. It only leaves your user profile and can be restored later in the Changed tab, but make sure you do not need it. See its tag below:" }
+    debloatSelectWarnConfirm = "Got it, select"
+    debloatChangedInfo = "Apps you removed are listed here. Tap Restore to bring an app back to the device."
+    debloatColorGreen = "Green"
+    debloatColorBlue = "Blue"
+    debloatColorOrange = "Orange"
+    debloatColorRed = "Red"
+    debloatColorGray = "Gray"
+    permGateTitle = "App permissions"
+    permGateDesc = "Enable the permissions below so OtimizadorDroid can work fully. You can enable them one by one or, with Shizuku authorized, all at once."
+    permSectionTitle = "Permissions"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Required to optimize, uninstall system apps and tune performance, without root."
+    permNotificationsTitle = "Notifications"
+    permNotificationsDesc = "Shows optimization progress while the app is in the background."
+    permBatteryTitle = "No battery restriction"
+    permBatteryDesc = "Stops the system from interrupting optimization with the screen off."
+    permExactAlarmTitle = "Alarms and reminders"
+    permExactAlarmDesc = "Lets scheduled optimizations start at the exact time."
+    permGranted = "Enabled"
+    permEnable = "Enable"
+    permViaShizukuTitle = "Enable everything at once"
+    permViaShizukuDesc = "Shizuku grants notifications, battery and exact alarms in one go, without opening several screens."
+    permViaShizukuNeedsShizuku = "To use this option, first authorize Shizuku in the first row of the list."
+    permEnableAllViaShizuku = "Enable all via Shizuku"
+    permGranting = "Enabling permissions..."
+    permContinue = "Continue"
+    permContinueNote = "You can continue now and enable anything missing later."
+    termsScrollHint = "Scroll to the end of the text to be able to accept."
+    debloatSelectAll = "Select all"
+    debloatSelectAllWarnBody = { n -> "You are about to select ${n} apps with this tag at once. They will be removed from your user profile and can be restored later in the Changed tab. Review the list before removing." }
+    debloatResultTitle = "Removal result"
+    debloatResultRemoved = { n -> "${n} app(s) removed successfully. They are in the Changed tab, where you can restore them." }
+    debloatResultFailedHeader = "Could not remove:"
+    debloatEssentialLabel = "System essential"
+    debloatEssentialNote = "Essential for the device to work. Removing it can freeze the phone, so we ask for an extra confirmation."
+    debloatUserAppRemoveNote = "You installed this app yourself: removal is permanent and it cannot be restored from the Changed tab."
+    threadsTitle = "按应用设置线程"
+    threadsDesc = "通过 Android 的 App Standby 机制设置每个应用的后台调度优先级。"
+    threadsRootNote = "绑定 CPU 核心（big.LITTLE）需要 root 权限，此处不可用 - 仅应用下方的优先级设置。"
+    threadsPriorityHigh = "高"
+    threadsPriorityNormal = "正常"
+    threadsPriorityLow = "低"
+    aboutPerformanceDesc = "汇集高级系统调整（渲染引擎、刷新率、按应用的图形驱动和后台优先级）- 全部通过 Shizuku 实现，无需 root。"
 
-    globalStatus = "全体の状態",
-    percentCompleted = { pct -> "$pct% 完了" },
-    processing = "処理中",
-    paused = "一時停止中",
-    stopped = "停止中",
-    optimizingCount = { done, total -> "$total 個中 $done 個のアプリを最適化中..." },
-    newOptimization = "新しい最適化",
-    pauseOptimization = "最適化を一時停止",
-    startOptimization = "最適化を開始",
-    statusOptimized = { mode -> "最適化済み（$mode）" },
-    statusSkipped = "スキップ（既に最適化済み）",
-    statusError = "コンパイルエラー",
-    statusOptimizing = "コンパイル中...",
-    statusWaiting = "キュー待機中...",
-    statusPending = "待機中...",
-    appDetailPackage = "パッケージ",
-    appDetailMode = "使用したモード",
-    appDetailTimestamp = "最適化日時",
-    appDetailLog = "コマンド出力（pm compile）",
-    appDetailNoLog = "まだ最適化されていません - 表示するコマンド出力がありません。",
-    appDetailClose = "閉じる",
-    selectedCount = { n -> "$n 個選択中" },
-    cancelSelection = "キャンセル",
-    optimizeSelected = { n -> "選択したものを最適化（$n）" },
-    addToExceptions = "例外リストに追加",
-    removeFromExceptions = "例外リストから削除",
-    excludedLabel = "最適化されません",
-    exceptionListButton = { n -> "例外（$n）" },
-    exceptionListTitle = "例外リスト",
-    exceptionListEmpty = "例外リストにアプリはありません。",
-    removeAction = "削除",
-    addSelectionToExceptions = "選択項目を例外に追加",
-    removeSelectedExceptions = "選択項目を削除",
-    exceptionSelectedCount = { n -> "$n 個選択中" },
-    removeSelectionFromList = "リストから削除",
-    restrictedAppsButton = "制限されたアプリ",
-    restrictedAppsCount = { n -> "制限されたアプリ（$n）" },
-    systemAppsButton = "システムアプリ",
-    searchAppsButton = "検索",
-    selectAllButton = "すべて選択",
-    deselectAllButton = "すべて選択解除",
+    debloatTitle = "卸载系统应用"
+    debloatSearchApps = "搜索系统应用..."
+    debloatSectionRemoved = "已移除（备份）"
+    debloatRemovedEmpty = "尚未移除任何应用。"
+    debloatRemoveButton = "移除"
+    debloatRestoreButton = "恢复"
+    debloatCategoryRecommended = "推荐"
+    debloatCategoryAdvanced = "进阶"
+    debloatCategoryExpert = "专家"
+    debloatCategoryRisky = "高风险"
+    debloatCategoryUnknown = "未分类"
+    debloatCategoryDescRecommended = "已知的预装冗余应用 - 对大多数人来说移除是安全的。"
+    debloatCategoryDescAdvanced = "会移除一个真实功能，但可用其他应用替代。"
+    debloatCategoryDescExpert = "只有在确定这个应用的作用时才移除。"
+    debloatCategoryDescRisky = "可能破坏手机核心功能 - 移除风险自负。"
+    debloatCategoryDescUnknown = "尚未收录在我们的分类列表中 - 请以专家级别的谨慎对待。"
+    debloatConfirmRemoveTitle = "移除该应用？"
+    debloatConfirmRemoveMessage = { app -> "移除\"$app\"？它会保存在已移除（备份）中，随时可以恢复。" }
+    debloatConfirmRestoreMessage = { app -> "将\"$app\"恢复到设备上？" }
+    debloatRiskyWarningTitle = "警告：高风险应用"
+    debloatRiskyWarningBody = "标记为高风险的应用属于 Android 的核心功能。移除其中之一可能导致系统或屏幕卡死，甚至使设备无法正常开机。只有在完全清楚自己在做什么的情况下才继续。"
+    debloatRiskyWarningCheckbox = "我了解风险并自行承担责任"
+    debloatConfirmButton = "确认"
+    debloatCancelButton = "取消"
+    debloatStatusRemoved = "已移除"
+    debloatFilterRisk = "风险"
+    debloatFilterStatus = "状态"
+    debloatFilterAll = "全部"
+    debloatFilterHideProtected = "隐藏受保护项"
+    debloatFilterChanged = "已更改"
+    whatsNewTitle = "What's new"
+    whatsNewButton = "What's new"
+    whatsNewClose = "Got it"
+    whatsNewBody = "## Performance Mode\n• Graphics Rendering: pick Automatic, OpenGL or Vulkan and test it with a button that reads the real renderer.\n• Graphics API Mode per app, with an “applying” screen when you change it.\n• Clean Memory: closes, force-stops and removes from Recents the apps open in the background.\n• Clean Cache: clears the cache of all apps at once and shows the space freed.\n• Refresh Rate with minimum and maximum, global or per app, and a live reading of the current screen rate.\n• Density (DPI) for the whole phone or per app, with a 10-second revert countdown.\n• Emergency mode: after a reboot, rendering and graphics API go back to normal.\n• Quick Settings tiles: long-press Graphics Rendering or Clean Memory to add them.\n\n## Uninstall System Apps\n• Large catalog (Canta, UAD-ng and App Manager) with Recommended, Advanced, Careful, Risky and Uncatalogued tags.\n• System apps are hidden by default and ask for a risk confirmation to show.\n• Restore backup of removed apps.\n• Also works on Android 17.\n\n## Shizuku\n• Dog mode: re-enables Shizuku by itself so it does not drop (on by default).\n• Much faster reconnection when Shizuku drops.\n\n## Updates\n• Update menu in Settings, with auto-update and silent install through Shizuku.\n• Notification and home-page banner when a new version is out."
+    cleanCacheTitle = "Clean Cache"
+    cleanCacheHubDesc = "Clears the cache of all apps at once"
+    cleanCacheDesc = "Clears the temporary files (cache) of all apps at once and frees up space. Your data, accounts and settings are kept, but some apps may open a bit slower the first time."
+    cleanCacheButton = "Clean cache of all apps"
+    cleanCacheWorking = "Cleaning cache..."
+    cleanCacheDone = "Done! Space freed: {v}"
+    cleanCacheNone = "Done. The system did not report freed space (cache was already clean)."
+    emergencyOffWarnTitle = "⚠ Not recommended!"
+    emergencyOffWarnDesc = "Emergency mode is your safety net: if a rendering or graphics API setting leaves the phone frozen, glitchy or with a black screen, just restart and everything goes back to normal. Without it, the setting STAYS after a reboot and you may get stuck with a problem. Turning it off is at your own risk."
+    emergencyOffContinue = "Continue"
+    emergencyOffKeep = "Keep enabled"
+    emergencyOffSureTitle = "Are you really sure?"
+    emergencyOffSureDesc = "If anything goes wrong, it is on you to fix it. Do not say we did not warn you! 😅"
+    emergencyOffConfirm = "Yes, turn off"
+    cleanMemTitle = "Clean Memory"
+    cleanMemHubDesc = "Closes apps open in the background"
+    cleanMemDesc = "Shows the apps you installed that are open in the background. Cleaning closes them all and force-stops them. System apps are not touched."
+    cleanMemButton = "Clean all"
+    cleanMemWorking = "Cleaning..."
+    cleanMemRefresh = "Refresh"
+    cleanMemEmpty = "None of your apps are open in the background right now."
+    cleanMemCount = "{n} apps in the background"
+    cleanMemDone = "{n} apps closed"
+    tileAddTitle = "Add to Quick Settings"
+    tileAddDesc = "Add the \"{name}\" shortcut to the quick settings panel?"
+    tileAddAction = "Add"
+    tileAddManual = "On your Android, open the quick settings panel, tap the pencil (edit) and drag the \"{name}\" tile into the panel."
+    tileAddedMsg = "Shortcut added!"
+    tileCancel = "Cancel"
+    refreshRateNowLabel = "Current screen rate: {v} Hz"
+    dpiReading = "Reading current density..."
+    emergencyResetTitle = "Emergency mode"
+    emergencyResetDesc = "When you restart or power-cycle the phone, this setting goes back to normal by itself, so you never get stuck on a bad setting."
+    updateMenuTitle = "Update"
+    updateMenuDesc = "Check for and install new app versions."
+    updateInstalledLabel = "Installed version"
+    updateCheckButton = "Check for updates"
+    updateChecking = "Checking..."
+    updateUpToDate = "You are on the latest version."
+    updateAvailableMsg = "New version {v} available."
+    updateNowButton = "Update now"
+    updateDownloading = "Downloading update..."
+    updateInstalling = "Installing..."
+    updateAwaiting = "Confirm the installation in the Android window."
+    updateContinue = "Continue installation"
+    updateAutoTitle = "Update automatically"
+    updateAutoDesc = "When the app opens, it looks for a new version on GitHub and installs it. With Shizuku active the install is silent; otherwise Android asks for confirmation."
+    updateNotesLabel = "What is new"
+    updateAllowInstall = "Allow installing apps from this source"
+    updateOpenPage = "Open releases page"
+    updateErrNetwork = "No internet connection."
+    updateErrRate = "Too many GitHub requests. Try again later."
+    updateErrNoRelease = "No release published yet."
+    updateErrInvalid = "Invalid GitHub response."
+    updateErrStorage = "Not enough space to install."
+    updateErrSignature = "Android refused the APK (different signature or version)."
+    updateErrBlocked = "The installation was blocked by the system."
+    updateErrNoApk = "This release has no APK attached."
+    updateErrOther = "Could not install."
+    graphicsApplyingTitle = "Applying graphics mode"
+    graphicsApplyingDesc = "Please wait a moment..."
+    refreshRateLockLabel = "Lock at"
+    refreshRateSupportedNote = "Rates your device supports: {v}"
+    dpiTitle = "Density (DPI)"
+    dpiHubDesc = "Interface size for the whole phone or per app."
+    dpiDesc = "Changes pixel density: lower values make everything smaller (more fits on screen) and higher values make everything bigger."
+    dpiGlobalSection = "Whole phone"
+    dpiCurrent = "Current: {v} dpi (device default: {d})"
+    dpiDefaultChip = "Default"
+    dpiCustomLabel = "Custom"
+    dpiApply = "Apply"
+    dpiPerAppSection = "Per app"
+    dpiPerAppDesc = "Tap an app to set a DPI just for it. It applies while the app is open and goes back to normal when you leave."
+    dpiWarn = "Per app, the density switches when the app opens and closes, and the screen may flicker."
+    dpiConfirmTitle = "Keep this density?"
+    dpiConfirmDesc = "If you do not confirm, it goes back to the previous value in {s}s."
+    dpiKeep = "Keep"
+    dpiRevert = "Revert"
+    debloatSystemWarnTitle = "Danger: system apps"
+    debloatSystemWarnBody = "Removing system apps can break phone features such as calls, internet, camera or even booting. Only do it if you know what you are removing. You can restore from Restore backup, but at your own risk. Do you really want to show system apps?"
+    debloatSystemWarnConfirm = "Yes, at my own risk"
+    debloatSystemWarnCancel = "Cancel"
+    debloatSystemEmptyHint = "No apps installed by you here. Turn on \"System apps\" to see system apps."
+    hwuiTestTitle = "Test current renderer"
+    hwuiTestDesc = "Reads the real value from the system so you can confirm Vulkan or OpenGL."
+    hwuiTestButton = "Test"
+    hwuiTestVulkan = "Vulkan active (skiavk)."
+    hwuiTestOpenGl = "OpenGL active (skiagl)."
+    hwuiTestAuto = "No value set: Android uses the device default (Auto)."
+    hwuiTestError = "Could not read it. Connect Shizuku and try again."
+    hwuiTestNote = "Apps that are already open only use the new renderer after restarting."
+    shizukuDogTitle = "Watchdog mode"
+    shizukuDogDesc = "Watches and reconnects Shizuku automatically so the connection does not drop. Uses a persistent notification."
+    debloatProtectedLabel = "受保护"
+    debloatProtectedNote = "设备正常运行所必需 - 已锁定，无法移除。"
+    debloatSelectedCount = { n: Int -> "已选择 $n 个" }
+    debloatBulkRemoveButton = "移除已选项"
+    debloatProcessing = "处理中..."
+    debloatErrorGeneric = "无法完成操作，请检查 Shizuku 后重试。"
+    aboutDebloatDesc = "按风险分类移除系统应用（预装冗余应用），移除的应用始终保留备份，可随时恢复。"
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "設定",
-    settingsSubtitle = "システム設定と連携オプションを調整します。",
-    systemIntegration = "システム連携",
-    shizukuStatus = "Shizuku の状態",
-    shizukuStatusDesc = "保護されたシステム API へのアクセス。",
-    shizukuActive = "有効",
-    shizukuInactive = "無効",
-    shizukuAuthorize = "許可する",
-    shizukuInstall = "インストール",
-    includeSystemApps = "システムアプリを含める",
-    languageSection = "言語",
-    langPortuguese = "ポルトガル語（ブラジル）",
-    langEnglish = "英語",
-    langSpanish = "スペイン語",
-    langRomanian = "ルーマニア語",
-    langFrench = "フランス語",
-    langChinese = "中国語",
-    langJapanese = "日本語",
-    langKorean = "韓国語",
-    langHindi = "ヒンディー語",
-    langPortugal = "ポルトガル語（ポルトガル）",
-    scheduleTitle = "スケジュール",
-    scheduleSubtitle = "好きなアプリでグループを作成し、好きな時間を設定すれば自動で最適化されます。",
-    scheduleWarningTitle = "注意：ワイヤレスデバッグ",
-    scheduleWarningDesc = "ワイヤレスデバッグで Shizuku を有効にしている場合、端末が深いスリープに入るとスケジュールの実行が遅れることがあります（Shizuku の接続が切れる可能性があります）。アプリは15分ごとに自動的に再試行します。root化またはUSBケーブル接続の場合はこの問題は発生しません。",
-    scheduleExactAlarmWarningTitle = "正確なアラームの権限が必要です",
-    scheduleExactAlarmWarningDesc = "スケジュールを正確な分に実行するには（約15分ごとの確認だけでなく）、Android 12以降では追加の権限が必要です。",
-    scheduleExactAlarmWarningButton = "権限を許可",
-    scheduleGroupsSection = "グループ",
-    scheduleCreateGroupButton = "グループを作成",
-    scheduleGroupsEmpty = "まだグループがありません。好きな名前のグループを作成して始めましょう。",
-    scheduleGroupNamePlaceholder = "グループの名前を入力してください",
-    scheduleAppsCount = { n -> "$n 個のアプリ" },
-    scheduleListSection = "スケジュール一覧",
-    scheduleCreateButton = "スケジュールを作成",
-    scheduleNeedsGroupFirst = "時間を設定する前に、まずグループを作成してください。",
-    scheduleListEmpty = "まだスケジュールが設定されていません。",
-    scheduleEveryDay = "毎日",
-    scheduleNamePlaceholder = "このスケジュールの名前を入力してください",
-    scheduleTimeLabel = "時刻",
-    scheduleDaysLabel = "曜日",
-    scheduleDaysHint = "すべて未選択のままにすると毎日実行されます。",
-    scheduleModeLabel = "最適化モード",
-    scheduleSecondsLabel = "秒",
-    scheduleEnabledLabel = "スケジュールを有効にする",
-    scheduleSaveButton = "スケジュールを保存",
-    scheduleHistorySection = "履歴",
-    scheduleHistoryEmpty = "まだ実行されたスケジュールはありません。",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "成功 $ok・エラー $err" else "成功 $ok" },
-    scheduleClearHistoryButton = "消去",
-    appearance = "外観",
-    darkMode = "ダークモード",
-    lightMode = "ライトモード",
-    aboutSection = "アプリについて",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "root 化なしで OtimizadorDroid が高度な最適化操作を実行できるようにします。",
-    appVersionLabel = "アプリバージョン",
-    manageInShizukuApp = "Shizuku アプリで管理",
-    shizukuBatteryButton = "Shizuku のバッテリー最適化を除外",
-    shizukuBatteryDesc = "ワイヤレスデバッグでは、端末が深いスリープに入ると Shizuku の接続が切れることがあります。Shizuku のバッテリー使用も除外しておくと接続を維持しやすくなります。",
-    languageMenuDesc = "アプリの言語を選択",
-    appearanceMenuDesc = "テーマ、色、視覚効果",
-    aboutMenuDesc = "最適化モード、Shizuku、バージョン情報",
-    backAction = "戻る",
-    liquidGlassToggle = "ガラス効果",
-    liquidGlassDesc = "アニメーション背景と半透明のガラス効果。オフにするとよりシンプルで軽い見た目になります。",
-    glassOpacityLabel = { pct -> "ガラスの透明度：$pct%" },
-    glassOpacityDesc = "ドラッグしてカードをより透明に（よりガラスらしく）、またはより不透明に（端末が軽くなる）調整します。",
-    addAppButton = "アプリを追加",
-    addAppDialogTitle = "アプリを探す",
-    addAppSearchPlaceholder = "名前で検索...",
-    addAppEmpty = "アプリが見つかりません。",
-    refreshAppsButton = "更新",
-    addAppConfirmButton = { n -> "リストに追加（$n）" },
-    completedStatus = "完了",
-    termsSection = "利用規約と責任について",
-    termsMenuDesc = "リスク、制限事項、およびユーザーの責任",
+性能模式与卸载系统应用
+这两个功能区域会更改 Android 系统设置，并可能使用上文所述的同一个 Shizuku 权限移除预装应用。移除系统应用是可逆的（保存在"已移除"中可随时恢复），但部分性能调整以及移除标记为高风险的应用，如果使用不当，可能影响设备的稳定性。使用风险自负。"""
+}
+
+val JapaneseStrings = Strings().apply {
+    navHome = "ホーム"
+    navOptimize = "最適化"
+    navSchedule = "スケジュール"
+    navSettings = "設定"
+    topBarTitle = "Droid Optimizer"
+
+    systemStatus = "システム状態"
+    readyToOptimize = "最適化の準備完了"
+    waitingShizukuPermission = "Shizuku の権限を待っています"
+    shizukuNotFound = "Shizuku が見つかりません"
+    shizukuDisabled = "Shizuku は無効です"
+    shizukuConnecting = "Shizuku に接続中..."
+    appsDetected = { count -> "$count 個のアプリを検出しました" }
+    grantShizukuAccess = "Shizuku 経由でアクセスを許可"
+    modeSpeedNormalTitle = "クイック最適化"
+    modeSpeedNormalDesc = "使用状況に基づく最適化。設定が速く、パフォーマンスもバランスが取れています。"
+    aboutSpeedNormalDesc = "ART のデフォルトの speed-profile モードを使用します：アプリの実際の使用状況プロファイルに基づき、使用中に特定された「ホット」なコード部分のみをコンパイルします。生成が速い - これは Android がバックグラウンドで通常自動的に行っていることです。"
+    modeSpeedCompleteTitle = "完全最適化"
+    modeSpeedCompleteDesc = "最大限の最適化。コンパイル時間は長くなりますが、実行時のパフォーマンスが向上します。"
+    aboutSpeedCompleteDesc = "speed モードを使用します：完全かつ積極的な AOT コンパイルで、アプリ全体を一度に再コンパイルします（使用状況プロファイルに依存しません）。時間はかかりますが、その後はインタープリタ/JIT 実行が一切残らないため、パフォーマンスが最大化されます。"
+    modeExtremeTitle = "エクストリーム最適化"
+    modeExtremeDesc = "Android が引き出せる最大限のパフォーマンス - 例外なくすべてをコンパイルします。"
+    aboutExtremeDesc = "everything モードを使用します：ART の中で最も積極的なコンパイルフィルターで、speed モード自体が通常スキップするメソッド（非常に大きなメソッドなど）も含め、文字通りすべてのメソッドを強制的に AOT コンパイルします。完全モードより時間がかかりますが、可能な限り最後のパフォーマンスまで引き出します。"
+    optimizeNow = "今すぐ最適化"
+
+    globalStatus = "全体の状態"
+    percentCompleted = { pct -> "$pct% 完了" }
+    processing = "処理中"
+    paused = "一時停止中"
+    stopped = "停止中"
+    optimizingCount = { done, total -> "$total 個中 $done 個のアプリを最適化中..." }
+    newOptimization = "新しい最適化"
+    pauseOptimization = "最適化を一時停止"
+    startOptimization = "最適化を開始"
+    statusOptimized = { mode -> "最適化済み（$mode）" }
+    statusSkipped = "スキップ（既に最適化済み）"
+    statusError = "コンパイルエラー"
+    statusOptimizing = "コンパイル中..."
+    statusWaiting = "キュー待機中..."
+    statusPending = "待機中..."
+    appDetailPackage = "パッケージ"
+    appDetailMode = "使用したモード"
+    appDetailTimestamp = "最適化日時"
+    appDetailLog = "コマンド出力（pm compile）"
+    appDetailNoLog = "まだ最適化されていません - 表示するコマンド出力がありません。"
+    appDetailClose = "閉じる"
+    selectedCount = { n -> "$n 個選択中" }
+    cancelSelection = "キャンセル"
+    optimizeSelected = { n -> "選択したものを最適化（$n）" }
+    addToExceptions = "例外リストに追加"
+    removeFromExceptions = "例外リストから削除"
+    excludedLabel = "最適化されません"
+    exceptionListButton = { n -> "例外（$n）" }
+    exceptionListTitle = "例外リスト"
+    exceptionListEmpty = "例外リストにアプリはありません。"
+    removeAction = "削除"
+    addSelectionToExceptions = "選択項目を例外に追加"
+    removeSelectedExceptions = "選択項目を削除"
+    exceptionSelectedCount = { n -> "$n 個選択中" }
+    removeSelectionFromList = "リストから削除"
+    restrictedAppsButton = "制限されたアプリ"
+    restrictedAppsCount = { n -> "制限されたアプリ（$n）" }
+    systemAppsButton = "システムアプリ"
+    searchAppsButton = "検索"
+    selectAllButton = "すべて選択"
+    deselectAllButton = "すべて選択解除"
+
+    settingsTitle = "設定"
+    settingsSubtitle = "システム設定と連携オプションを調整します。"
+    systemIntegration = "システム連携"
+    shizukuStatus = "Shizuku の状態"
+    shizukuStatusDesc = "保護されたシステム API へのアクセス。"
+    shizukuActive = "有効"
+    shizukuInactive = "無効"
+    shizukuAuthorize = "許可する"
+    shizukuInstall = "インストール"
+    includeSystemApps = "システムアプリを含める"
+    languageSection = "言語"
+    langPortuguese = "ポルトガル語（ブラジル）"
+    langEnglish = "英語"
+    langSpanish = "スペイン語"
+    langRomanian = "ルーマニア語"
+    langFrench = "フランス語"
+    langChinese = "中国語"
+    langJapanese = "日本語"
+    langKorean = "韓国語"
+    langHindi = "ヒンディー語"
+    langPortugal = "ポルトガル語（ポルトガル）"
+    scheduleTitle = "スケジュール"
+    scheduleSubtitle = "好きなアプリでグループを作成し、好きな時間を設定すれば自動で最適化されます。"
+    scheduleWarningTitle = "注意：ワイヤレスデバッグ"
+    scheduleWarningDesc = "ワイヤレスデバッグで Shizuku を有効にしている場合、端末が深いスリープに入るとスケジュールの実行が遅れることがあります（Shizuku の接続が切れる可能性があります）。アプリは15分ごとに自動的に再試行します。root化またはUSBケーブル接続の場合はこの問題は発生しません。"
+    scheduleExactAlarmWarningTitle = "正確なアラームの権限が必要です"
+    scheduleExactAlarmWarningDesc = "スケジュールを正確な分に実行するには（約15分ごとの確認だけでなく）、Android 12以降では追加の権限が必要です。"
+    scheduleExactAlarmWarningButton = "権限を許可"
+    scheduleGroupsSection = "グループ"
+    scheduleCreateGroupButton = "グループを作成"
+    scheduleGroupsEmpty = "まだグループがありません。好きな名前のグループを作成して始めましょう。"
+    scheduleGroupNamePlaceholder = "グループの名前を入力してください"
+    scheduleAppsCount = { n -> "$n 個のアプリ" }
+    scheduleListSection = "スケジュール一覧"
+    scheduleCreateButton = "スケジュールを作成"
+    scheduleNeedsGroupFirst = "時間を設定する前に、まずグループを作成してください。"
+    scheduleListEmpty = "まだスケジュールが設定されていません。"
+    scheduleEveryDay = "毎日"
+    scheduleNamePlaceholder = "このスケジュールの名前を入力してください"
+    scheduleTimeLabel = "時刻"
+    scheduleDaysLabel = "曜日"
+    scheduleDaysHint = "すべて未選択のままにすると毎日実行されます。"
+    scheduleModeLabel = "最適化モード"
+    scheduleSecondsLabel = "秒"
+    scheduleEnabledLabel = "スケジュールを有効にする"
+    scheduleSaveButton = "スケジュールを保存"
+    scheduleHistorySection = "履歴"
+    scheduleHistoryEmpty = "まだ実行されたスケジュールはありません。"
+    scheduleHistoryResult = { ok, err -> if (err > 0) "成功 $ok・エラー $err" else "成功 $ok" }
+    scheduleClearHistoryButton = "消去"
+    appearance = "外観"
+    darkMode = "ダークモード"
+    lightMode = "ライトモード"
+    aboutSection = "アプリについて"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "root 化なしで OtimizadorDroid が高度な最適化操作を実行できるようにします。"
+    appVersionLabel = "アプリバージョン"
+    manageInShizukuApp = "Shizuku アプリで管理"
+    shizukuBatteryButton = "Shizuku のバッテリー最適化を除外"
+    shizukuBatteryDesc = "ワイヤレスデバッグでは、端末が深いスリープに入ると Shizuku の接続が切れることがあります。Shizuku のバッテリー使用も除外しておくと接続を維持しやすくなります。"
+    languageMenuDesc = "アプリの言語を選択"
+    appearanceMenuDesc = "テーマ、色、視覚効果"
+    aboutMenuDesc = "最適化モード、Shizuku、バージョン情報"
+    backAction = "戻る"
+    liquidGlassToggle = "ガラス効果"
+    liquidGlassDesc = "アニメーション背景と半透明のガラス効果。オフにするとよりシンプルで軽い見た目になります。"
+    glassOpacityLabel = { pct -> "ガラスの透明度：$pct%" }
+    glassOpacityDesc = "ドラッグしてカードをより透明に（よりガラスらしく）、またはより不透明に（端末が軽くなる）調整します。"
+    addAppButton = "アプリを追加"
+    addAppDialogTitle = "アプリを探す"
+    addAppSearchPlaceholder = "名前で検索..."
+    addAppEmpty = "アプリが見つかりません。"
+    refreshAppsButton = "更新"
+    addAppConfirmButton = { n -> "リストに追加（$n）" }
+    completedStatus = "完了"
+    termsSection = "利用規約と責任について"
+    termsMenuDesc = "リスク、制限事項、およびユーザーの責任"
     termsBody = """OtimizadorDroid は Shizuku を通じて、Android システム上で実際の操作を実行します。これには、昇格されたシェル権限によるアプリの再コンパイル（pm compile）が含まれます。本アプリを使用することにより、以下の内容に同意したものとみなされます：
 
 • 完全最適化とエクストリーム最適化はどちらも時間がかかる場合があり、再コンパイル中にバッテリー/CPU を使用します - 特にエクストリーム最適化は例外なくすべてを再コンパイルするため、より時間がかかります。
 • Android はこれらの操作を安全に処理しますが、途中でプロセスを中断すると、アプリの最適化が一時的に不完全な状態になることがあります（永続的な損傷はありません）。
 • システムアプリを誤って除外しても、その動作には影響しません - 除外は再コンパイルを妨げるだけで、アンインストールや無効化を行うことは一切ありません。
 • 本アプリは Google、Android Open Source Project、Shizuku プロジェクトのいずれとも提携関係にありません。
-• 使用はすべてお客様ご自身の責任において行われるものとします。開発者は、本アプリの使用に起因する不安定性、一時的な速度低下、その他の副作用について責任を負いません。""",
-    termsAcceptButton = "OK、理解して同意します",
-    termsGateTitle = "開始する前に",
-    debugLogToggle = "デバッグログを記録",
-    debugLogDesc = "問題を再現する前にオンにし、再現後にオフにしてください。その後、下の「ログをエクスポート」を使ってすべてを .txt ファイルに保存します。",
-    debugLogSection = "デバッグログ",
-    debugLogMenuDesc = "問題を診断するためにオンにし、結果をエクスポートします",
-    debugLogRecordingIndicator = "ログを記録中",
-    notificationPermissionTitle = "通知",
-    notificationPermissionDesc = "OtimizadorDroid は画面がオフの状態でも、実際にバックグラウンドで最適化を実行します。進捗を確認できるように、通知を表示する権限が必要です。",
-    notificationPermissionContinue = "続ける",
-    batteryOptimizationButton = "バッテリー最適化",
-    batteryOptimizationDesc = "一部のスマートフォン（Xiaomi、Samsung など）は、通知が有効でも画面オフ時に最適化中のアプリを終了させることがあります。ここで除外設定を行うことで、処理が確実に完了します。",
-    batteryOptimizationActive = "有効",
-    batteryOptimizationInactive = "無効",
-    batteryOptimizationActivate = "有効にする",
-    keepScreenOnToggle = "最適化中に画面をオンのままにする",
-    keepScreenOnDesc = "画面は数秒後に暗くなり、オフになったように見えることがありますが、これは電池を節約するためだけのものです - 端末は実際にはロックされたり深いスリープに入ったりしていないため、最適化はそのまま正常に続きます。画面をロックすると最適化が正常に動作しない端末におすすめです。ほとんどの端末では必要ありません。",
-    keepScreenOnMenuDesc = "画面が消えている間に最適化が止まらないようにします",
-    screenDimDelayLabel = { s -> "$s 秒後に暗くする" },
-    screenDimDelayDesc = "その時間が経過すると、画面はすぐに真っ暗になります - ただし端末は実際にはロックされたりスリープしたりせず、起きたままです。",
-    screenDimOnlyWhileOptimizingWarning = "注意：この機能はアプリが実際に最適化を行っている間のみ動作します - それ以外の場合は画面をオンのままにしません。",
-    exportLogsButton = "デバッグログとエラーログをエクスポート",
-    openLogFolderButton = "ログフォルダを開く",
-    logsSavedMessage = { filename -> "ログを $filename に保存しました" },
-    logsSaveFailed = "ログを保存できませんでした。",
-    exportFolderDefault = "デフォルトでダウンロードフォルダに保存されます。",
-    changeDownloadFolderButton = "ダウンロードフォルダを変更",
-    exportFolderCustom = { name -> "保存先：$name" },
-    exportFolderReset = "デフォルトのダウンロードフォルダに戻す",
-    privacySection = "プライバシーポリシー",
-    privacyMenuDesc = "アプリがアクセス・保存する内容と、決して共有しない内容",
+• 使用はすべてお客様ご自身の責任において行われるものとします。開発者は、本アプリの使用に起因する不安定性、一時的な速度低下、その他の副作用について責任を負いません。"""
+    termsAcceptButton = "OK、理解して同意します"
+    termsGateTitle = "開始する前に"
+    debugLogToggle = "デバッグログを記録"
+    debugLogDesc = "問題を再現する前にオンにし、再現後にオフにしてください。その後、下の「ログをエクスポート」を使ってすべてを .txt ファイルに保存します。"
+    debugLogSection = "デバッグログ"
+    debugLogMenuDesc = "問題を診断するためにオンにし、結果をエクスポートします"
+    debugLogRecordingIndicator = "ログを記録中"
+    notificationPermissionTitle = "通知"
+    notificationPermissionDesc = "OtimizadorDroid は画面がオフの状態でも、実際にバックグラウンドで最適化を実行します。進捗を確認できるように、通知を表示する権限が必要です。"
+    notificationPermissionContinue = "続ける"
+    batteryOptimizationButton = "バッテリー最適化"
+    batteryOptimizationDesc = "一部のスマートフォン（Xiaomi、Samsung など）は、通知が有効でも画面オフ時に最適化中のアプリを終了させることがあります。ここで除外設定を行うことで、処理が確実に完了します。"
+    batteryOptimizationActive = "有効"
+    batteryOptimizationInactive = "無効"
+    batteryOptimizationActivate = "有効にする"
+    keepScreenOnToggle = "最適化中に画面をオンのままにする"
+    keepScreenOnDesc = "画面は数秒後に暗くなり、オフになったように見えることがありますが、これは電池を節約するためだけのものです - 端末は実際にはロックされたり深いスリープに入ったりしていないため、最適化はそのまま正常に続きます。画面をロックすると最適化が正常に動作しない端末におすすめです。ほとんどの端末では必要ありません。"
+    keepScreenOnMenuDesc = "画面が消えている間に最適化が止まらないようにします"
+    screenDimDelayLabel = { s -> "$s 秒後に暗くする" }
+    screenDimDelayDesc = "その時間が経過すると、画面はすぐに真っ暗になります - ただし端末は実際にはロックされたりスリープしたりせず、起きたままです。"
+    screenDimOnlyWhileOptimizingWarning = "注意：この機能はアプリが実際に最適化を行っている間のみ動作します - それ以外の場合は画面をオンのままにしません。"
+    exportLogsButton = "デバッグログとエラーログをエクスポート"
+    openLogFolderButton = "ログフォルダを開く"
+    logsSavedMessage = { filename -> "ログを $filename に保存しました" }
+    logsSaveFailed = "ログを保存できませんでした。"
+    exportFolderDefault = "デフォルトでダウンロードフォルダに保存されます。"
+    changeDownloadFolderButton = "ダウンロードフォルダを変更"
+    exportFolderCustom = { name -> "保存先：$name" }
+    exportFolderReset = "デフォルトのダウンロードフォルダに戻す"
+    privacySection = "プライバシーポリシー"
+    privacyMenuDesc = "アプリがアクセス・保存する内容と、決して共有しない内容"
     privacyBody = """OTIMIZADORDROID プライバシーポリシー
 
 1. アプリがアクセスするデータ
@@ -1867,15 +3548,15 @@ OtimizadorDroid は、お客様のデータを第三者、自社または第三�
 すべてのデータはお客様の端末内にのみ保存されるため、完全な管理権はお客様にあります：いつでも Android の設定からアプリのキャッシュ/データを消去し、ローカルに保存されたすべての内容を削除できます。アプリをアンインストールすると、すべてのデータも一緒に削除されます。
 
 8. 変更
-本アプリが将来新しいデータにアクセスするようになった場合、本ポリシーは更新されることがあります。最新版は常にアプリ内のこちらでご確認いただけます。""",
-    dataSafetySection = "データの安全性",
+本アプリが将来新しいデータにアクセスするようになった場合、本ポリシーは更新されることがあります。最新版は常にアプリ内のこちらでご確認いただけます。"""
+    dataSafetySection = "データの安全性"
     dataSafetyBody = """データ安全性の概要
 
 • データ収集：OtimizadorDroid は個人データ（氏名、メールアドレス、電話番号、位置情報、連絡先、写真など）を一切収集しません。
 
 • 端末上で処理されるデータ：インストール済みアプリの一覧と最適化状態 - ローカルでのみ処理・保存され、端末の外部に送信されることはありません。
 
-• インターネット接続：本アプリはインターネット権限を要求せず、いかなるサーバーにも接続できません。
+• インターネット接続：GitHub（github.com）でアプリの更新を確認・ダウンロードする目的のみに使用します。お客様のデータは送信されません。
 
 • 第三者との共有：一切なし。広告、分析、トラッキング SDK はありません。
 
@@ -1885,8 +3566,8 @@ OtimizadorDroid は、お客様のデータを第三者、自社または第三�
 
 • 技術ログ（デバッグ/エラー）：手動でオンにした場合にのみ存在します。オンの間は、アプリ内で行った操作（リストや制限付きアプリへのアプリの追加/削除など）と、お使いの端末自体の情報（メーカー、機種、Android バージョン）も記録されます。これは、その端末特有の問題を診断するためだけに使用されます。ローカルに保存され、ユーザー本人がエクスポートして共有した場合にのみ端末の外に出ます。
 
-この概要はアプリのコードの実際の挙動を正確に反映しており、Google Play Console の「データの安全性」セクションを入力する際の参考資料としてご利用いただけます。""",
-    shizukuInfoSection = "Shizuku について",
+この概要はアプリのコードの実際の挙動を正確に反映しており、Google Play Console の「データの安全性」セクションを入力する際の参考資料としてご利用いただけます。"""
+    shizukuInfoSection = "Shizuku について"
     shizukuInfoBody = """Shizuku とは
 
 Shizuku は、通常であれば root 権限が必要な Android システム操作 - アプリの再コンパイル（`pm compile` コマンド）など - を、一般のアプリが ADB 経由でパソコンに接続した際と同じレベルのアクセス権限で実行できるようにする、サードパーティのオープンソースプロジェクトです。
@@ -1901,192 +3582,432 @@ OtimizadorDroid は、Shizuku プロジェクトまたはその開発者と提�
 この接続はお客様の端末上で完結し、インターネットは関与しません。OtimizadorDroid が受け取るのは、そのコマンドのテキスト出力結果（成功またはエラーなど）のみです。
 
 責任について
-Shizuku には独自のコード、プライバシーポリシー、利用規約があります - その内部的な動作の詳細については、Shizuku プロジェクトを直接ご確認いただくことをお勧めします。OtimizadorDroid は、上記で説明したように、Shizuku の公開 API をどのように使用するかについてのみ責任を負います。""",
-)
+Shizuku には独自のコード、プライバシーポリシー、利用規約があります - その内部的な動作の詳細については、Shizuku プロジェクトを直接ご確認いただくことをお勧めします。OtimizadorDroid は、上記で説明したように、Shizuku の公開 API をどのように使用するかについてのみ責任を負います。"""
 
-val KoreanStrings = Strings(
-    navHome = "홈",
-    navOptimize = "최적화",
-    navSchedule = "예약",
-    navSettings = "설정",
-    topBarTitle = "Droid Optimizer",
+    navPerformance = "パフォーマンス"
+    navDebloat = "削除"
 
-    systemStatus = "시스템 상태",
-    readyToOptimize = "최적화 준비 완료",
-    waitingShizukuPermission = "Shizuku 권한 대기 중",
-    shizukuNotFound = "Shizuku를 찾을 수 없음",
-    shizukuDisabled = "Shizuku 비활성화됨",
-    shizukuConnecting = "Shizuku에 연결 중...",
-    appsDetected = { count -> "앱 $count 개 감지됨" },
-    grantShizukuAccess = "Shizuku를 통해 접근 권한 부여",
-    modeSpeedNormalTitle = "빠른 최적화",
-    modeSpeedNormalDesc = "사용 패턴 기반 최적화, 빠른 설정과 균형 잡힌 성능.",
-    aboutSpeedNormalDesc = "ART의 기본 speed-profile 모드를 사용합니다: 앱의 실제 사용 프로필에 따라 사용 중 식별된 \"핫\" 코드 경로만 컴파일합니다. 생성 속도가 더 빠릅니다 - 이는 Android가 백그라운드에서 원래 자동으로 수행하는 작업입니다.",
-    modeSpeedCompleteTitle = "전체 최적화",
-    modeSpeedCompleteDesc = "최대 최적화, 컴파일 시간은 더 길지만 실행 성능이 더 좋습니다.",
-    aboutSpeedCompleteDesc = "speed 모드를 사용합니다: 완전하고 적극적인 AOT 컴파일로 앱 전체를 한 번에 다시 컴파일합니다(사용 프로필에 의존하지 않음). 시간은 더 걸리지만, 이후에는 인터프리터/JIT 실행이 전혀 남지 않으므로 성능이 극대화됩니다.",
-    modeExtremeTitle = "익스트림 최적화",
-    modeExtremeDesc = "Android가 뽑아낼 수 있는 최대 성능 - 예외 없이 모든 것을 컴파일합니다.",
-    aboutExtremeDesc = "everything 모드를 사용합니다: ART에서 가장 공격적인 컴파일 필터로, speed 모드 자체가 일반적으로 건너뛰는 메서드(예: 매우 큰 메서드)를 포함해 문자 그대로 모든 메서드를 강제로 AOT 컴파일합니다. 완전 모드보다 시간이 더 걸리지만, 가능한 마지막 성능까지 짜냅니다.",
-    optimizeNow = "지금 최적화",
+    performanceTitle = "パフォーマンスモード"
+    performanceSystemSection = "システム調整"
+    performanceRendererTitle = "レンダリングエンジン"
+    performanceRendererDesc = "アプリの画面を描画するグラフィックバックエンド（HWUI）を選択します。自動では Android が判断します。どちらかを強制すると、端末によって滑らかさやバッテリー消費が変わることがあります。"
+    performanceRendererAuto = "自動"
+    performanceRendererOpenGl = "OpenGL（互換性）"
+    performanceRendererVulkan = "Vulkan（パフォーマンス）"
+    performanceRefreshRateTitle = "リフレッシュレート"
+    performanceRefreshRateDesc = "画面の Hz 上限を設定します。バッテリー優先は 60Hz に固定し、最高の滑らかさは端末が対応する上限まで引き上げます。"
+    performanceRefreshAuto = "自動"
+    performanceRefreshBattery = "バッテリー優先"
+    performanceRefreshSmooth = "最高の滑らかさ"
+    performancePerAppSection = "アプリごとの調整"
+    performanceAngleTitle = "グラフィックドライバー"
+    performanceAngleDesc = "選択したアプリに、端末標準のドライバーの代わりに ANGLE グラフィックドライバーを強制的に使わせます - 特定のゲームのカクつきや表示不具合の改善に役立つことがあります。"
+    performancePriorityTitle = "バックグラウンド優先度"
+    performancePriorityDesc = "選択したアプリをシステムの休止状態（Doze/App Standby）から除外し、バックグラウンドでも素早く応答し続けられるようにします。"
+    performanceSearchApps = "アプリを検索..."
+    performanceNoApps = "アプリが見つかりません。"
+    performanceShizukuRequiredNote = "これらの調整には Shizuku の接続が必要です - ホーム画面でアクセスを許可してから適用してください。"
+    performanceHubHwuiDesc = "レンダラー、キャッシュ、ハードウェアオーバーレイ。"
+    performanceHubGraphicsApi = "グラフィック API を上書き"
+    performanceHubGraphicsApiDesc = "各アプリに ANGLE またはネイティブのグラフィックドライバーを強制的に使用させます。"
+    performanceHubRefreshRateDesc = "システムの最小・最大リフレッシュレートと、アプリごとの個別レート。"
+    performanceHubThreads = "アプリごとのスレッド"
+    performanceHubThreadsDesc = "各アプリのバックグラウンドのスケジューリング優先度。"
+    hwuiResetTitle = "HWUI 調整をリセット"
+    hwuiResetDesc = "レンダラーをシステムの既定値に戻します。"
+    hwuiResetButton = "リセット"
+    hwuiRestartUiTitle = "System UI を再起動"
+    hwuiRestartUiDesc = "System UI を再起動して、レンダラーの変更をそちらにも反映させます。"
+    hwuiRestartUiButton = "再起動"
+    graphicsApiTitle = "グラフィック API を上書き"
+    graphicsApiDesc = "アプリに ANGLE（Vulkan への変換）またはネイティブの GLES/Vulkan ドライバーの使用を強制します。"
+    graphicsApiDefault = "既定"
+    graphicsApiNative = "ネイティブ"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "アプリごとのリフレッシュレート"
+    refreshRatePerAppDesc = "アプリごとにレートを選択します - 起動時に適用され、終了時に元に戻ります。"
+    refreshRateSystemDefault = "システムのレート"
+    refreshRateMinLabel = "最小レート"
+    refreshRateMaxLabel = "最大レート"
+    hwuiApplyingTitle = "レンダリングエンジンを適用中..."
+    hwuiApplyingDesc = "しばらくお待ちください。切り替え中に画面がちらつくことがあります。"
+    debloatFilterTags = "Tags"
+    debloatFilterSystemApps = "System apps"
+    debloatTagsSearch = "Search tag..."
+    debloatTagsInfoTitle = "About tags"
+    debloatTagsInfoIntro = "Every app has a colored tag showing how safe it is to remove. The warmer the color, the higher the risk."
+    debloatLegendSystem = "Android icon: the app is a system app, meaning it came preinstalled on the device."
+    debloatSystemAppLabel = "System app"
+    debloatUserAppLabel = "Installed by you"
+    debloatSelectWarnTitle = "Heads up before selecting"
+    debloatSelectWarnBody = { app -> "You are selecting \"$app\" to be removed from the device. It only leaves your user profile and can be restored later in the Changed tab, but make sure you do not need it. See its tag below:" }
+    debloatSelectWarnConfirm = "Got it, select"
+    debloatChangedInfo = "Apps you removed are listed here. Tap Restore to bring an app back to the device."
+    debloatColorGreen = "Green"
+    debloatColorBlue = "Blue"
+    debloatColorOrange = "Orange"
+    debloatColorRed = "Red"
+    debloatColorGray = "Gray"
+    permGateTitle = "App permissions"
+    permGateDesc = "Enable the permissions below so OtimizadorDroid can work fully. You can enable them one by one or, with Shizuku authorized, all at once."
+    permSectionTitle = "Permissions"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Required to optimize, uninstall system apps and tune performance, without root."
+    permNotificationsTitle = "Notifications"
+    permNotificationsDesc = "Shows optimization progress while the app is in the background."
+    permBatteryTitle = "No battery restriction"
+    permBatteryDesc = "Stops the system from interrupting optimization with the screen off."
+    permExactAlarmTitle = "Alarms and reminders"
+    permExactAlarmDesc = "Lets scheduled optimizations start at the exact time."
+    permGranted = "Enabled"
+    permEnable = "Enable"
+    permViaShizukuTitle = "Enable everything at once"
+    permViaShizukuDesc = "Shizuku grants notifications, battery and exact alarms in one go, without opening several screens."
+    permViaShizukuNeedsShizuku = "To use this option, first authorize Shizuku in the first row of the list."
+    permEnableAllViaShizuku = "Enable all via Shizuku"
+    permGranting = "Enabling permissions..."
+    permContinue = "Continue"
+    permContinueNote = "You can continue now and enable anything missing later."
+    termsScrollHint = "Scroll to the end of the text to be able to accept."
+    debloatSelectAll = "Select all"
+    debloatSelectAllWarnBody = { n -> "You are about to select ${n} apps with this tag at once. They will be removed from your user profile and can be restored later in the Changed tab. Review the list before removing." }
+    debloatResultTitle = "Removal result"
+    debloatResultRemoved = { n -> "${n} app(s) removed successfully. They are in the Changed tab, where you can restore them." }
+    debloatResultFailedHeader = "Could not remove:"
+    debloatEssentialLabel = "System essential"
+    debloatEssentialNote = "Essential for the device to work. Removing it can freeze the phone, so we ask for an extra confirmation."
+    debloatUserAppRemoveNote = "You installed this app yourself: removal is permanent and it cannot be restored from the Changed tab."
+    threadsTitle = "アプリごとのスレッド"
+    threadsDesc = "Android の App Standby を使った、各アプリのバックグラウンドのスケジューリング優先度。"
+    threadsRootNote = "CPU コア（big.LITTLE）の固定には root 権限が必要で、ここでは利用できません - 以下の優先度のみが適用されます。"
+    threadsPriorityHigh = "高"
+    threadsPriorityNormal = "通常"
+    threadsPriorityLow = "低"
+    aboutPerformanceDesc = "高度なシステム調整（レンダリングエンジン、リフレッシュレート、アプリごとのグラフィックドライバーとバックグラウンド優先度）をまとめた機能です - すべて Shizuku 経由で、root は不要です。"
 
-    globalStatus = "전체 상태",
-    percentCompleted = { pct -> "$pct% 완료" },
-    processing = "처리 중",
-    paused = "일시 중지됨",
-    stopped = "중지됨",
-    optimizingCount = { done, total -> "$total 개 중 $done 개 앱 최적화 중..." },
-    newOptimization = "새 최적화",
-    pauseOptimization = "최적화 일시 중지",
-    startOptimization = "최적화 시작",
-    statusOptimized = { mode -> "최적화됨 ($mode)" },
-    statusSkipped = "건너뜀 (이미 최적화됨)",
-    statusError = "컴파일 오류",
-    statusOptimizing = "컴파일 중...",
-    statusWaiting = "대기열에 있음...",
-    statusPending = "대기 중...",
-    appDetailPackage = "패키지",
-    appDetailMode = "사용된 모드",
-    appDetailTimestamp = "최적화 시각",
-    appDetailLog = "명령 출력 (pm compile)",
-    appDetailNoLog = "아직 최적화되지 않음 - 표시할 명령 출력이 없습니다.",
-    appDetailClose = "닫기",
-    selectedCount = { n -> "$n 개 선택됨" },
-    cancelSelection = "취소",
-    optimizeSelected = { n -> "선택 항목 최적화 ($n)" },
-    addToExceptions = "예외 목록에 추가",
-    removeFromExceptions = "예외 목록에서 제거",
-    excludedLabel = "최적화되지 않습니다",
-    exceptionListButton = { n -> "예외 ($n)" },
-    exceptionListTitle = "예외 목록",
-    exceptionListEmpty = "예외 목록에 앱이 없습니다.",
-    removeAction = "제거",
-    addSelectionToExceptions = "선택 항목을 예외에 추가",
-    removeSelectedExceptions = "선택 항목 제거",
-    exceptionSelectedCount = { n -> "$n 개 선택됨" },
-    removeSelectionFromList = "목록에서 제거",
-    restrictedAppsButton = "제한된 앱",
-    restrictedAppsCount = { n -> "제한된 앱 ($n)" },
-    systemAppsButton = "시스템 앱",
-    searchAppsButton = "검색",
-    selectAllButton = "모두 선택",
-    deselectAllButton = "모두 선택 해제",
+    debloatTitle = "システムアプリをアンインストール"
+    debloatSearchApps = "システムアプリを検索..."
+    debloatSectionRemoved = "削除済み（バックアップ）"
+    debloatRemovedEmpty = "まだ削除されたアプリはありません。"
+    debloatRemoveButton = "削除"
+    debloatRestoreButton = "復元"
+    debloatCategoryRecommended = "推奨"
+    debloatCategoryAdvanced = "上級"
+    debloatCategoryExpert = "エキスパート"
+    debloatCategoryRisky = "リスクあり"
+    debloatCategoryUnknown = "未分類"
+    debloatCategoryDescRecommended = "既知のプリインストール不要アプリ - ほとんどの人にとって削除しても安全です。"
+    debloatCategoryDescAdvanced = "実際の機能を失いますが、別のアプリで代替できます。"
+    debloatCategoryDescExpert = "このアプリの役割を正確に理解している場合のみ削除してください。"
+    debloatCategoryDescRisky = "端末の中核機能を壊す可能性があります - 自己責任で削除してください。"
+    debloatCategoryDescUnknown = "まだ分類リストに含まれていません - エキスパートと同じ慎重さで扱ってください。"
+    debloatConfirmRemoveTitle = "アプリを削除しますか？"
+    debloatConfirmRemoveMessage = { app -> "「$app」を削除しますか？削除済み（バックアップ）に保存され、いつでも復元できます。" }
+    debloatConfirmRestoreMessage = { app -> "「$app」を端末に復元しますか？" }
+    debloatRiskyWarningTitle = "警告：リスクのあるアプリ"
+    debloatRiskyWarningBody = "「リスクあり」と表示されたアプリは Android の中核機能の一部です。削除するとシステムや画面がフリーズしたり、端末が正常に起動しなくなる可能性もあります。何をしているか正確に理解している場合のみ続行してください。"
+    debloatRiskyWarningCheckbox = "リスクを理解し、自己責任で行います"
+    debloatConfirmButton = "確認"
+    debloatCancelButton = "キャンセル"
+    debloatStatusRemoved = "削除済み"
+    debloatFilterRisk = "リスク"
+    debloatFilterStatus = "ステータス"
+    debloatFilterAll = "すべて"
+    debloatFilterHideProtected = "保護対象を非表示"
+    debloatFilterChanged = "変更済み"
+    whatsNewTitle = "What's new"
+    whatsNewButton = "What's new"
+    whatsNewClose = "Got it"
+    whatsNewBody = "## Performance Mode\n• Graphics Rendering: pick Automatic, OpenGL or Vulkan and test it with a button that reads the real renderer.\n• Graphics API Mode per app, with an “applying” screen when you change it.\n• Clean Memory: closes, force-stops and removes from Recents the apps open in the background.\n• Clean Cache: clears the cache of all apps at once and shows the space freed.\n• Refresh Rate with minimum and maximum, global or per app, and a live reading of the current screen rate.\n• Density (DPI) for the whole phone or per app, with a 10-second revert countdown.\n• Emergency mode: after a reboot, rendering and graphics API go back to normal.\n• Quick Settings tiles: long-press Graphics Rendering or Clean Memory to add them.\n\n## Uninstall System Apps\n• Large catalog (Canta, UAD-ng and App Manager) with Recommended, Advanced, Careful, Risky and Uncatalogued tags.\n• System apps are hidden by default and ask for a risk confirmation to show.\n• Restore backup of removed apps.\n• Also works on Android 17.\n\n## Shizuku\n• Dog mode: re-enables Shizuku by itself so it does not drop (on by default).\n• Much faster reconnection when Shizuku drops.\n\n## Updates\n• Update menu in Settings, with auto-update and silent install through Shizuku.\n• Notification and home-page banner when a new version is out."
+    cleanCacheTitle = "Clean Cache"
+    cleanCacheHubDesc = "Clears the cache of all apps at once"
+    cleanCacheDesc = "Clears the temporary files (cache) of all apps at once and frees up space. Your data, accounts and settings are kept, but some apps may open a bit slower the first time."
+    cleanCacheButton = "Clean cache of all apps"
+    cleanCacheWorking = "Cleaning cache..."
+    cleanCacheDone = "Done! Space freed: {v}"
+    cleanCacheNone = "Done. The system did not report freed space (cache was already clean)."
+    emergencyOffWarnTitle = "⚠ Not recommended!"
+    emergencyOffWarnDesc = "Emergency mode is your safety net: if a rendering or graphics API setting leaves the phone frozen, glitchy or with a black screen, just restart and everything goes back to normal. Without it, the setting STAYS after a reboot and you may get stuck with a problem. Turning it off is at your own risk."
+    emergencyOffContinue = "Continue"
+    emergencyOffKeep = "Keep enabled"
+    emergencyOffSureTitle = "Are you really sure?"
+    emergencyOffSureDesc = "If anything goes wrong, it is on you to fix it. Do not say we did not warn you! 😅"
+    emergencyOffConfirm = "Yes, turn off"
+    cleanMemTitle = "Clean Memory"
+    cleanMemHubDesc = "Closes apps open in the background"
+    cleanMemDesc = "Shows the apps you installed that are open in the background. Cleaning closes them all and force-stops them. System apps are not touched."
+    cleanMemButton = "Clean all"
+    cleanMemWorking = "Cleaning..."
+    cleanMemRefresh = "Refresh"
+    cleanMemEmpty = "None of your apps are open in the background right now."
+    cleanMemCount = "{n} apps in the background"
+    cleanMemDone = "{n} apps closed"
+    tileAddTitle = "Add to Quick Settings"
+    tileAddDesc = "Add the \"{name}\" shortcut to the quick settings panel?"
+    tileAddAction = "Add"
+    tileAddManual = "On your Android, open the quick settings panel, tap the pencil (edit) and drag the \"{name}\" tile into the panel."
+    tileAddedMsg = "Shortcut added!"
+    tileCancel = "Cancel"
+    refreshRateNowLabel = "Current screen rate: {v} Hz"
+    dpiReading = "Reading current density..."
+    emergencyResetTitle = "Emergency mode"
+    emergencyResetDesc = "When you restart or power-cycle the phone, this setting goes back to normal by itself, so you never get stuck on a bad setting."
+    updateMenuTitle = "Update"
+    updateMenuDesc = "Check for and install new app versions."
+    updateInstalledLabel = "Installed version"
+    updateCheckButton = "Check for updates"
+    updateChecking = "Checking..."
+    updateUpToDate = "You are on the latest version."
+    updateAvailableMsg = "New version {v} available."
+    updateNowButton = "Update now"
+    updateDownloading = "Downloading update..."
+    updateInstalling = "Installing..."
+    updateAwaiting = "Confirm the installation in the Android window."
+    updateContinue = "Continue installation"
+    updateAutoTitle = "Update automatically"
+    updateAutoDesc = "When the app opens, it looks for a new version on GitHub and installs it. With Shizuku active the install is silent; otherwise Android asks for confirmation."
+    updateNotesLabel = "What is new"
+    updateAllowInstall = "Allow installing apps from this source"
+    updateOpenPage = "Open releases page"
+    updateErrNetwork = "No internet connection."
+    updateErrRate = "Too many GitHub requests. Try again later."
+    updateErrNoRelease = "No release published yet."
+    updateErrInvalid = "Invalid GitHub response."
+    updateErrStorage = "Not enough space to install."
+    updateErrSignature = "Android refused the APK (different signature or version)."
+    updateErrBlocked = "The installation was blocked by the system."
+    updateErrNoApk = "This release has no APK attached."
+    updateErrOther = "Could not install."
+    graphicsApplyingTitle = "Applying graphics mode"
+    graphicsApplyingDesc = "Please wait a moment..."
+    refreshRateLockLabel = "Lock at"
+    refreshRateSupportedNote = "Rates your device supports: {v}"
+    dpiTitle = "Density (DPI)"
+    dpiHubDesc = "Interface size for the whole phone or per app."
+    dpiDesc = "Changes pixel density: lower values make everything smaller (more fits on screen) and higher values make everything bigger."
+    dpiGlobalSection = "Whole phone"
+    dpiCurrent = "Current: {v} dpi (device default: {d})"
+    dpiDefaultChip = "Default"
+    dpiCustomLabel = "Custom"
+    dpiApply = "Apply"
+    dpiPerAppSection = "Per app"
+    dpiPerAppDesc = "Tap an app to set a DPI just for it. It applies while the app is open and goes back to normal when you leave."
+    dpiWarn = "Per app, the density switches when the app opens and closes, and the screen may flicker."
+    dpiConfirmTitle = "Keep this density?"
+    dpiConfirmDesc = "If you do not confirm, it goes back to the previous value in {s}s."
+    dpiKeep = "Keep"
+    dpiRevert = "Revert"
+    debloatSystemWarnTitle = "Danger: system apps"
+    debloatSystemWarnBody = "Removing system apps can break phone features such as calls, internet, camera or even booting. Only do it if you know what you are removing. You can restore from Restore backup, but at your own risk. Do you really want to show system apps?"
+    debloatSystemWarnConfirm = "Yes, at my own risk"
+    debloatSystemWarnCancel = "Cancel"
+    debloatSystemEmptyHint = "No apps installed by you here. Turn on \"System apps\" to see system apps."
+    hwuiTestTitle = "Test current renderer"
+    hwuiTestDesc = "Reads the real value from the system so you can confirm Vulkan or OpenGL."
+    hwuiTestButton = "Test"
+    hwuiTestVulkan = "Vulkan active (skiavk)."
+    hwuiTestOpenGl = "OpenGL active (skiagl)."
+    hwuiTestAuto = "No value set: Android uses the device default (Auto)."
+    hwuiTestError = "Could not read it. Connect Shizuku and try again."
+    hwuiTestNote = "Apps that are already open only use the new renderer after restarting."
+    shizukuDogTitle = "Watchdog mode"
+    shizukuDogDesc = "Watches and reconnects Shizuku automatically so the connection does not drop. Uses a persistent notification."
+    debloatProtectedLabel = "保護対象"
+    debloatProtectedNote = "端末の動作に不可欠 - 削除できないようロックされています。"
+    debloatSelectedCount = { n: Int -> "$n 件選択中" }
+    debloatBulkRemoveButton = "選択項目を削除"
+    debloatProcessing = "処理中..."
+    debloatErrorGeneric = "操作を完了できませんでした。Shizuku を確認してもう一度お試しください。"
+    aboutDebloatDesc = "リスク別に分類したシステムアプリ（プリインストール不要アプリ）を削除し、削除したアプリは常にバックアップとして保持していつでも復元できます。"
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "설정",
-    settingsSubtitle = "시스템 환경설정 및 연동 옵션을 조정합니다.",
-    systemIntegration = "시스템 연동",
-    shizukuStatus = "Shizuku 상태",
-    shizukuStatusDesc = "보호된 시스템 API에 대한 접근.",
-    shizukuActive = "활성",
-    shizukuInactive = "비활성",
-    shizukuAuthorize = "권한 부여",
-    shizukuInstall = "설치",
-    includeSystemApps = "시스템 앱 포함",
-    languageSection = "언어",
-    langPortuguese = "포르투갈어 (브라질)",
-    langEnglish = "영어",
-    langSpanish = "스페인어",
-    langRomanian = "루마니아어",
-    langFrench = "프랑스어",
-    langChinese = "중국어",
-    langJapanese = "일본어",
-    langKorean = "한국어",
-    langHindi = "힌디어",
-    langPortugal = "포르투갈어 (포르투갈)",
-    scheduleTitle = "예약",
-    scheduleSubtitle = "원하는 앱으로 그룹을 만들고, 원하는 시간을 설정하면 자동으로 최적화됩니다.",
-    scheduleWarningTitle = "주의: 무선 디버깅",
-    scheduleWarningDesc = "무선 디버깅으로 Shizuku를 활성화한 경우, 휴대폰이 深 절전 모드에 들어가면 예약이 지연될 수 있습니다(Shizuku 연결이 끊길 수 있음). 앱이 15분마다 자동으로 다시 시도합니다. 루트 또는 USB 케이블을 사용하면 이 문제가 발생하지 않습니다.",
-    scheduleExactAlarmWarningTitle = "정확한 알람 권한이 필요합니다",
-    scheduleExactAlarmWarningDesc = "예약이 정확한 분에 실행되도록 하려면(약 15분마다 확인하는 것이 아니라), Android 12부터는 추가 권한이 필요합니다.",
-    scheduleExactAlarmWarningButton = "권한 부여",
-    scheduleGroupsSection = "그룹",
-    scheduleCreateGroupButton = "그룹 만들기",
-    scheduleGroupsEmpty = "아직 그룹이 없습니다. 원하는 이름으로 그룹을 만들어 시작하세요.",
-    scheduleGroupNamePlaceholder = "그룹 이름을 입력하세요",
-    scheduleAppsCount = { n -> "앱 ${n}개" },
-    scheduleListSection = "예약 목록",
-    scheduleCreateButton = "예약 만들기",
-    scheduleNeedsGroupFirst = "시간을 예약하려면 먼저 그룹을 만드세요.",
-    scheduleListEmpty = "아직 설정된 예약이 없습니다.",
-    scheduleEveryDay = "매일",
-    scheduleNamePlaceholder = "이 예약의 이름을 입력하세요",
-    scheduleTimeLabel = "시간",
-    scheduleDaysLabel = "요일",
-    scheduleDaysHint = "모두 선택 해제하면 매일 실행됩니다.",
-    scheduleModeLabel = "최적화 모드",
-    scheduleSecondsLabel = "초",
-    scheduleEnabledLabel = "예약 활성화",
-    scheduleSaveButton = "예약 저장",
-    scheduleHistorySection = "기록",
-    scheduleHistoryEmpty = "아직 실행된 예약이 없습니다.",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "성공 ${ok}개, 오류 ${err}개" else "성공 ${ok}개" },
-    scheduleClearHistoryButton = "지우기",
-    appearance = "화면",
-    darkMode = "다크 모드",
-    lightMode = "라이트 모드",
-    aboutSection = "정보",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "루트 권한 없이도 OtimizadorDroid가 고급 최적화 작업을 실행할 수 있게 해줍니다.",
-    appVersionLabel = "앱 버전",
-    manageInShizukuApp = "Shizuku 앱에서 관리",
-    shizukuBatteryButton = "Shizuku 배터리 최적화 예외 설정",
-    shizukuBatteryDesc = "무선 디버깅 사용 시, 휴대폰이 深 절전 모드에 들어가면 Shizuku 연결이 끊길 수 있습니다. Shizuku도 배터리 최적화에서 제외하면 연결 유지에 도움이 됩니다.",
-    languageMenuDesc = "앱 언어 선택",
-    appearanceMenuDesc = "테마, 색상 및 시각 효과",
-    aboutMenuDesc = "최적화 모드, Shizuku 및 버전",
-    backAction = "뒤로",
-    liquidGlassToggle = "유리 효과",
-    liquidGlassDesc = "애니메이션 배경과 반투명 유리 효과. 더 간단하고 가벼운 화면을 원하면 끄세요.",
-    glassOpacityLabel = { pct -> "유리 투명도: $pct%" },
-    glassOpacityDesc = "카드를 더 투명하게(더 유리처럼) 또는 더 불투명하게(휴대폰에 더 가볍게) 만들려면 드래그하세요.",
-    addAppButton = "앱 추가",
-    addAppDialogTitle = "앱 찾기",
-    addAppSearchPlaceholder = "이름으로 검색...",
-    addAppEmpty = "앱을 찾을 수 없습니다.",
-    refreshAppsButton = "새로고침",
-    addAppConfirmButton = { n -> "목록에 추가 ($n)" },
-    completedStatus = "완료됨",
-    termsSection = "이용약관 및 책임",
-    termsMenuDesc = "위험, 제한 사항 및 사용자 책임",
+パフォーマンスモードとシステムアプリのアンインストール
+これら2つの機能は、上記と同じ Shizuku のアクセス権限を使って Android のシステム設定を変更したり、プリインストールアプリを削除したりします。システムアプリの削除は元に戻せます（「削除済み」に保存され、復元可能です）が、一部のパフォーマンス調整や「リスクあり」のアプリの削除は、不用意に使うと端末の安定性に影響する可能性があります。自己責任でご利用ください。"""
+}
+
+val KoreanStrings = Strings().apply {
+    navHome = "홈"
+    navOptimize = "최적화"
+    navSchedule = "예약"
+    navSettings = "설정"
+    topBarTitle = "Droid Optimizer"
+
+    systemStatus = "시스템 상태"
+    readyToOptimize = "최적화 준비 완료"
+    waitingShizukuPermission = "Shizuku 권한 대기 중"
+    shizukuNotFound = "Shizuku를 찾을 수 없음"
+    shizukuDisabled = "Shizuku 비활성화됨"
+    shizukuConnecting = "Shizuku에 연결 중..."
+    appsDetected = { count -> "앱 $count 개 감지됨" }
+    grantShizukuAccess = "Shizuku를 통해 접근 권한 부여"
+    modeSpeedNormalTitle = "빠른 최적화"
+    modeSpeedNormalDesc = "사용 패턴 기반 최적화, 빠른 설정과 균형 잡힌 성능."
+    aboutSpeedNormalDesc = "ART의 기본 speed-profile 모드를 사용합니다: 앱의 실제 사용 프로필에 따라 사용 중 식별된 \"핫\" 코드 경로만 컴파일합니다. 생성 속도가 더 빠릅니다 - 이는 Android가 백그라운드에서 원래 자동으로 수행하는 작업입니다."
+    modeSpeedCompleteTitle = "전체 최적화"
+    modeSpeedCompleteDesc = "최대 최적화, 컴파일 시간은 더 길지만 실행 성능이 더 좋습니다."
+    aboutSpeedCompleteDesc = "speed 모드를 사용합니다: 완전하고 적극적인 AOT 컴파일로 앱 전체를 한 번에 다시 컴파일합니다(사용 프로필에 의존하지 않음). 시간은 더 걸리지만, 이후에는 인터프리터/JIT 실행이 전혀 남지 않으므로 성능이 극대화됩니다."
+    modeExtremeTitle = "익스트림 최적화"
+    modeExtremeDesc = "Android가 뽑아낼 수 있는 최대 성능 - 예외 없이 모든 것을 컴파일합니다."
+    aboutExtremeDesc = "everything 모드를 사용합니다: ART에서 가장 공격적인 컴파일 필터로, speed 모드 자체가 일반적으로 건너뛰는 메서드(예: 매우 큰 메서드)를 포함해 문자 그대로 모든 메서드를 강제로 AOT 컴파일합니다. 완전 모드보다 시간이 더 걸리지만, 가능한 마지막 성능까지 짜냅니다."
+    optimizeNow = "지금 최적화"
+
+    globalStatus = "전체 상태"
+    percentCompleted = { pct -> "$pct% 완료" }
+    processing = "처리 중"
+    paused = "일시 중지됨"
+    stopped = "중지됨"
+    optimizingCount = { done, total -> "$total 개 중 $done 개 앱 최적화 중..." }
+    newOptimization = "새 최적화"
+    pauseOptimization = "최적화 일시 중지"
+    startOptimization = "최적화 시작"
+    statusOptimized = { mode -> "최적화됨 ($mode)" }
+    statusSkipped = "건너뜀 (이미 최적화됨)"
+    statusError = "컴파일 오류"
+    statusOptimizing = "컴파일 중..."
+    statusWaiting = "대기열에 있음..."
+    statusPending = "대기 중..."
+    appDetailPackage = "패키지"
+    appDetailMode = "사용된 모드"
+    appDetailTimestamp = "최적화 시각"
+    appDetailLog = "명령 출력 (pm compile)"
+    appDetailNoLog = "아직 최적화되지 않음 - 표시할 명령 출력이 없습니다."
+    appDetailClose = "닫기"
+    selectedCount = { n -> "$n 개 선택됨" }
+    cancelSelection = "취소"
+    optimizeSelected = { n -> "선택 항목 최적화 ($n)" }
+    addToExceptions = "예외 목록에 추가"
+    removeFromExceptions = "예외 목록에서 제거"
+    excludedLabel = "최적화되지 않습니다"
+    exceptionListButton = { n -> "예외 ($n)" }
+    exceptionListTitle = "예외 목록"
+    exceptionListEmpty = "예외 목록에 앱이 없습니다."
+    removeAction = "제거"
+    addSelectionToExceptions = "선택 항목을 예외에 추가"
+    removeSelectedExceptions = "선택 항목 제거"
+    exceptionSelectedCount = { n -> "$n 개 선택됨" }
+    removeSelectionFromList = "목록에서 제거"
+    restrictedAppsButton = "제한된 앱"
+    restrictedAppsCount = { n -> "제한된 앱 ($n)" }
+    systemAppsButton = "시스템 앱"
+    searchAppsButton = "검색"
+    selectAllButton = "모두 선택"
+    deselectAllButton = "모두 선택 해제"
+
+    settingsTitle = "설정"
+    settingsSubtitle = "시스템 환경설정 및 연동 옵션을 조정합니다."
+    systemIntegration = "시스템 연동"
+    shizukuStatus = "Shizuku 상태"
+    shizukuStatusDesc = "보호된 시스템 API에 대한 접근."
+    shizukuActive = "활성"
+    shizukuInactive = "비활성"
+    shizukuAuthorize = "권한 부여"
+    shizukuInstall = "설치"
+    includeSystemApps = "시스템 앱 포함"
+    languageSection = "언어"
+    langPortuguese = "포르투갈어 (브라질)"
+    langEnglish = "영어"
+    langSpanish = "스페인어"
+    langRomanian = "루마니아어"
+    langFrench = "프랑스어"
+    langChinese = "중국어"
+    langJapanese = "일본어"
+    langKorean = "한국어"
+    langHindi = "힌디어"
+    langPortugal = "포르투갈어 (포르투갈)"
+    scheduleTitle = "예약"
+    scheduleSubtitle = "원하는 앱으로 그룹을 만들고, 원하는 시간을 설정하면 자동으로 최적화됩니다."
+    scheduleWarningTitle = "주의: 무선 디버깅"
+    scheduleWarningDesc = "무선 디버깅으로 Shizuku를 활성화한 경우, 휴대폰이 深 절전 모드에 들어가면 예약이 지연될 수 있습니다(Shizuku 연결이 끊길 수 있음). 앱이 15분마다 자동으로 다시 시도합니다. 루트 또는 USB 케이블을 사용하면 이 문제가 발생하지 않습니다."
+    scheduleExactAlarmWarningTitle = "정확한 알람 권한이 필요합니다"
+    scheduleExactAlarmWarningDesc = "예약이 정확한 분에 실행되도록 하려면(약 15분마다 확인하는 것이 아니라), Android 12부터는 추가 권한이 필요합니다."
+    scheduleExactAlarmWarningButton = "권한 부여"
+    scheduleGroupsSection = "그룹"
+    scheduleCreateGroupButton = "그룹 만들기"
+    scheduleGroupsEmpty = "아직 그룹이 없습니다. 원하는 이름으로 그룹을 만들어 시작하세요."
+    scheduleGroupNamePlaceholder = "그룹 이름을 입력하세요"
+    scheduleAppsCount = { n -> "앱 ${n}개" }
+    scheduleListSection = "예약 목록"
+    scheduleCreateButton = "예약 만들기"
+    scheduleNeedsGroupFirst = "시간을 예약하려면 먼저 그룹을 만드세요."
+    scheduleListEmpty = "아직 설정된 예약이 없습니다."
+    scheduleEveryDay = "매일"
+    scheduleNamePlaceholder = "이 예약의 이름을 입력하세요"
+    scheduleTimeLabel = "시간"
+    scheduleDaysLabel = "요일"
+    scheduleDaysHint = "모두 선택 해제하면 매일 실행됩니다."
+    scheduleModeLabel = "최적화 모드"
+    scheduleSecondsLabel = "초"
+    scheduleEnabledLabel = "예약 활성화"
+    scheduleSaveButton = "예약 저장"
+    scheduleHistorySection = "기록"
+    scheduleHistoryEmpty = "아직 실행된 예약이 없습니다."
+    scheduleHistoryResult = { ok, err -> if (err > 0) "성공 ${ok}개, 오류 ${err}개" else "성공 ${ok}개" }
+    scheduleClearHistoryButton = "지우기"
+    appearance = "화면"
+    darkMode = "다크 모드"
+    lightMode = "라이트 모드"
+    aboutSection = "정보"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "루트 권한 없이도 OtimizadorDroid가 고급 최적화 작업을 실행할 수 있게 해줍니다."
+    appVersionLabel = "앱 버전"
+    manageInShizukuApp = "Shizuku 앱에서 관리"
+    shizukuBatteryButton = "Shizuku 배터리 최적화 예외 설정"
+    shizukuBatteryDesc = "무선 디버깅 사용 시, 휴대폰이 深 절전 모드에 들어가면 Shizuku 연결이 끊길 수 있습니다. Shizuku도 배터리 최적화에서 제외하면 연결 유지에 도움이 됩니다."
+    languageMenuDesc = "앱 언어 선택"
+    appearanceMenuDesc = "테마, 색상 및 시각 효과"
+    aboutMenuDesc = "최적화 모드, Shizuku 및 버전"
+    backAction = "뒤로"
+    liquidGlassToggle = "유리 효과"
+    liquidGlassDesc = "애니메이션 배경과 반투명 유리 효과. 더 간단하고 가벼운 화면을 원하면 끄세요."
+    glassOpacityLabel = { pct -> "유리 투명도: $pct%" }
+    glassOpacityDesc = "카드를 더 투명하게(더 유리처럼) 또는 더 불투명하게(휴대폰에 더 가볍게) 만들려면 드래그하세요."
+    addAppButton = "앱 추가"
+    addAppDialogTitle = "앱 찾기"
+    addAppSearchPlaceholder = "이름으로 검색..."
+    addAppEmpty = "앱을 찾을 수 없습니다."
+    refreshAppsButton = "새로고침"
+    addAppConfirmButton = { n -> "목록에 추가 ($n)" }
+    completedStatus = "완료됨"
+    termsSection = "이용약관 및 책임"
+    termsMenuDesc = "위험, 제한 사항 및 사용자 책임"
     termsBody = """OtimizadorDroid는 Shizuku를 통해 Android 시스템에서 실제 작업을 수행하며, 여기에는 상승된 셸 권한으로 앱을 다시 컴파일하는 작업(pm compile)이 포함됩니다. 본 앱을 사용함으로써 다음 사항에 동의하는 것으로 간주됩니다:
 
 • 완전 최적화와 익스트림 최적화는 시간이 걸릴 수 있으며, 재컴파일 중에 배터리/CPU를 사용합니다 - 특히 익스트림 최적화는 예외 없이 모든 것을 재컴파일하기 때문에 더 오래 걸립니다.
 • Android가 이러한 작업을 안전하게 처리하지만, 프로세스를 중간에 중단하면 앱의 최적화가 일시적으로 불완전한 상태로 남을 수 있습니다(영구적인 손상은 없습니다).
 • 시스템 앱을 실수로 제외해도 작동에는 영향이 없습니다 - 제외는 재컴파일만 막을 뿐, 앱을 제거하거나 비활성화하지 않습니다.
 • 본 앱은 Google, Android Open Source Project, Shizuku 프로젝트 중 어느 곳과도 제휴 관계가 없습니다.
-• 사용에 대한 책임은 전적으로 사용자 본인에게 있습니다. 개발자는 본 앱 사용으로 인한 불안정성, 일시적인 속도 저하 또는 기타 부작용에 대해 책임을 지지 않습니다.""",
-    termsAcceptButton = "확인, 이해했으며 동의합니다",
-    termsGateTitle = "시작하기 전에",
-    debugLogToggle = "디버그 로그 기록",
-    debugLogDesc = "문제를 재현하기 전에 켜고 재현 후에 끄세요. 그런 다음 아래의 \"로그 내보내기\"를 사용해 모든 내용을 .txt 파일로 저장하세요.",
-    debugLogSection = "디버그 로그",
-    debugLogMenuDesc = "문제를 진단하려면 켜고 결과를 내보내세요",
-    debugLogRecordingIndicator = "로그 기록 중",
-    notificationPermissionTitle = "알림",
-    notificationPermissionDesc = "OtimizadorDroid는 화면이 꺼진 상태에서도 실제로 백그라운드에서 최적화를 실행합니다. 진행 상황을 확인할 수 있도록 알림을 표시할 권한이 필요합니다.",
-    notificationPermissionContinue = "계속",
-    batteryOptimizationButton = "배터리 최적화",
-    batteryOptimizationDesc = "일부 휴대폰(Xiaomi, Samsung 등)은 알림이 활성화되어 있어도 화면이 꺼지면 최적화 중인 앱을 종료합니다. 여기서 예외 처리하면 작업이 안정적으로 완료됩니다.",
-    batteryOptimizationActive = "활성",
-    batteryOptimizationInactive = "비활성",
-    batteryOptimizationActivate = "활성화",
-    keepScreenOnToggle = "최적화 중 화면 켜짐 유지",
-    keepScreenOnDesc = "화면이 몇 초 후 어두워지고 꺼진 것처럼 보일 수 있지만, 이는 배터리 절약을 위한 것일 뿐입니다 - 휴대폰이 실제로 잠기거나 깊은 절전 모드로 들어가지 않으므로 최적화는 정상적으로 계속 진행됩니다. 화면이 잠긴 상태에서 최적화가 제대로 작동하지 않는 휴대폰에 권장됩니다. 대부분의 휴대폰에는 필요하지 않습니다.",
-    keepScreenOnMenuDesc = "화면이 꺼진 상태에서 최적화가 멈추는 것을 방지합니다",
-    screenDimDelayLabel = { s -> "$s 초 후 어둡게" },
-    screenDimDelayDesc = "이 시간이 지나면 화면이 바로 검게 변합니다 - 하지만 기기는 실제로 잠기거나 절전 모드에 들어가지 않고 계속 깨어 있습니다.",
-    screenDimOnlyWhileOptimizingWarning = "주의: 이 기능은 앱이 실제로 최적화 중일 때만 작동합니다 - 그 외에는 화면을 켜진 상태로 유지하지 않습니다.",
-    exportLogsButton = "디버그 및 오류 로그 내보내기",
-    openLogFolderButton = "로그 폴더 열기",
-    logsSavedMessage = { filename -> "로그가 $filename 에 저장되었습니다" },
-    logsSaveFailed = "로그를 저장할 수 없습니다.",
-    exportFolderDefault = "기본적으로 다운로드 폴더에 저장됩니다.",
-    changeDownloadFolderButton = "다운로드 폴더 변경",
-    exportFolderCustom = { name -> "저장 위치: $name" },
-    exportFolderReset = "기본 다운로드 폴더로 재설정",
-    privacySection = "개인정보 처리방침",
-    privacyMenuDesc = "앱이 접근·저장하는 정보와 절대 공유하지 않는 정보",
+• 사용에 대한 책임은 전적으로 사용자 본인에게 있습니다. 개발자는 본 앱 사용으로 인한 불안정성, 일시적인 속도 저하 또는 기타 부작용에 대해 책임을 지지 않습니다."""
+    termsAcceptButton = "확인, 이해했으며 동의합니다"
+    termsGateTitle = "시작하기 전에"
+    debugLogToggle = "디버그 로그 기록"
+    debugLogDesc = "문제를 재현하기 전에 켜고 재현 후에 끄세요. 그런 다음 아래의 \"로그 내보내기\"를 사용해 모든 내용을 .txt 파일로 저장하세요."
+    debugLogSection = "디버그 로그"
+    debugLogMenuDesc = "문제를 진단하려면 켜고 결과를 내보내세요"
+    debugLogRecordingIndicator = "로그 기록 중"
+    notificationPermissionTitle = "알림"
+    notificationPermissionDesc = "OtimizadorDroid는 화면이 꺼진 상태에서도 실제로 백그라운드에서 최적화를 실행합니다. 진행 상황을 확인할 수 있도록 알림을 표시할 권한이 필요합니다."
+    notificationPermissionContinue = "계속"
+    batteryOptimizationButton = "배터리 최적화"
+    batteryOptimizationDesc = "일부 휴대폰(Xiaomi, Samsung 등)은 알림이 활성화되어 있어도 화면이 꺼지면 최적화 중인 앱을 종료합니다. 여기서 예외 처리하면 작업이 안정적으로 완료됩니다."
+    batteryOptimizationActive = "활성"
+    batteryOptimizationInactive = "비활성"
+    batteryOptimizationActivate = "활성화"
+    keepScreenOnToggle = "최적화 중 화면 켜짐 유지"
+    keepScreenOnDesc = "화면이 몇 초 후 어두워지고 꺼진 것처럼 보일 수 있지만, 이는 배터리 절약을 위한 것일 뿐입니다 - 휴대폰이 실제로 잠기거나 깊은 절전 모드로 들어가지 않으므로 최적화는 정상적으로 계속 진행됩니다. 화면이 잠긴 상태에서 최적화가 제대로 작동하지 않는 휴대폰에 권장됩니다. 대부분의 휴대폰에는 필요하지 않습니다."
+    keepScreenOnMenuDesc = "화면이 꺼진 상태에서 최적화가 멈추는 것을 방지합니다"
+    screenDimDelayLabel = { s -> "$s 초 후 어둡게" }
+    screenDimDelayDesc = "이 시간이 지나면 화면이 바로 검게 변합니다 - 하지만 기기는 실제로 잠기거나 절전 모드에 들어가지 않고 계속 깨어 있습니다."
+    screenDimOnlyWhileOptimizingWarning = "주의: 이 기능은 앱이 실제로 최적화 중일 때만 작동합니다 - 그 외에는 화면을 켜진 상태로 유지하지 않습니다."
+    exportLogsButton = "디버그 및 오류 로그 내보내기"
+    openLogFolderButton = "로그 폴더 열기"
+    logsSavedMessage = { filename -> "로그가 $filename 에 저장되었습니다" }
+    logsSaveFailed = "로그를 저장할 수 없습니다."
+    exportFolderDefault = "기본적으로 다운로드 폴더에 저장됩니다."
+    changeDownloadFolderButton = "다운로드 폴더 변경"
+    exportFolderCustom = { name -> "저장 위치: $name" }
+    exportFolderReset = "기본 다운로드 폴더로 재설정"
+    privacySection = "개인정보 처리방침"
+    privacyMenuDesc = "앱이 접근·저장하는 정보와 절대 공유하지 않는 정보"
     privacyBody = """OTIMIZADORDROID 개인정보 처리방침
 
 1. 앱이 접근하는 데이터
@@ -2111,15 +4032,15 @@ OtimizadorDroid는 사용자의 데이터를 제3자, 자체 또는 제3자 서�
 모든 데이터가 사용자의 휴대폰에만 남아 있으므로, 사용자는 완전한 통제권을 가집니다: 언제든지 Android 설정을 통해 앱의 캐시/데이터를 삭제하여 로컬에 저장된 모든 내용을 지울 수 있습니다. 앱을 제거하면 모든 데이터도 함께 삭제됩니다.
 
 8. 변경 사항
-향후 앱이 새로운 데이터에 접근하게 될 경우 본 정책이 업데이트될 수 있습니다. 최신 버전은 항상 앱 내 이 위치에서 확인할 수 있습니다.""",
-    dataSafetySection = "데이터 보안",
+향후 앱이 새로운 데이터에 접근하게 될 경우 본 정책이 업데이트될 수 있습니다. 최신 버전은 항상 앱 내 이 위치에서 확인할 수 있습니다."""
+    dataSafetySection = "데이터 보안"
     dataSafetyBody = """데이터 보안 요약
 
 • 데이터 수집: OtimizadorDroid는 개인 데이터(이름, 이메일, 전화번호, 위치, 연락처, 사진 등)를 전혀 수집하지 않습니다.
 
 • 기기 내에서 처리되는 데이터: 설치된 앱 목록 및 최적화 상태 - 로컬에서만 처리 및 저장되며, 휴대폰 밖으로 전송되지 않습니다.
 
-• 인터넷 연결: 본 앱은 인터넷 권한을 요청하지 않으며 어떤 서버에도 연결할 수 없습니다.
+• 인터넷 연결: GitHub(github.com)에서 앱 업데이트를 확인하고 다운로드하는 데에만 사용합니다. 사용자의 데이터는 전송되지 않습니다.
 
 • 제3자 공유: 없음. 광고, 분석 또는 추적 SDK가 없습니다.
 
@@ -2129,8 +4050,8 @@ OtimizadorDroid는 사용자의 데이터를 제3자, 자체 또는 제3자 서�
 
 • 기술 로그(디버그/오류): 사용자가 수동으로 켰을 때만 존재합니다. 켜져 있는 동안에는 앱에서 수행한 작업(목록이나 제한된 앱에서 앱 추가/제거 등)과 사용자 기기 자체 정보(제조사, 모델, Android 버전)도 기록되며, 이는 해당 기기에 특화된 문제를 진단하는 데에만 사용됩니다. 로컬에 저장되고, 사용자가 직접 내보내고 공유할 때만 기기를 벗어납니다.
 
-이 요약은 앱 코드의 실제 동작을 정확히 반영하며, Google Play Console의 "데이터 보안" 섹션을 작성할 때 참고 자료로 사용할 수 있습니다.""",
-    shizukuInfoSection = "Shizuku 정보",
+이 요약은 앱 코드의 실제 동작을 정확히 반영하며, Google Play Console의 "데이터 보안" 섹션을 작성할 때 참고 자료로 사용할 수 있습니다."""
+    shizukuInfoSection = "Shizuku 정보"
     shizukuInfoBody = """Shizuku란 무엇인가
 
 Shizuku는 일반 앱이 보통 루트 권한이 필요한 Android 시스템 작업 - 앱 재컴파일(`pm compile` 명령)과 같은 - 을, ADB로 연결했을 때 컴퓨터가 갖는 것과 동일한 수준의 접근 권한으로 수행할 수 있게 해주는 제3자 오픈소스 프로젝트입니다.
@@ -2145,192 +4066,432 @@ OtimizadorDroid는 Shizuku 프로젝트 또는 그 개발자와 제휴, 후원 �
 이 연결은 전적으로 사용자의 기기에서 이루어지며 인터넷을 사용하지 않습니다. OtimizadorDroid는 해당 명령의 텍스트 출력 결과(예: 성공 또는 오류)만 받을 뿐, 그 이상은 없습니다.
 
 책임
-Shizuku는 자체 코드, 개인정보 처리방침 및 약관을 가지고 있습니다 - 내부 작동 방식에 대한 자세한 내용은 Shizuku 프로젝트를 직접 확인하시기를 권장합니다. OtimizadorDroid는 위에서 설명한 대로 Shizuku의 공개 API를 사용하는 방식에 대해서만 책임을 집니다.""",
-)
+Shizuku는 자체 코드, 개인정보 처리방침 및 약관을 가지고 있습니다 - 내부 작동 방식에 대한 자세한 내용은 Shizuku 프로젝트를 직접 확인하시기를 권장합니다. OtimizadorDroid는 위에서 설명한 대로 Shizuku의 공개 API를 사용하는 방식에 대해서만 책임을 집니다."""
 
-val HindiStrings = Strings(
-    navHome = "होम",
-    navOptimize = "ऑप्टिमाइज़ करें",
-    navSchedule = "शेड्यूल",
-    navSettings = "सेटिंग्स",
-    topBarTitle = "Droid Optimizer",
+    navPerformance = "성능"
+    navDebloat = "제거"
 
-    systemStatus = "सिस्टम स्थिति",
-    readyToOptimize = "ऑप्टिमाइज़ करने के लिए तैयार",
-    waitingShizukuPermission = "Shizuku अनुमति की प्रतीक्षा में",
-    shizukuNotFound = "Shizuku नहीं मिला",
-    shizukuDisabled = "Shizuku अक्षम है",
-    shizukuConnecting = "Shizuku से कनेक्ट हो रहा है...",
-    appsDetected = { count -> "$count ऐप्स मिले" },
-    grantShizukuAccess = "Shizuku के ज़रिए एक्सेस दें",
-    modeSpeedNormalTitle = "त्वरित ऑप्टिमाइज़ेशन",
-    modeSpeedNormalDesc = "उपयोग के आधार पर ऑप्टिमाइज़ेशन, तेज़ सेटअप और संतुलित प्रदर्शन।",
-    aboutSpeedNormalDesc = "ART के डिफ़ॉल्ट speed-profile मोड का उपयोग करता है: ऐप की वास्तविक उपयोग प्रोफ़ाइल के अनुसार, केवल उपयोग के दौरान पहचाने गए \"हॉट\" कोड हिस्सों को कंपाइल करता है। तेज़ी से तैयार होता है - यह वही है जो Android खुद पृष्ठभूमि में सामान्य रूप से करता है।",
-    modeSpeedCompleteTitle = "पूर्ण ऑप्टिमाइज़ेशन",
-    modeSpeedCompleteDesc = "अधिकतम ऑप्टिमाइज़ेशन, कंपाइल समय अधिक लेकिन बेहतर रनटाइम प्रदर्शन।",
-    aboutSpeedCompleteDesc = "speed मोड का उपयोग करता है: पूर्ण, आक्रामक AOT कंपाइलेशन, पूरे ऐप को एक साथ फिर से कंपाइल करता है (उपयोग प्रोफ़ाइल पर निर्भर नहीं)। अधिक समय लगता है, लेकिन प्रदर्शन को अधिकतम करता है क्योंकि बाद में कुछ भी इंटरप्रेटेड/जस्ट-इन-टाइम नहीं रहता।",
-    modeExtremeTitle = "एक्सट्रीम ऑप्टिमाइज़ेशन",
-    modeExtremeDesc = "Android जितना प्रदर्शन दे सकता है, उतना अधिकतम - बिना किसी अपवाद के सब कुछ कंपाइल करता है।",
-    aboutExtremeDesc = "everything मोड का उपयोग करता है: ART का सबसे आक्रामक कंपाइलेशन फ़िल्टर, जो लगभग हर मेथड को AOT कंपाइल करने के लिए मजबूर करता है, यहां तक कि जिन्हें speed मोड सामान्य रूप से छोड़ देता है (जैसे बहुत बड़े मेथड)। पूर्ण मोड से अधिक समय लगता है, लेकिन जितना संभव हो उतना अंतिम प्रदर्शन निचोड़ लेता है।",
-    optimizeNow = "अभी ऑप्टिमाइज़ करें",
+    performanceTitle = "성능 모드"
+    performanceSystemSection = "시스템 조정"
+    performanceRendererTitle = "렌더링 엔진"
+    performanceRendererDesc = "앱 화면을 그리는 그래픽 백엔드(HWUI)를 선택합니다. 자동은 Android가 결정하게 하고, 하나를 강제로 지정하면 기기에 따라 부드러움과 배터리 소모가 달라질 수 있습니다."
+    performanceRendererAuto = "자동"
+    performanceRendererOpenGl = "OpenGL(호환성)"
+    performanceRendererVulkan = "Vulkan(성능)"
+    performanceRefreshRateTitle = "화면 재생률"
+    performanceRefreshRateDesc = "화면의 Hz 상한을 설정합니다. 배터리 절약은 60Hz로 고정하고, 최고 부드러움은 기기가 지원하는 최대치까지 올립니다."
+    performanceRefreshAuto = "자동"
+    performanceRefreshBattery = "배터리 절약"
+    performanceRefreshSmooth = "최고 부드러움"
+    performancePerAppSection = "앱별 조정"
+    performanceAngleTitle = "그래픽 드라이버"
+    performanceAngleDesc = "선택한 앱이 기기 기본 드라이버 대신 ANGLE 그래픽 드라이버를 사용하도록 강제합니다 - 특정 게임의 끊김이나 화면 이상에 도움이 될 수 있습니다."
+    performancePriorityTitle = "백그라운드 우선순위"
+    performancePriorityDesc = "선택한 앱을 시스템 절전(Doze/앱 독립) 대상에서 제외해 백그라운드에서도 빠르게 반응하도록 유지합니다."
+    performanceSearchApps = "앱 검색..."
+    performanceNoApps = "앱을 찾을 수 없습니다."
+    performanceShizukuRequiredNote = "이 조정에는 Shizuku 연결이 필요합니다 - 홈 화면에서 접근 권한을 부여한 뒤 적용하세요."
+    performanceHubHwuiDesc = "렌더러, 캐시, 하드웨어 오버레이."
+    performanceHubGraphicsApi = "그래픽 API 대체"
+    performanceHubGraphicsApiDesc = "각 앱이 ANGLE 또는 기본 그래픽 드라이버를 사용하도록 강제합니다."
+    performanceHubRefreshRateDesc = "시스템의 최소/최대 주사율과 앱별 개별 주사율."
+    performanceHubThreads = "앱별 스레드"
+    performanceHubThreadsDesc = "각 앱의 백그라운드 스케줄링 우선순위."
+    hwuiResetTitle = "HWUI 조정 재설정"
+    hwuiResetDesc = "렌더러를 시스템 기본값으로 되돌립니다."
+    hwuiResetButton = "재설정"
+    hwuiRestartUiTitle = "System UI 재시작"
+    hwuiRestartUiDesc = "System UI를 재시작해 렌더러 변경 사항을 그쪽에도 적용합니다."
+    hwuiRestartUiButton = "재시작"
+    graphicsApiTitle = "그래픽 API 대체"
+    graphicsApiDesc = "앱이 ANGLE(Vulkan으로 변환) 또는 기본 GLES/Vulkan 드라이버를 사용하도록 강제합니다."
+    graphicsApiDefault = "기본값"
+    graphicsApiNative = "네이티브"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "앱별 화면 주사율"
+    refreshRatePerAppDesc = "각 앱의 주사율을 선택하세요 - 실행 시 적용되고 종료 시 되돌아갑니다."
+    refreshRateSystemDefault = "시스템 주사율"
+    refreshRateMinLabel = "최소 주사율"
+    refreshRateMaxLabel = "최대 주사율"
+    hwuiApplyingTitle = "렌더링 엔진 적용 중..."
+    hwuiApplyingDesc = "잠시만 기다려 주세요. 전환 중 화면이 깜빡일 수 있습니다."
+    debloatFilterTags = "Tags"
+    debloatFilterSystemApps = "System apps"
+    debloatTagsSearch = "Search tag..."
+    debloatTagsInfoTitle = "About tags"
+    debloatTagsInfoIntro = "Every app has a colored tag showing how safe it is to remove. The warmer the color, the higher the risk."
+    debloatLegendSystem = "Android icon: the app is a system app, meaning it came preinstalled on the device."
+    debloatSystemAppLabel = "System app"
+    debloatUserAppLabel = "Installed by you"
+    debloatSelectWarnTitle = "Heads up before selecting"
+    debloatSelectWarnBody = { app -> "You are selecting \"$app\" to be removed from the device. It only leaves your user profile and can be restored later in the Changed tab, but make sure you do not need it. See its tag below:" }
+    debloatSelectWarnConfirm = "Got it, select"
+    debloatChangedInfo = "Apps you removed are listed here. Tap Restore to bring an app back to the device."
+    debloatColorGreen = "Green"
+    debloatColorBlue = "Blue"
+    debloatColorOrange = "Orange"
+    debloatColorRed = "Red"
+    debloatColorGray = "Gray"
+    permGateTitle = "App permissions"
+    permGateDesc = "Enable the permissions below so OtimizadorDroid can work fully. You can enable them one by one or, with Shizuku authorized, all at once."
+    permSectionTitle = "Permissions"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Required to optimize, uninstall system apps and tune performance, without root."
+    permNotificationsTitle = "Notifications"
+    permNotificationsDesc = "Shows optimization progress while the app is in the background."
+    permBatteryTitle = "No battery restriction"
+    permBatteryDesc = "Stops the system from interrupting optimization with the screen off."
+    permExactAlarmTitle = "Alarms and reminders"
+    permExactAlarmDesc = "Lets scheduled optimizations start at the exact time."
+    permGranted = "Enabled"
+    permEnable = "Enable"
+    permViaShizukuTitle = "Enable everything at once"
+    permViaShizukuDesc = "Shizuku grants notifications, battery and exact alarms in one go, without opening several screens."
+    permViaShizukuNeedsShizuku = "To use this option, first authorize Shizuku in the first row of the list."
+    permEnableAllViaShizuku = "Enable all via Shizuku"
+    permGranting = "Enabling permissions..."
+    permContinue = "Continue"
+    permContinueNote = "You can continue now and enable anything missing later."
+    termsScrollHint = "Scroll to the end of the text to be able to accept."
+    debloatSelectAll = "Select all"
+    debloatSelectAllWarnBody = { n -> "You are about to select ${n} apps with this tag at once. They will be removed from your user profile and can be restored later in the Changed tab. Review the list before removing." }
+    debloatResultTitle = "Removal result"
+    debloatResultRemoved = { n -> "${n} app(s) removed successfully. They are in the Changed tab, where you can restore them." }
+    debloatResultFailedHeader = "Could not remove:"
+    debloatEssentialLabel = "System essential"
+    debloatEssentialNote = "Essential for the device to work. Removing it can freeze the phone, so we ask for an extra confirmation."
+    debloatUserAppRemoveNote = "You installed this app yourself: removal is permanent and it cannot be restored from the Changed tab."
+    threadsTitle = "앱별 스레드"
+    threadsDesc = "Android의 App Standby를 통한 각 앱의 백그라운드 스케줄링 우선순위."
+    threadsRootNote = "CPU 코어 고정(big.LITTLE)은 루트 권한이 필요하며 여기서는 사용할 수 없습니다 - 아래 우선순위만 적용됩니다."
+    threadsPriorityHigh = "높음"
+    threadsPriorityNormal = "보통"
+    threadsPriorityLow = "낮음"
+    aboutPerformanceDesc = "고급 시스템 조정(렌더링 엔진, 화면 재생률, 앱별 그래픽 드라이버 및 백그라운드 우선순위)을 모은 기능입니다 - 모두 Shizuku를 통해 이루어지며 root가 필요 없습니다."
 
-    globalStatus = "समग्र स्थिति",
-    percentCompleted = { pct -> "$pct% पूर्ण" },
-    processing = "प्रोसेस हो रहा है",
-    paused = "रोका गया",
-    stopped = "रुका हुआ",
-    optimizingCount = { done, total -> "$total में से $done ऐप्स ऑप्टिमाइज़ हो रहे हैं..." },
-    newOptimization = "नया ऑप्टिमाइज़ेशन",
-    pauseOptimization = "ऑप्टिमाइज़ेशन रोकें",
-    startOptimization = "ऑप्टिमाइज़ेशन शुरू करें",
-    statusOptimized = { mode -> "ऑप्टिमाइज़ हो गया ($mode)" },
-    statusSkipped = "छोड़ा गया (पहले से ऑप्टिमाइज़)",
-    statusError = "कंपाइल त्रुटि",
-    statusOptimizing = "कंपाइल हो रहा है...",
-    statusWaiting = "कतार में...",
-    statusPending = "प्रतीक्षा में...",
-    appDetailPackage = "पैकेज",
-    appDetailMode = "उपयोग किया गया मोड",
-    appDetailTimestamp = "ऑप्टिमाइज़ किया गया",
-    appDetailLog = "कमांड आउटपुट (pm compile)",
-    appDetailNoLog = "अभी तक ऑप्टिमाइज़ नहीं हुआ - दिखाने के लिए कोई कमांड आउटपुट नहीं है।",
-    appDetailClose = "बंद करें",
-    selectedCount = { n -> "$n चयनित" },
-    cancelSelection = "रद्द करें",
-    optimizeSelected = { n -> "चयनित को ऑप्टिमाइज़ करें ($n)" },
-    addToExceptions = "अपवाद सूची में जोड़ें",
-    removeFromExceptions = "अपवाद सूची से हटाएं",
-    excludedLabel = "ऑप्टिमाइज़ नहीं किया जाएगा",
-    exceptionListButton = { n -> "अपवाद ($n)" },
-    exceptionListTitle = "अपवाद सूची",
-    exceptionListEmpty = "अपवाद सूची में कोई ऐप नहीं है।",
-    removeAction = "हटाएं",
-    addSelectionToExceptions = "चयन को अपवादों में जोड़ें",
-    removeSelectedExceptions = "चयनित हटाएं",
-    exceptionSelectedCount = { n -> "$n चयनित" },
-    removeSelectionFromList = "सूची से हटाएं",
-    restrictedAppsButton = "प्रतिबंधित ऐप्स",
-    restrictedAppsCount = { n -> "प्रतिबंधित ऐप्स ($n)" },
-    systemAppsButton = "सिस्टम ऐप्स",
-    searchAppsButton = "खोजें",
-    selectAllButton = "सभी चुनें",
-    deselectAllButton = "सभी अचयनित करें",
+    debloatTitle = "시스템 앱 제거"
+    debloatSearchApps = "시스템 앱 검색..."
+    debloatSectionRemoved = "제거됨(백업)"
+    debloatRemovedEmpty = "아직 제거된 앱이 없습니다."
+    debloatRemoveButton = "제거"
+    debloatRestoreButton = "복원"
+    debloatCategoryRecommended = "추천"
+    debloatCategoryAdvanced = "고급"
+    debloatCategoryExpert = "전문가"
+    debloatCategoryRisky = "위험"
+    debloatCategoryUnknown = "미분류"
+    debloatCategoryDescRecommended = "잘 알려진 블로트웨어 - 대부분의 사용자에게 제거해도 안전합니다."
+    debloatCategoryDescAdvanced = "실제 기능을 제거하지만 다른 앱으로 대체할 수 있습니다."
+    debloatCategoryDescExpert = "이 앱이 하는 일을 정확히 아는 경우에만 제거하세요."
+    debloatCategoryDescRisky = "휴대폰의 핵심 기능을 망가뜨릴 수 있습니다 - 본인 책임하에 제거하세요."
+    debloatCategoryDescUnknown = "아직 분류 목록에 없습니다 - 전문가 수준의 주의가 필요합니다."
+    debloatConfirmRemoveTitle = "앱을 제거할까요?"
+    debloatConfirmRemoveMessage = { app -> "\"$app\"을(를) 제거할까요? 제거됨(백업)에 보관되어 언제든 복원할 수 있습니다." }
+    debloatConfirmRestoreMessage = { app -> "\"$app\"을(를) 기기에 복원할까요?" }
+    debloatRiskyWarningTitle = "경고: 위험한 앱"
+    debloatRiskyWarningBody = "위험으로 표시된 앱은 Android의 핵심 기능에 속합니다. 이를 제거하면 시스템이나 화면이 멈추거나 기기가 정상적으로 부팅되지 않을 수도 있습니다. 자신이 무엇을 하는지 정확히 아는 경우에만 계속하세요."
+    debloatRiskyWarningCheckbox = "위험을 이해하며 책임은 제가 집니다"
+    debloatConfirmButton = "확인"
+    debloatCancelButton = "취소"
+    debloatStatusRemoved = "제거됨"
+    debloatFilterRisk = "위험도"
+    debloatFilterStatus = "상태"
+    debloatFilterAll = "전체"
+    debloatFilterHideProtected = "보호된 항목 숨기기"
+    debloatFilterChanged = "변경됨"
+    whatsNewTitle = "What's new"
+    whatsNewButton = "What's new"
+    whatsNewClose = "Got it"
+    whatsNewBody = "## Performance Mode\n• Graphics Rendering: pick Automatic, OpenGL or Vulkan and test it with a button that reads the real renderer.\n• Graphics API Mode per app, with an “applying” screen when you change it.\n• Clean Memory: closes, force-stops and removes from Recents the apps open in the background.\n• Clean Cache: clears the cache of all apps at once and shows the space freed.\n• Refresh Rate with minimum and maximum, global or per app, and a live reading of the current screen rate.\n• Density (DPI) for the whole phone or per app, with a 10-second revert countdown.\n• Emergency mode: after a reboot, rendering and graphics API go back to normal.\n• Quick Settings tiles: long-press Graphics Rendering or Clean Memory to add them.\n\n## Uninstall System Apps\n• Large catalog (Canta, UAD-ng and App Manager) with Recommended, Advanced, Careful, Risky and Uncatalogued tags.\n• System apps are hidden by default and ask for a risk confirmation to show.\n• Restore backup of removed apps.\n• Also works on Android 17.\n\n## Shizuku\n• Dog mode: re-enables Shizuku by itself so it does not drop (on by default).\n• Much faster reconnection when Shizuku drops.\n\n## Updates\n• Update menu in Settings, with auto-update and silent install through Shizuku.\n• Notification and home-page banner when a new version is out."
+    cleanCacheTitle = "Clean Cache"
+    cleanCacheHubDesc = "Clears the cache of all apps at once"
+    cleanCacheDesc = "Clears the temporary files (cache) of all apps at once and frees up space. Your data, accounts and settings are kept, but some apps may open a bit slower the first time."
+    cleanCacheButton = "Clean cache of all apps"
+    cleanCacheWorking = "Cleaning cache..."
+    cleanCacheDone = "Done! Space freed: {v}"
+    cleanCacheNone = "Done. The system did not report freed space (cache was already clean)."
+    emergencyOffWarnTitle = "⚠ Not recommended!"
+    emergencyOffWarnDesc = "Emergency mode is your safety net: if a rendering or graphics API setting leaves the phone frozen, glitchy or with a black screen, just restart and everything goes back to normal. Without it, the setting STAYS after a reboot and you may get stuck with a problem. Turning it off is at your own risk."
+    emergencyOffContinue = "Continue"
+    emergencyOffKeep = "Keep enabled"
+    emergencyOffSureTitle = "Are you really sure?"
+    emergencyOffSureDesc = "If anything goes wrong, it is on you to fix it. Do not say we did not warn you! 😅"
+    emergencyOffConfirm = "Yes, turn off"
+    cleanMemTitle = "Clean Memory"
+    cleanMemHubDesc = "Closes apps open in the background"
+    cleanMemDesc = "Shows the apps you installed that are open in the background. Cleaning closes them all and force-stops them. System apps are not touched."
+    cleanMemButton = "Clean all"
+    cleanMemWorking = "Cleaning..."
+    cleanMemRefresh = "Refresh"
+    cleanMemEmpty = "None of your apps are open in the background right now."
+    cleanMemCount = "{n} apps in the background"
+    cleanMemDone = "{n} apps closed"
+    tileAddTitle = "Add to Quick Settings"
+    tileAddDesc = "Add the \"{name}\" shortcut to the quick settings panel?"
+    tileAddAction = "Add"
+    tileAddManual = "On your Android, open the quick settings panel, tap the pencil (edit) and drag the \"{name}\" tile into the panel."
+    tileAddedMsg = "Shortcut added!"
+    tileCancel = "Cancel"
+    refreshRateNowLabel = "Current screen rate: {v} Hz"
+    dpiReading = "Reading current density..."
+    emergencyResetTitle = "Emergency mode"
+    emergencyResetDesc = "When you restart or power-cycle the phone, this setting goes back to normal by itself, so you never get stuck on a bad setting."
+    updateMenuTitle = "Update"
+    updateMenuDesc = "Check for and install new app versions."
+    updateInstalledLabel = "Installed version"
+    updateCheckButton = "Check for updates"
+    updateChecking = "Checking..."
+    updateUpToDate = "You are on the latest version."
+    updateAvailableMsg = "New version {v} available."
+    updateNowButton = "Update now"
+    updateDownloading = "Downloading update..."
+    updateInstalling = "Installing..."
+    updateAwaiting = "Confirm the installation in the Android window."
+    updateContinue = "Continue installation"
+    updateAutoTitle = "Update automatically"
+    updateAutoDesc = "When the app opens, it looks for a new version on GitHub and installs it. With Shizuku active the install is silent; otherwise Android asks for confirmation."
+    updateNotesLabel = "What is new"
+    updateAllowInstall = "Allow installing apps from this source"
+    updateOpenPage = "Open releases page"
+    updateErrNetwork = "No internet connection."
+    updateErrRate = "Too many GitHub requests. Try again later."
+    updateErrNoRelease = "No release published yet."
+    updateErrInvalid = "Invalid GitHub response."
+    updateErrStorage = "Not enough space to install."
+    updateErrSignature = "Android refused the APK (different signature or version)."
+    updateErrBlocked = "The installation was blocked by the system."
+    updateErrNoApk = "This release has no APK attached."
+    updateErrOther = "Could not install."
+    graphicsApplyingTitle = "Applying graphics mode"
+    graphicsApplyingDesc = "Please wait a moment..."
+    refreshRateLockLabel = "Lock at"
+    refreshRateSupportedNote = "Rates your device supports: {v}"
+    dpiTitle = "Density (DPI)"
+    dpiHubDesc = "Interface size for the whole phone or per app."
+    dpiDesc = "Changes pixel density: lower values make everything smaller (more fits on screen) and higher values make everything bigger."
+    dpiGlobalSection = "Whole phone"
+    dpiCurrent = "Current: {v} dpi (device default: {d})"
+    dpiDefaultChip = "Default"
+    dpiCustomLabel = "Custom"
+    dpiApply = "Apply"
+    dpiPerAppSection = "Per app"
+    dpiPerAppDesc = "Tap an app to set a DPI just for it. It applies while the app is open and goes back to normal when you leave."
+    dpiWarn = "Per app, the density switches when the app opens and closes, and the screen may flicker."
+    dpiConfirmTitle = "Keep this density?"
+    dpiConfirmDesc = "If you do not confirm, it goes back to the previous value in {s}s."
+    dpiKeep = "Keep"
+    dpiRevert = "Revert"
+    debloatSystemWarnTitle = "Danger: system apps"
+    debloatSystemWarnBody = "Removing system apps can break phone features such as calls, internet, camera or even booting. Only do it if you know what you are removing. You can restore from Restore backup, but at your own risk. Do you really want to show system apps?"
+    debloatSystemWarnConfirm = "Yes, at my own risk"
+    debloatSystemWarnCancel = "Cancel"
+    debloatSystemEmptyHint = "No apps installed by you here. Turn on \"System apps\" to see system apps."
+    hwuiTestTitle = "Test current renderer"
+    hwuiTestDesc = "Reads the real value from the system so you can confirm Vulkan or OpenGL."
+    hwuiTestButton = "Test"
+    hwuiTestVulkan = "Vulkan active (skiavk)."
+    hwuiTestOpenGl = "OpenGL active (skiagl)."
+    hwuiTestAuto = "No value set: Android uses the device default (Auto)."
+    hwuiTestError = "Could not read it. Connect Shizuku and try again."
+    hwuiTestNote = "Apps that are already open only use the new renderer after restarting."
+    shizukuDogTitle = "Watchdog mode"
+    shizukuDogDesc = "Watches and reconnects Shizuku automatically so the connection does not drop. Uses a persistent notification."
+    debloatProtectedLabel = "보호됨"
+    debloatProtectedNote = "기기 작동에 필수적 - 제거가 잠겨 있습니다."
+    debloatSelectedCount = { n: Int -> "${n}개 선택됨" }
+    debloatBulkRemoveButton = "선택 항목 제거"
+    debloatProcessing = "처리 중..."
+    debloatErrorGeneric = "작업을 완료할 수 없습니다. Shizuku를 확인한 뒤 다시 시도하세요."
+    aboutDebloatDesc = "위험도별로 분류한 시스템 앱(블로트웨어)을 제거하며, 제거한 앱은 항상 백업으로 보관되어 언제든 복원할 수 있습니다."
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "सेटिंग्स",
-    settingsSubtitle = "सिस्टम प्राथमिकताएं और एकीकरण विकल्प समायोजित करें।",
-    systemIntegration = "सिस्टम एकीकरण",
-    shizukuStatus = "Shizuku स्थिति",
-    shizukuStatusDesc = "सुरक्षित सिस्टम API तक पहुंच।",
-    shizukuActive = "सक्रिय",
-    shizukuInactive = "निष्क्रिय",
-    shizukuAuthorize = "अनुमति दें",
-    shizukuInstall = "इंस्टॉल करें",
-    includeSystemApps = "सिस्टम ऐप्स शामिल करें",
-    languageSection = "भाषा",
-    langPortuguese = "पुर्तगाली (ब्राज़ील)",
-    langEnglish = "अंग्रेज़ी",
-    langSpanish = "स्पेनिश",
-    langRomanian = "रोमानियाई",
-    langFrench = "फ़्रेंच",
-    langChinese = "चीनी",
-    langJapanese = "जापानी",
-    langKorean = "कोरियाई",
-    langHindi = "हिंदी",
-    langPortugal = "पुर्तगाली (पुर्तगाल)",
-    scheduleTitle = "शेड्यूल",
-    scheduleSubtitle = "अपनी पसंद के ऐप्स से समूह बनाएं और अपनी पसंद का समय सेट करें, ताकि वे खुद ऑप्टिमाइज़ हो जाएं।",
-    scheduleWarningTitle = "चेतावनी: वायरलेस डिबगिंग",
-    scheduleWarningDesc = "यदि आप वायरलेस डिबगिंग के ज़रिए Shizuku सक्रिय करते हैं, तो फ़ोन के गहरी नींद में जाने पर शेड्यूल देर से चल सकते हैं (Shizuku का कनेक्शन टूट सकता है)। ऐप हर 15 मिनट में स्वचालित रूप से फिर से कोशिश करता है। रूट या USB केबल के साथ ऐसा नहीं होता।",
-    scheduleExactAlarmWarningTitle = "सटीक अलार्म अनुमति आवश्यक",
-    scheduleExactAlarmWarningDesc = "शेड्यूल को सही मिनट पर चलाने के लिए (सिर्फ हर ~15 मिनट में नहीं), Android 12 से एक अतिरिक्त अनुमति की आवश्यकता होती है।",
-    scheduleExactAlarmWarningButton = "अनुमति दें",
-    scheduleGroupsSection = "समूह",
-    scheduleCreateGroupButton = "समूह बनाएं",
-    scheduleGroupsEmpty = "अभी तक कोई समूह नहीं है। शुरू करने के लिए अपनी पसंद के नाम से एक समूह बनाएं।",
-    scheduleGroupNamePlaceholder = "समूह के लिए एक नाम चुनें",
-    scheduleAppsCount = { n -> "$n ऐप" },
-    scheduleListSection = "शेड्यूल सूची",
-    scheduleCreateButton = "शेड्यूल बनाएं",
-    scheduleNeedsGroupFirst = "समय शेड्यूल करने से पहले एक समूह बनाएं।",
-    scheduleListEmpty = "अभी तक कोई शेड्यूल सेट नहीं है।",
-    scheduleEveryDay = "हर दिन",
-    scheduleNamePlaceholder = "इस शेड्यूल के लिए एक नाम चुनें",
-    scheduleTimeLabel = "समय",
-    scheduleDaysLabel = "सप्ताह के दिन",
-    scheduleDaysHint = "हर दिन चलाने के लिए सब कुछ अनचेक छोड़ दें।",
-    scheduleModeLabel = "ऑप्टिमाइज़ेशन मोड",
-    scheduleSecondsLabel = "सेकंड",
-    scheduleEnabledLabel = "शेड्यूल सक्षम",
-    scheduleSaveButton = "शेड्यूल सहेजें",
-    scheduleHistorySection = "इतिहास",
-    scheduleHistoryEmpty = "अभी तक कोई शेड्यूल नहीं चला है।",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok सफल, $err त्रुटि/त्रुटियां" else "$ok सफल" },
-    scheduleClearHistoryButton = "साफ़ करें",
-    appearance = "दिखावट",
-    darkMode = "डार्क मोड",
-    lightMode = "लाइट मोड",
-    aboutSection = "ऐप के बारे में",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "OtimizadorDroid को बिना सीधे root के उन्नत ऑप्टिमाइज़ेशन कार्य करने देता है।",
-    appVersionLabel = "ऐप वर्शन",
-    manageInShizukuApp = "Shizuku ऐप में प्रबंधित करें",
-    shizukuBatteryButton = "Shizuku के लिए बैटरी छूट दें",
-    shizukuBatteryDesc = "वायरलेस डिबगिंग में, फ़ोन गहरी नींद में जाने पर Shizuku डिस्कनेक्ट हो सकता है। इसकी बैटरी को भी छूट देने से कनेक्शन बनाए रखने में मदद मिलती है।",
-    languageMenuDesc = "ऐप की भाषा चुनें",
-    appearanceMenuDesc = "थीम, रंग और विज़ुअल इफ़ेक्ट्स",
-    aboutMenuDesc = "ऑप्टिमाइज़ेशन मोड, Shizuku और वर्शन",
-    backAction = "वापस",
-    liquidGlassToggle = "ग्लास इफ़ेक्ट",
-    liquidGlassDesc = "एनिमेटेड बैकग्राउंड और पारभासी ग्लास इफ़ेक्ट। सरल और हल्के लुक के लिए इसे बंद करें।",
-    glassOpacityLabel = { pct -> "ग्लास पारदर्शिता: $pct%" },
-    glassOpacityDesc = "कार्ड्स को अधिक पारदर्शी (अधिक ग्लास जैसा) या अधिक ठोस (फ़ोन के लिए हल्का) बनाने के लिए खींचें।",
-    addAppButton = "ऐप जोड़ें",
-    addAppDialogTitle = "ऐप खोजें",
-    addAppSearchPlaceholder = "नाम से खोजें...",
-    addAppEmpty = "कोई ऐप नहीं मिला।",
-    refreshAppsButton = "रीफ़्रेश करें",
-    addAppConfirmButton = { n -> "सूची में जोड़ें ($n)" },
-    completedStatus = "पूर्ण",
-    termsSection = "उपयोग की शर्तें और ज़िम्मेदारी",
-    termsMenuDesc = "जोखिम, सीमाएं और उपयोगकर्ता की ज़िम्मेदारी",
+성능 모드 및 시스템 앱 제거
+이 두 기능은 위에서 설명한 것과 동일한 Shizuku 접근 권한을 사용해 Android 시스템 설정을 변경하거나 사전 설치된 앱을 제거할 수 있습니다. 시스템 앱 제거는 되돌릴 수 있지만("제거됨"에 보관되어 복원 가능), 일부 성능 조정이나 위험으로 표시된 앱의 제거는 부주의하게 사용할 경우 기기의 안정성에 영향을 줄 수 있습니다. 본인 책임하에 사용하세요."""
+}
+
+val HindiStrings = Strings().apply {
+    navHome = "होम"
+    navOptimize = "ऑप्टिमाइज़ करें"
+    navSchedule = "शेड्यूल"
+    navSettings = "सेटिंग्स"
+    topBarTitle = "Droid Optimizer"
+
+    systemStatus = "सिस्टम स्थिति"
+    readyToOptimize = "ऑप्टिमाइज़ करने के लिए तैयार"
+    waitingShizukuPermission = "Shizuku अनुमति की प्रतीक्षा में"
+    shizukuNotFound = "Shizuku नहीं मिला"
+    shizukuDisabled = "Shizuku अक्षम है"
+    shizukuConnecting = "Shizuku से कनेक्ट हो रहा है..."
+    appsDetected = { count -> "$count ऐप्स मिले" }
+    grantShizukuAccess = "Shizuku के ज़रिए एक्सेस दें"
+    modeSpeedNormalTitle = "त्वरित ऑप्टिमाइज़ेशन"
+    modeSpeedNormalDesc = "उपयोग के आधार पर ऑप्टिमाइज़ेशन, तेज़ सेटअप और संतुलित प्रदर्शन।"
+    aboutSpeedNormalDesc = "ART के डिफ़ॉल्ट speed-profile मोड का उपयोग करता है: ऐप की वास्तविक उपयोग प्रोफ़ाइल के अनुसार, केवल उपयोग के दौरान पहचाने गए \"हॉट\" कोड हिस्सों को कंपाइल करता है। तेज़ी से तैयार होता है - यह वही है जो Android खुद पृष्ठभूमि में सामान्य रूप से करता है।"
+    modeSpeedCompleteTitle = "पूर्ण ऑप्टिमाइज़ेशन"
+    modeSpeedCompleteDesc = "अधिकतम ऑप्टिमाइज़ेशन, कंपाइल समय अधिक लेकिन बेहतर रनटाइम प्रदर्शन।"
+    aboutSpeedCompleteDesc = "speed मोड का उपयोग करता है: पूर्ण, आक्रामक AOT कंपाइलेशन, पूरे ऐप को एक साथ फिर से कंपाइल करता है (उपयोग प्रोफ़ाइल पर निर्भर नहीं)। अधिक समय लगता है, लेकिन प्रदर्शन को अधिकतम करता है क्योंकि बाद में कुछ भी इंटरप्रेटेड/जस्ट-इन-टाइम नहीं रहता।"
+    modeExtremeTitle = "एक्सट्रीम ऑप्टिमाइज़ेशन"
+    modeExtremeDesc = "Android जितना प्रदर्शन दे सकता है, उतना अधिकतम - बिना किसी अपवाद के सब कुछ कंपाइल करता है।"
+    aboutExtremeDesc = "everything मोड का उपयोग करता है: ART का सबसे आक्रामक कंपाइलेशन फ़िल्टर, जो लगभग हर मेथड को AOT कंपाइल करने के लिए मजबूर करता है, यहां तक कि जिन्हें speed मोड सामान्य रूप से छोड़ देता है (जैसे बहुत बड़े मेथड)। पूर्ण मोड से अधिक समय लगता है, लेकिन जितना संभव हो उतना अंतिम प्रदर्शन निचोड़ लेता है।"
+    optimizeNow = "अभी ऑप्टिमाइज़ करें"
+
+    globalStatus = "समग्र स्थिति"
+    percentCompleted = { pct -> "$pct% पूर्ण" }
+    processing = "प्रोसेस हो रहा है"
+    paused = "रोका गया"
+    stopped = "रुका हुआ"
+    optimizingCount = { done, total -> "$total में से $done ऐप्स ऑप्टिमाइज़ हो रहे हैं..." }
+    newOptimization = "नया ऑप्टिमाइज़ेशन"
+    pauseOptimization = "ऑप्टिमाइज़ेशन रोकें"
+    startOptimization = "ऑप्टिमाइज़ेशन शुरू करें"
+    statusOptimized = { mode -> "ऑप्टिमाइज़ हो गया ($mode)" }
+    statusSkipped = "छोड़ा गया (पहले से ऑप्टिमाइज़)"
+    statusError = "कंपाइल त्रुटि"
+    statusOptimizing = "कंपाइल हो रहा है..."
+    statusWaiting = "कतार में..."
+    statusPending = "प्रतीक्षा में..."
+    appDetailPackage = "पैकेज"
+    appDetailMode = "उपयोग किया गया मोड"
+    appDetailTimestamp = "ऑप्टिमाइज़ किया गया"
+    appDetailLog = "कमांड आउटपुट (pm compile)"
+    appDetailNoLog = "अभी तक ऑप्टिमाइज़ नहीं हुआ - दिखाने के लिए कोई कमांड आउटपुट नहीं है।"
+    appDetailClose = "बंद करें"
+    selectedCount = { n -> "$n चयनित" }
+    cancelSelection = "रद्द करें"
+    optimizeSelected = { n -> "चयनित को ऑप्टिमाइज़ करें ($n)" }
+    addToExceptions = "अपवाद सूची में जोड़ें"
+    removeFromExceptions = "अपवाद सूची से हटाएं"
+    excludedLabel = "ऑप्टिमाइज़ नहीं किया जाएगा"
+    exceptionListButton = { n -> "अपवाद ($n)" }
+    exceptionListTitle = "अपवाद सूची"
+    exceptionListEmpty = "अपवाद सूची में कोई ऐप नहीं है।"
+    removeAction = "हटाएं"
+    addSelectionToExceptions = "चयन को अपवादों में जोड़ें"
+    removeSelectedExceptions = "चयनित हटाएं"
+    exceptionSelectedCount = { n -> "$n चयनित" }
+    removeSelectionFromList = "सूची से हटाएं"
+    restrictedAppsButton = "प्रतिबंधित ऐप्स"
+    restrictedAppsCount = { n -> "प्रतिबंधित ऐप्स ($n)" }
+    systemAppsButton = "सिस्टम ऐप्स"
+    searchAppsButton = "खोजें"
+    selectAllButton = "सभी चुनें"
+    deselectAllButton = "सभी अचयनित करें"
+
+    settingsTitle = "सेटिंग्स"
+    settingsSubtitle = "सिस्टम प्राथमिकताएं और एकीकरण विकल्प समायोजित करें।"
+    systemIntegration = "सिस्टम एकीकरण"
+    shizukuStatus = "Shizuku स्थिति"
+    shizukuStatusDesc = "सुरक्षित सिस्टम API तक पहुंच।"
+    shizukuActive = "सक्रिय"
+    shizukuInactive = "निष्क्रिय"
+    shizukuAuthorize = "अनुमति दें"
+    shizukuInstall = "इंस्टॉल करें"
+    includeSystemApps = "सिस्टम ऐप्स शामिल करें"
+    languageSection = "भाषा"
+    langPortuguese = "पुर्तगाली (ब्राज़ील)"
+    langEnglish = "अंग्रेज़ी"
+    langSpanish = "स्पेनिश"
+    langRomanian = "रोमानियाई"
+    langFrench = "फ़्रेंच"
+    langChinese = "चीनी"
+    langJapanese = "जापानी"
+    langKorean = "कोरियाई"
+    langHindi = "हिंदी"
+    langPortugal = "पुर्तगाली (पुर्तगाल)"
+    scheduleTitle = "शेड्यूल"
+    scheduleSubtitle = "अपनी पसंद के ऐप्स से समूह बनाएं और अपनी पसंद का समय सेट करें, ताकि वे खुद ऑप्टिमाइज़ हो जाएं।"
+    scheduleWarningTitle = "चेतावनी: वायरलेस डिबगिंग"
+    scheduleWarningDesc = "यदि आप वायरलेस डिबगिंग के ज़रिए Shizuku सक्रिय करते हैं, तो फ़ोन के गहरी नींद में जाने पर शेड्यूल देर से चल सकते हैं (Shizuku का कनेक्शन टूट सकता है)। ऐप हर 15 मिनट में स्वचालित रूप से फिर से कोशिश करता है। रूट या USB केबल के साथ ऐसा नहीं होता।"
+    scheduleExactAlarmWarningTitle = "सटीक अलार्म अनुमति आवश्यक"
+    scheduleExactAlarmWarningDesc = "शेड्यूल को सही मिनट पर चलाने के लिए (सिर्फ हर ~15 मिनट में नहीं), Android 12 से एक अतिरिक्त अनुमति की आवश्यकता होती है।"
+    scheduleExactAlarmWarningButton = "अनुमति दें"
+    scheduleGroupsSection = "समूह"
+    scheduleCreateGroupButton = "समूह बनाएं"
+    scheduleGroupsEmpty = "अभी तक कोई समूह नहीं है। शुरू करने के लिए अपनी पसंद के नाम से एक समूह बनाएं।"
+    scheduleGroupNamePlaceholder = "समूह के लिए एक नाम चुनें"
+    scheduleAppsCount = { n -> "$n ऐप" }
+    scheduleListSection = "शेड्यूल सूची"
+    scheduleCreateButton = "शेड्यूल बनाएं"
+    scheduleNeedsGroupFirst = "समय शेड्यूल करने से पहले एक समूह बनाएं।"
+    scheduleListEmpty = "अभी तक कोई शेड्यूल सेट नहीं है।"
+    scheduleEveryDay = "हर दिन"
+    scheduleNamePlaceholder = "इस शेड्यूल के लिए एक नाम चुनें"
+    scheduleTimeLabel = "समय"
+    scheduleDaysLabel = "सप्ताह के दिन"
+    scheduleDaysHint = "हर दिन चलाने के लिए सब कुछ अनचेक छोड़ दें।"
+    scheduleModeLabel = "ऑप्टिमाइज़ेशन मोड"
+    scheduleSecondsLabel = "सेकंड"
+    scheduleEnabledLabel = "शेड्यूल सक्षम"
+    scheduleSaveButton = "शेड्यूल सहेजें"
+    scheduleHistorySection = "इतिहास"
+    scheduleHistoryEmpty = "अभी तक कोई शेड्यूल नहीं चला है।"
+    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok सफल, $err त्रुटि/त्रुटियां" else "$ok सफल" }
+    scheduleClearHistoryButton = "साफ़ करें"
+    appearance = "दिखावट"
+    darkMode = "डार्क मोड"
+    lightMode = "लाइट मोड"
+    aboutSection = "ऐप के बारे में"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "OtimizadorDroid को बिना सीधे root के उन्नत ऑप्टिमाइज़ेशन कार्य करने देता है।"
+    appVersionLabel = "ऐप वर्शन"
+    manageInShizukuApp = "Shizuku ऐप में प्रबंधित करें"
+    shizukuBatteryButton = "Shizuku के लिए बैटरी छूट दें"
+    shizukuBatteryDesc = "वायरलेस डिबगिंग में, फ़ोन गहरी नींद में जाने पर Shizuku डिस्कनेक्ट हो सकता है। इसकी बैटरी को भी छूट देने से कनेक्शन बनाए रखने में मदद मिलती है।"
+    languageMenuDesc = "ऐप की भाषा चुनें"
+    appearanceMenuDesc = "थीम, रंग और विज़ुअल इफ़ेक्ट्स"
+    aboutMenuDesc = "ऑप्टिमाइज़ेशन मोड, Shizuku और वर्शन"
+    backAction = "वापस"
+    liquidGlassToggle = "ग्लास इफ़ेक्ट"
+    liquidGlassDesc = "एनिमेटेड बैकग्राउंड और पारभासी ग्लास इफ़ेक्ट। सरल और हल्के लुक के लिए इसे बंद करें।"
+    glassOpacityLabel = { pct -> "ग्लास पारदर्शिता: $pct%" }
+    glassOpacityDesc = "कार्ड्स को अधिक पारदर्शी (अधिक ग्लास जैसा) या अधिक ठोस (फ़ोन के लिए हल्का) बनाने के लिए खींचें।"
+    addAppButton = "ऐप जोड़ें"
+    addAppDialogTitle = "ऐप खोजें"
+    addAppSearchPlaceholder = "नाम से खोजें..."
+    addAppEmpty = "कोई ऐप नहीं मिला।"
+    refreshAppsButton = "रीफ़्रेश करें"
+    addAppConfirmButton = { n -> "सूची में जोड़ें ($n)" }
+    completedStatus = "पूर्ण"
+    termsSection = "उपयोग की शर्तें और ज़िम्मेदारी"
+    termsMenuDesc = "जोखिम, सीमाएं और उपयोगकर्ता की ज़िम्मेदारी"
     termsBody = """OtimizadorDroid, Shizuku के माध्यम से आपके Android सिस्टम पर वास्तविक कार्य करता है, जिसमें उन्नत शेल अनुमतियों के साथ ऐप्स को फिर से कंपाइल करना (pm compile) शामिल है। इस ऐप का उपयोग करके, आप स्वीकार करते हैं कि:
 
 • पूर्ण और एक्सट्रीम ऑप्टिमाइज़ेशन दोनों में समय लग सकता है और रीकंपाइलेशन के दौरान बैटरी/CPU का उपयोग हो सकता है - खासकर एक्सट्रीम, क्योंकि यह बिना किसी अपवाद के लगभग हर चीज़ को फिर से कंपाइल करता है।
 • हालांकि Android इन कार्यों को सुरक्षित रूप से संभालता है, प्रक्रिया को बीच में रोकने से किसी ऐप का ऑप्टिमाइज़ेशन अस्थायी रूप से अधूरा रह सकता है (कोई स्थायी नुकसान नहीं)।
 • गलती से किसी सिस्टम ऐप को बाहर करने से उसके काम करने के तरीके पर कोई असर नहीं पड़ता - बहिष्करण केवल रीकंपाइलेशन को रोकता है, यह कभी भी किसी चीज़ को अनइंस्टॉल या अक्षम नहीं करता।
 • यह ऐप Google, Android Open Source Project, या Shizuku प्रोजेक्ट से संबद्ध नहीं है।
-• उपयोग पूरी तरह से आपकी अपनी ज़िम्मेदारी पर है। डेवलपर इस ऐप के उपयोग से उत्पन्न किसी भी अस्थिरता, अस्थायी धीमेपन, या अन्य दुष्प्रभाव के लिए उत्तरदायी नहीं है।""",
-    termsAcceptButton = "ठीक है, मैं समझता/समझती हूं और स्वीकार करता/करती हूं",
-    termsGateTitle = "शुरू करने से पहले",
-    debugLogToggle = "डिबग लॉग रिकॉर्ड करें",
-    debugLogDesc = "किसी समस्या को दोबारा उत्पन्न करने से पहले चालू करें और बाद में बंद करें। फिर सब कुछ .txt फ़ाइल में सहेजने के लिए नीचे \"लॉग्स एक्सपोर्ट करें\" का उपयोग करें।",
-    debugLogSection = "डिबग लॉग",
-    debugLogMenuDesc = "समस्याओं का निदान करने के लिए चालू करें और परिणाम एक्सपोर्ट करें",
-    debugLogRecordingIndicator = "लॉग रिकॉर्ड हो रहा है",
-    notificationPermissionTitle = "सूचनाएं",
-    notificationPermissionDesc = "OtimizadorDroid वास्तव में पृष्ठभूमि में ऑप्टिमाइज़ेशन चलाता है, भले ही स्क्रीन बंद हो। आपको प्रगति दिखाने के लिए हमें सूचना दिखाने की अनुमति चाहिए।",
-    notificationPermissionContinue = "जारी रखें",
-    batteryOptimizationButton = "बैटरी ऑप्टिमाइज़ेशन",
-    batteryOptimizationDesc = "कुछ फ़ोन (Xiaomi, Samsung, आदि) स्क्रीन बंद होने पर ऑप्टिमाइज़ेशन के दौरान ऐप को बंद कर देते हैं, भले ही सूचना सक्रिय हो। प्रक्रिया को भरोसेमंद तरीके से पूरा करने के लिए यहां छूट दें।",
-    batteryOptimizationActive = "सक्रिय",
-    batteryOptimizationInactive = "निष्क्रिय",
-    batteryOptimizationActivate = "सक्रिय करें",
-    keepScreenOnToggle = "ऑप्टिमाइज़ेशन के दौरान स्क्रीन चालू रखें",
-    keepScreenOnDesc = "कुछ सेकंड बाद स्क्रीन धुंधली होकर बंद जैसी दिख सकती है, ये सिर्फ बैटरी बचाने के लिए है - लेकिन फ़ोन असल में लॉक या गहरी नींद में नहीं जाता, इसलिए ऑप्टिमाइज़ेशन सामान्य रूप से चलता रहता है। उन फ़ोन के लिए अनुशंसित है जो स्क्रीन लॉक होने पर ठीक से काम नहीं करते। ज़्यादातर फ़ोन को इसकी ज़रूरत नहीं होती।",
-    keepScreenOnMenuDesc = "स्क्रीन बंद होने पर ऑप्टिमाइज़ेशन रुकने से बचाता है",
-    screenDimDelayLabel = { s -> "$s सेकंड बाद धुंधला करें" },
-    screenDimDelayDesc = "इस समय के बाद, स्क्रीन तुरंत काली हो जाती है - लेकिन डिवाइस असल में लॉक या स्लीप हुए बिना जागता रहता है।",
-    screenDimOnlyWhileOptimizingWarning = "ध्यान दें: यह सुविधा केवल तब काम करती है जब ऐप वास्तव में ऑप्टिमाइज़ कर रहा हो - इसके अलावा स्क्रीन को चालू नहीं रखती।",
-    exportLogsButton = "डिबग और एरर लॉग एक्सपोर्ट करें",
-    openLogFolderButton = "लॉग फ़ोल्डर खोलें",
-    logsSavedMessage = { filename -> "लॉग $filename में सहेजा गया" },
-    logsSaveFailed = "लॉग सहेजा नहीं जा सका।",
-    exportFolderDefault = "डिफ़ॉल्ट रूप से डाउनलोड फ़ोल्डर में सहेजता है।",
-    changeDownloadFolderButton = "डाउनलोड फ़ोल्डर बदलें",
-    exportFolderCustom = { name -> "यहां सहेजा जा रहा है: $name" },
-    exportFolderReset = "डिफ़ॉल्ट डाउनलोड फ़ोल्डर पर वापस जाएं",
-    privacySection = "गोपनीयता नीति",
-    privacyMenuDesc = "ऐप क्या एक्सेस, स्टोर करता है, और कभी साझा नहीं करता",
+• उपयोग पूरी तरह से आपकी अपनी ज़िम्मेदारी पर है। डेवलपर इस ऐप के उपयोग से उत्पन्न किसी भी अस्थिरता, अस्थायी धीमेपन, या अन्य दुष्प्रभाव के लिए उत्तरदायी नहीं है।"""
+    termsAcceptButton = "ठीक है, मैं समझता/समझती हूं और स्वीकार करता/करती हूं"
+    termsGateTitle = "शुरू करने से पहले"
+    debugLogToggle = "डिबग लॉग रिकॉर्ड करें"
+    debugLogDesc = "किसी समस्या को दोबारा उत्पन्न करने से पहले चालू करें और बाद में बंद करें। फिर सब कुछ .txt फ़ाइल में सहेजने के लिए नीचे \"लॉग्स एक्सपोर्ट करें\" का उपयोग करें।"
+    debugLogSection = "डिबग लॉग"
+    debugLogMenuDesc = "समस्याओं का निदान करने के लिए चालू करें और परिणाम एक्सपोर्ट करें"
+    debugLogRecordingIndicator = "लॉग रिकॉर्ड हो रहा है"
+    notificationPermissionTitle = "सूचनाएं"
+    notificationPermissionDesc = "OtimizadorDroid वास्तव में पृष्ठभूमि में ऑप्टिमाइज़ेशन चलाता है, भले ही स्क्रीन बंद हो। आपको प्रगति दिखाने के लिए हमें सूचना दिखाने की अनुमति चाहिए।"
+    notificationPermissionContinue = "जारी रखें"
+    batteryOptimizationButton = "बैटरी ऑप्टिमाइज़ेशन"
+    batteryOptimizationDesc = "कुछ फ़ोन (Xiaomi, Samsung, आदि) स्क्रीन बंद होने पर ऑप्टिमाइज़ेशन के दौरान ऐप को बंद कर देते हैं, भले ही सूचना सक्रिय हो। प्रक्रिया को भरोसेमंद तरीके से पूरा करने के लिए यहां छूट दें।"
+    batteryOptimizationActive = "सक्रिय"
+    batteryOptimizationInactive = "निष्क्रिय"
+    batteryOptimizationActivate = "सक्रिय करें"
+    keepScreenOnToggle = "ऑप्टिमाइज़ेशन के दौरान स्क्रीन चालू रखें"
+    keepScreenOnDesc = "कुछ सेकंड बाद स्क्रीन धुंधली होकर बंद जैसी दिख सकती है, ये सिर्फ बैटरी बचाने के लिए है - लेकिन फ़ोन असल में लॉक या गहरी नींद में नहीं जाता, इसलिए ऑप्टिमाइज़ेशन सामान्य रूप से चलता रहता है। उन फ़ोन के लिए अनुशंसित है जो स्क्रीन लॉक होने पर ठीक से काम नहीं करते। ज़्यादातर फ़ोन को इसकी ज़रूरत नहीं होती।"
+    keepScreenOnMenuDesc = "स्क्रीन बंद होने पर ऑप्टिमाइज़ेशन रुकने से बचाता है"
+    screenDimDelayLabel = { s -> "$s सेकंड बाद धुंधला करें" }
+    screenDimDelayDesc = "इस समय के बाद, स्क्रीन तुरंत काली हो जाती है - लेकिन डिवाइस असल में लॉक या स्लीप हुए बिना जागता रहता है।"
+    screenDimOnlyWhileOptimizingWarning = "ध्यान दें: यह सुविधा केवल तब काम करती है जब ऐप वास्तव में ऑप्टिमाइज़ कर रहा हो - इसके अलावा स्क्रीन को चालू नहीं रखती।"
+    exportLogsButton = "डिबग और एरर लॉग एक्सपोर्ट करें"
+    openLogFolderButton = "लॉग फ़ोल्डर खोलें"
+    logsSavedMessage = { filename -> "लॉग $filename में सहेजा गया" }
+    logsSaveFailed = "लॉग सहेजा नहीं जा सका।"
+    exportFolderDefault = "डिफ़ॉल्ट रूप से डाउनलोड फ़ोल्डर में सहेजता है।"
+    changeDownloadFolderButton = "डाउनलोड फ़ोल्डर बदलें"
+    exportFolderCustom = { name -> "यहां सहेजा जा रहा है: $name" }
+    exportFolderReset = "डिफ़ॉल्ट डाउनलोड फ़ोल्डर पर वापस जाएं"
+    privacySection = "गोपनीयता नीति"
+    privacyMenuDesc = "ऐप क्या एक्सेस, स्टोर करता है, और कभी साझा नहीं करता"
     privacyBody = """OTIMIZADORDROID गोपनीयता नीति
 
 1. ऐप जिन डेटा तक पहुंचता है
@@ -2355,15 +4516,15 @@ OtimizadorDroid आपके किसी भी डेटा को तीस�
 चूंकि सभी डेटा केवल आपके फ़ोन पर रहता है, आपके पास पूर्ण नियंत्रण है: आप किसी भी समय Android की सेटिंग्स के माध्यम से ऐप का कैश/डेटा साफ़ कर सकते हैं, जिससे स्थानीय रूप से संग्रहीत सब कुछ मिट जाता है। ऐप को अनइंस्टॉल करने से सभी डेटा भी साथ में हट जाता है।
 
 8. परिवर्तन
-यदि भविष्य में ऐप नए डेटा तक पहुंचना शुरू करता है तो इस नीति को अपडेट किया जा सकता है; नवीनतम संस्करण हमेशा यहां, ऐप के भीतर उपलब्ध रहेगा।""",
-    dataSafetySection = "डेटा सुरक्षा",
+यदि भविष्य में ऐप नए डेटा तक पहुंचना शुरू करता है तो इस नीति को अपडेट किया जा सकता है; नवीनतम संस्करण हमेशा यहां, ऐप के भीतर उपलब्ध रहेगा।"""
+    dataSafetySection = "डेटा सुरक्षा"
     dataSafetyBody = """डेटा सुरक्षा सारांश
 
 • डेटा संग्रह: OtimizadorDroid कोई व्यक्तिगत डेटा (नाम, ईमेल, फ़ोन, स्थान, संपर्क, फ़ोटो, आदि) एकत्र नहीं करता।
 
 • डिवाइस पर प्रोसेस किया गया डेटा: इंस्टॉल किए गए ऐप्स की सूची और ऑप्टिमाइज़ेशन स्थिति - केवल स्थानीय रूप से प्रोसेस और संग्रहीत, फ़ोन के बाहर कभी नहीं भेजा जाता।
 
-• इंटरनेट कनेक्शन: ऐप इंटरनेट अनुमति का अनुरोध नहीं करता और किसी भी सर्वर से कनेक्ट नहीं हो सकता।
+• इंटरनेट कनेक्शन: केवल GitHub (github.com) से ऐप अपडेट जाँचने और डाउनलोड करने के लिए उपयोग होता है। आपका कोई डेटा नहीं भेजा जाता।
 
 • तीसरे पक्ष के साथ साझाकरण: कोई नहीं। कोई विज्ञापन, एनालिटिक्स, या ट्रैकिंग SDK नहीं।
 
@@ -2373,8 +4534,8 @@ OtimizadorDroid आपके किसी भी डेटा को तीस�
 
 • तकनीकी लॉग (डिबग/एरर): केवल तभी मौजूद होते हैं जब आप उन्हें मैन्युअल रूप से चालू करते हैं। चालू होने पर, यह ऐप में की गई कार्रवाइयों (जैसे सूची या प्रतिबंधित ऐप्स से ऐप्स जोड़ना/हटाना) और आपके डिवाइस की अपनी जानकारी (ब्रांड, मॉडल और Android वर्शन) को भी रिकॉर्ड करता है, केवल उस डिवाइस से जुड़ी समस्याओं का निदान करने में मदद के लिए। यह स्थानीय रूप से सहेजा रहता है, और केवल तभी डिवाइस छोड़ता है जब आप स्वयं फ़ाइल एक्सपोर्ट और साझा करते हैं।
 
-यह सारांश ऐप के कोड के वास्तविक व्यवहार को सटीक रूप से दर्शाता है और Google Play Console के "डेटा सुरक्षा" अनुभाग को भरते समय संदर्भ के रूप में उपयोग किया जा सकता है।""",
-    shizukuInfoSection = "Shizuku के बारे में",
+यह सारांश ऐप के कोड के वास्तविक व्यवहार को सटीक रूप से दर्शाता है और Google Play Console के "डेटा सुरक्षा" अनुभाग को भरते समय संदर्भ के रूप में उपयोग किया जा सकता है।"""
+    shizukuInfoSection = "Shizuku के बारे में"
     shizukuInfoBody = """Shizuku क्या है
 
 Shizuku एक तृतीय-पक्ष, ओपन-सोर्स प्रोजेक्ट है जो सामान्य ऐप्स को वे Android सिस्टम कार्य करने देता है जिनके लिए आमतौर पर root की आवश्यकता होती - जैसे ऐप्स को फिर से कंपाइल करना (`pm compile` कमांड) - उसी एक्सेस स्तर का उपयोग करते हुए जो आपके कंप्यूटर को ADB के माध्यम से जुड़े होने पर प्राप्त होता है।
@@ -2389,199 +4550,439 @@ OtimizadorDroid, Shizuku प्रोजेक्ट या इसके डे�
 यह कनेक्शन पूरी तरह से आपके डिवाइस पर होता है, इसमें इंटरनेट शामिल नहीं होता। OtimizadorDroid को केवल उस कमांड का टेक्स्ट आउटपुट (जैसे सफलता या त्रुटि) वापस मिलता है, इससे अधिक कुछ नहीं।
 
 ज़िम्मेदारी
-Shizuku का अपना कोड, गोपनीयता नीति, और शर्तें हैं - हम अनुशंसा करते हैं कि इसके आंतरिक कार्य के विवरण के लिए सीधे Shizuku प्रोजेक्ट से जांच करें। OtimizadorDroid केवल यह जिम्मेदार है कि यह ऊपर वर्णित अनुसार Shizuku के सार्वजनिक API का उपयोग कैसे करता है।""",
-)
+Shizuku का अपना कोड, गोपनीयता नीति, और शर्तें हैं - हम अनुशंसा करते हैं कि इसके आंतरिक कार्य के विवरण के लिए सीधे Shizuku प्रोजेक्ट से जांच करें। OtimizadorDroid केवल यह जिम्मेदार है कि यह ऊपर वर्णित अनुसार Shizuku के सार्वजनिक API का उपयोग कैसे करता है।"""
 
-val PortugalStrings = Strings(
-    navHome = "Início",
-    navOptimize = "Otimizar",
-    navSchedule = "Agendar",
-    navSettings = "Definições",
-    topBarTitle = "Droid Optimizer",
+    navPerformance = "परफॉर्मेंस"
+    navDebloat = "हटाएं"
 
-    systemStatus = "Estado do Sistema",
-    readyToOptimize = "Pronto a Otimizar",
-    waitingShizukuPermission = "A aguardar permissão do Shizuku",
-    shizukuNotFound = "Shizuku não encontrado",
-    shizukuDisabled = "Shizuku desativado",
-    shizukuConnecting = "A ligar ao Shizuku...",
-    appsDetected = { count -> "$count aplicações detetadas" },
-    grantShizukuAccess = "Conceder acesso via Shizuku",
-    modeSpeedNormalTitle = "Otimização Rápida",
-    modeSpeedNormalDesc = "Otimização baseada na utilização, configuração rápida e desempenho equilibrado.",
-    aboutSpeedNormalDesc = "Utiliza o modo speed-profile predefinido do ART: guiado pelo perfil real de utilização da aplicação, compila apenas os trechos \"ativos\" identificados enquanto a usa. Mais rápido de gerar - é o que o próprio Android já faz sozinho em segundo plano normalmente.",
-    modeSpeedCompleteTitle = "Otimização Completa",
-    modeSpeedCompleteDesc = "Otimização máxima, com tempo de compilação mais longo e melhor desempenho em execução.",
-    aboutSpeedCompleteDesc = "Utiliza o modo speed: compilação AOT completa e agressiva, recompila a aplicação inteira de uma vez (não depende do perfil de utilização). Demora mais, mas maximiza o desempenho porque nada fica interpretado/just-in-time depois.",
-    modeExtremeTitle = "Otimização Extrema",
-    modeExtremeDesc = "O máximo que o Android consegue extrair de performance - compila absolutamente tudo, sem exceção.",
-    aboutExtremeDesc = "Usa o modo everything: o filtro de compilação mais agressivo do ART, força a compilação AOT de literalmente todos os métodos, inclusive os que o próprio modo speed normalmente salta (métodos muito grandes, por exemplo). Demora mais do que o modo Completo, mas espreme o último pouco de desempenho possível.",
-    optimizeNow = "Otimizar Agora",
+    performanceTitle = "परफॉर्मेंस मोड"
+    performanceSystemSection = "सिस्टम समायोजन"
+    performanceRendererTitle = "रेंडरिंग इंजन"
+    performanceRendererDesc = "ऐप्स का इंटरफ़ेस बनाने वाला ग्राफ़िक्स बैकएंड (HWUI) चुनें। स्वचालित में Android खुद तय करता है; किसी एक को जबरदस्ती चुनने से डिवाइस के अनुसार स्मूदनेस और बैटरी खपत बदल सकती है।"
+    performanceRendererAuto = "स्वचालित"
+    performanceRendererOpenGl = "OpenGL (संगतता)"
+    performanceRendererVulkan = "Vulkan (परफॉर्मेंस)"
+    performanceRefreshRateTitle = "रिफ्रेश रेट"
+    performanceRefreshRateDesc = "स्क्रीन की Hz सीमा सेट करता है। बैटरी सेवर इसे 60Hz पर लॉक करता है; अधिकतम स्मूदनेस इसे डिवाइस द्वारा समर्थित अधिकतम तक बढ़ाता है।"
+    performanceRefreshAuto = "स्वचालित"
+    performanceRefreshBattery = "बैटरी सेवर"
+    performanceRefreshSmooth = "अधिकतम स्मूदनेस"
+    performancePerAppSection = "ऐप के अनुसार समायोजन"
+    performanceAngleTitle = "ग्राफ़िक्स ड्राइवर"
+    performanceAngleDesc = "चुने गए ऐप को डिवाइस के मूल ड्राइवर के बजाय ANGLE ग्राफ़िक्स ड्राइवर इस्तेमाल करने के लिए बाध्य करता है - कुछ गेम्स में रुकावट या विज़ुअल गड़बड़ी ठीक करने में मदद कर सकता है।"
+    performancePriorityTitle = "बैकग्राउंड प्राथमिकता"
+    performancePriorityDesc = "चुने गए ऐप को सिस्टम की स्लीप स्थिति (Doze/App Standby) से बाहर रखता है, ताकि वह बैकग्राउंड में भी तेज़ी से प्रतिक्रिया देता रहे।"
+    performanceSearchApps = "ऐप खोजें..."
+    performanceNoApps = "कोई ऐप नहीं मिला।"
+    performanceShizukuRequiredNote = "इन समायोजनों के लिए Shizuku कनेक्टेड होना ज़रूरी है - लागू करने के लिए होम स्क्रीन पर एक्सेस दें।"
+    performanceHubHwuiDesc = "रेंडरर, कैश और हार्डवेयर ओवरले।"
+    performanceHubGraphicsApi = "ग्राफ़िक्स API बदलें"
+    performanceHubGraphicsApiDesc = "हर ऐप को ANGLE या नेटिव ग्राफ़िक्स ड्राइवर इस्तेमाल करने पर मजबूर करें।"
+    performanceHubRefreshRateDesc = "सिस्टम की न्यूनतम और अधिकतम दर, साथ ही हर ऐप के लिए अलग दर।"
+    performanceHubThreads = "ऐप के अनुसार थ्रेड्स"
+    performanceHubThreadsDesc = "हर ऐप की बैकग्राउंड शेड्यूलिंग प्राथमिकता।"
+    hwuiResetTitle = "HWUI समायोजन रीसेट करें"
+    hwuiResetDesc = "रेंडरर को सिस्टम डिफ़ॉल्ट पर लौटाता है।"
+    hwuiResetButton = "रीसेट करें"
+    hwuiRestartUiTitle = "System UI रीस्टार्ट करें"
+    hwuiRestartUiDesc = "System UI को रीस्टार्ट करता है ताकि रेंडरर में बदलाव वहाँ भी लागू हो।"
+    hwuiRestartUiButton = "रीस्टार्ट करें"
+    graphicsApiTitle = "ग्राफ़िक्स API बदलें"
+    graphicsApiDesc = "ऐप्स को ANGLE (Vulkan में अनुवादित) या नेटिव GLES/Vulkan ड्राइवर इस्तेमाल करने पर मजबूर करता है।"
+    graphicsApiDefault = "डिफ़ॉल्ट"
+    graphicsApiNative = "नेटिव"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "ऐप के अनुसार रिफ्रेश दर"
+    refreshRatePerAppDesc = "हर ऐप के लिए एक दर चुनें - खोलने पर लागू होती है और बंद करने पर वापस आ जाती है।"
+    refreshRateSystemDefault = "सिस्टम दर"
+    refreshRateMinLabel = "न्यूनतम रेट"
+    refreshRateMaxLabel = "अधिकतम रेट"
+    hwuiApplyingTitle = "रेंडरिंग इंजन लागू हो रहा है..."
+    hwuiApplyingDesc = "कृपया थोड़ा इंतज़ार करें। बदलाव के दौरान स्क्रीन झिलमिला सकती है।"
+    debloatFilterTags = "Tags"
+    debloatFilterSystemApps = "System apps"
+    debloatTagsSearch = "Search tag..."
+    debloatTagsInfoTitle = "About tags"
+    debloatTagsInfoIntro = "Every app has a colored tag showing how safe it is to remove. The warmer the color, the higher the risk."
+    debloatLegendSystem = "Android icon: the app is a system app, meaning it came preinstalled on the device."
+    debloatSystemAppLabel = "System app"
+    debloatUserAppLabel = "Installed by you"
+    debloatSelectWarnTitle = "Heads up before selecting"
+    debloatSelectWarnBody = { app -> "You are selecting \"$app\" to be removed from the device. It only leaves your user profile and can be restored later in the Changed tab, but make sure you do not need it. See its tag below:" }
+    debloatSelectWarnConfirm = "Got it, select"
+    debloatChangedInfo = "Apps you removed are listed here. Tap Restore to bring an app back to the device."
+    debloatColorGreen = "Green"
+    debloatColorBlue = "Blue"
+    debloatColorOrange = "Orange"
+    debloatColorRed = "Red"
+    debloatColorGray = "Gray"
+    permGateTitle = "App permissions"
+    permGateDesc = "Enable the permissions below so OtimizadorDroid can work fully. You can enable them one by one or, with Shizuku authorized, all at once."
+    permSectionTitle = "Permissions"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Required to optimize, uninstall system apps and tune performance, without root."
+    permNotificationsTitle = "Notifications"
+    permNotificationsDesc = "Shows optimization progress while the app is in the background."
+    permBatteryTitle = "No battery restriction"
+    permBatteryDesc = "Stops the system from interrupting optimization with the screen off."
+    permExactAlarmTitle = "Alarms and reminders"
+    permExactAlarmDesc = "Lets scheduled optimizations start at the exact time."
+    permGranted = "Enabled"
+    permEnable = "Enable"
+    permViaShizukuTitle = "Enable everything at once"
+    permViaShizukuDesc = "Shizuku grants notifications, battery and exact alarms in one go, without opening several screens."
+    permViaShizukuNeedsShizuku = "To use this option, first authorize Shizuku in the first row of the list."
+    permEnableAllViaShizuku = "Enable all via Shizuku"
+    permGranting = "Enabling permissions..."
+    permContinue = "Continue"
+    permContinueNote = "You can continue now and enable anything missing later."
+    termsScrollHint = "Scroll to the end of the text to be able to accept."
+    debloatSelectAll = "Select all"
+    debloatSelectAllWarnBody = { n -> "You are about to select ${n} apps with this tag at once. They will be removed from your user profile and can be restored later in the Changed tab. Review the list before removing." }
+    debloatResultTitle = "Removal result"
+    debloatResultRemoved = { n -> "${n} app(s) removed successfully. They are in the Changed tab, where you can restore them." }
+    debloatResultFailedHeader = "Could not remove:"
+    debloatEssentialLabel = "System essential"
+    debloatEssentialNote = "Essential for the device to work. Removing it can freeze the phone, so we ask for an extra confirmation."
+    debloatUserAppRemoveNote = "You installed this app yourself: removal is permanent and it cannot be restored from the Changed tab."
+    threadsTitle = "ऐप के अनुसार थ्रेड्स"
+    threadsDesc = "Android के App Standby के ज़रिए हर ऐप की बैकग्राउंड शेड्यूलिंग प्राथमिकता।"
+    threadsRootNote = "CPU कोर (big.LITTLE) फिक्स करने के लिए रूट चाहिए और यह यहाँ उपलब्ध नहीं है - नीचे दी गई प्राथमिकता ही लागू होती है।"
+    threadsPriorityHigh = "उच्च"
+    threadsPriorityNormal = "सामान्य"
+    threadsPriorityLow = "कम"
+    aboutPerformanceDesc = "उन्नत सिस्टम समायोजन (रेंडरिंग इंजन, रिफ्रेश रेट, ऐप के अनुसार ग्राफ़िक्स ड्राइवर और बैकग्राउंड प्राथमिकता) को एक साथ लाता है - सब कुछ Shizuku के ज़रिए, बिना root के।"
 
-    globalStatus = "ESTADO GLOBAL",
-    percentCompleted = { pct -> "$pct% Concluído" },
-    processing = "A processar",
-    paused = "Em pausa",
-    stopped = "Parado",
-    optimizingCount = { done, total -> "A otimizar $done de $total aplicações..." },
-    newOptimization = "Nova Otimização",
-    pauseOptimization = "Pausar Otimização",
-    startOptimization = "Iniciar Otimização",
-    statusOptimized = { mode -> "Otimizado ($mode)" },
-    statusSkipped = "Ignorado (já otimizado)",
-    statusError = "Erro de compilação",
-    statusOptimizing = "A compilar...",
-    statusWaiting = "Em fila...",
-    statusPending = "A aguardar...",
-    appDetailPackage = "Pacote",
-    appDetailMode = "Modo utilizado",
-    appDetailTimestamp = "Otimizado em",
-    appDetailLog = "Resultado do comando (pm compile)",
-    appDetailNoLog = "Ainda não foi otimizado - sem resultado de comando para mostrar.",
-    appDetailClose = "Fechar",
-    selectedCount = { n -> "$n selecionado(s)" },
-    cancelSelection = "Cancelar",
-    optimizeSelected = { n -> "Otimizar Selecionados ($n)" },
-    addToExceptions = "Adicionar à lista de exceções",
-    removeFromExceptions = "Remover da lista de exceções",
-    excludedLabel = "Não será otimizado",
-    exceptionListButton = { n -> "Exceções ($n)" },
-    exceptionListTitle = "Lista de Exceções",
-    exceptionListEmpty = "Nenhuma aplicação na lista de exceções.",
-    removeAction = "Remover",
-    addSelectionToExceptions = "Adicionar seleção às exceções",
-    removeSelectedExceptions = "Remover Selecionados",
-    exceptionSelectedCount = { n -> "$n selecionado(s)" },
-    removeSelectionFromList = "Remover da lista",
-    restrictedAppsButton = "Aplicações Restritas",
-    restrictedAppsCount = { n -> "Aplicações Restritas ($n)" },
-    systemAppsButton = "Aplicações do Sistema",
-    searchAppsButton = "Pesquisar",
-    selectAllButton = "Selecionar tudo",
-    deselectAllButton = "Desmarcar tudo",
+    debloatTitle = "सिस्टम ऐप्स अनइंस्टॉल करें"
+    debloatSearchApps = "सिस्टम ऐप खोजें..."
+    debloatSectionRemoved = "हटाए गए (बैकअप)"
+    debloatRemovedEmpty = "अभी तक कोई ऐप नहीं हटाया गया।"
+    debloatRemoveButton = "हटाएं"
+    debloatRestoreButton = "पुनर्स्थापित करें"
+    debloatCategoryRecommended = "अनुशंसित"
+    debloatCategoryAdvanced = "उन्नत"
+    debloatCategoryExpert = "विशेषज्ञ"
+    debloatCategoryRisky = "जोखिम भरा"
+    debloatCategoryUnknown = "असूचीबद्ध"
+    debloatCategoryDescRecommended = "जाना-पहचाना ब्लोटवेयर - ज़्यादातर लोगों के लिए हटाना सुरक्षित है।"
+    debloatCategoryDescAdvanced = "एक वास्तविक सुविधा हटती है, लेकिन इसे दूसरे ऐप से बदला जा सकता है।"
+    debloatCategoryDescExpert = "इसे तभी हटाएं जब आपको पूरा यकीन हो कि यह ऐप क्या करता है।"
+    debloatCategoryDescRisky = "फ़ोन की मुख्य सुविधाओं को बिगाड़ सकता है - अपने जोखिम पर हटाएं।"
+    debloatCategoryDescUnknown = "अभी तक हमारी सूची में शामिल नहीं है - विशेषज्ञ जितनी ही सावधानी बरतें।"
+    debloatConfirmRemoveTitle = "ऐप हटाएं?"
+    debloatConfirmRemoveMessage = { app -> "\"$app\" हटाएं? यह हटाए गए (बैकअप) में सुरक्षित रहता है और कभी भी पुनर्स्थापित किया जा सकता है।" }
+    debloatConfirmRestoreMessage = { app -> "\"$app\" को डिवाइस पर पुनर्स्थापित करें?" }
+    debloatRiskyWarningTitle = "चेतावनी: जोखिम भरा ऐप"
+    debloatRiskyWarningBody = "जोखिम भरा के रूप में चिह्नित ऐप्स Android की मुख्य सुविधाओं का हिस्सा हैं। इनमें से किसी एक को हटाने से सिस्टम, स्क्रीन अटक सकती है, या डिवाइस सामान्य रूप से बूट होना भी बंद हो सकता है। तभी आगे बढ़ें जब आपको पूरी तरह पता हो कि आप क्या कर रहे हैं।"
+    debloatRiskyWarningCheckbox = "मैं जोखिम समझता/समझती हूं और ज़िम्मेदारी लेता/लेती हूं"
+    debloatConfirmButton = "पुष्टि करें"
+    debloatCancelButton = "रद्द करें"
+    debloatStatusRemoved = "हटाया गया"
+    debloatFilterRisk = "जोखिम"
+    debloatFilterStatus = "स्थिति"
+    debloatFilterAll = "सभी"
+    debloatFilterHideProtected = "सुरक्षित छिपाएँ"
+    debloatFilterChanged = "बदले गए"
+    whatsNewTitle = "What's new"
+    whatsNewButton = "What's new"
+    whatsNewClose = "Got it"
+    whatsNewBody = "## Performance Mode\n• Graphics Rendering: pick Automatic, OpenGL or Vulkan and test it with a button that reads the real renderer.\n• Graphics API Mode per app, with an “applying” screen when you change it.\n• Clean Memory: closes, force-stops and removes from Recents the apps open in the background.\n• Clean Cache: clears the cache of all apps at once and shows the space freed.\n• Refresh Rate with minimum and maximum, global or per app, and a live reading of the current screen rate.\n• Density (DPI) for the whole phone or per app, with a 10-second revert countdown.\n• Emergency mode: after a reboot, rendering and graphics API go back to normal.\n• Quick Settings tiles: long-press Graphics Rendering or Clean Memory to add them.\n\n## Uninstall System Apps\n• Large catalog (Canta, UAD-ng and App Manager) with Recommended, Advanced, Careful, Risky and Uncatalogued tags.\n• System apps are hidden by default and ask for a risk confirmation to show.\n• Restore backup of removed apps.\n• Also works on Android 17.\n\n## Shizuku\n• Dog mode: re-enables Shizuku by itself so it does not drop (on by default).\n• Much faster reconnection when Shizuku drops.\n\n## Updates\n• Update menu in Settings, with auto-update and silent install through Shizuku.\n• Notification and home-page banner when a new version is out."
+    cleanCacheTitle = "Clean Cache"
+    cleanCacheHubDesc = "Clears the cache of all apps at once"
+    cleanCacheDesc = "Clears the temporary files (cache) of all apps at once and frees up space. Your data, accounts and settings are kept, but some apps may open a bit slower the first time."
+    cleanCacheButton = "Clean cache of all apps"
+    cleanCacheWorking = "Cleaning cache..."
+    cleanCacheDone = "Done! Space freed: {v}"
+    cleanCacheNone = "Done. The system did not report freed space (cache was already clean)."
+    emergencyOffWarnTitle = "⚠ Not recommended!"
+    emergencyOffWarnDesc = "Emergency mode is your safety net: if a rendering or graphics API setting leaves the phone frozen, glitchy or with a black screen, just restart and everything goes back to normal. Without it, the setting STAYS after a reboot and you may get stuck with a problem. Turning it off is at your own risk."
+    emergencyOffContinue = "Continue"
+    emergencyOffKeep = "Keep enabled"
+    emergencyOffSureTitle = "Are you really sure?"
+    emergencyOffSureDesc = "If anything goes wrong, it is on you to fix it. Do not say we did not warn you! 😅"
+    emergencyOffConfirm = "Yes, turn off"
+    cleanMemTitle = "Clean Memory"
+    cleanMemHubDesc = "Closes apps open in the background"
+    cleanMemDesc = "Shows the apps you installed that are open in the background. Cleaning closes them all and force-stops them. System apps are not touched."
+    cleanMemButton = "Clean all"
+    cleanMemWorking = "Cleaning..."
+    cleanMemRefresh = "Refresh"
+    cleanMemEmpty = "None of your apps are open in the background right now."
+    cleanMemCount = "{n} apps in the background"
+    cleanMemDone = "{n} apps closed"
+    tileAddTitle = "Add to Quick Settings"
+    tileAddDesc = "Add the \"{name}\" shortcut to the quick settings panel?"
+    tileAddAction = "Add"
+    tileAddManual = "On your Android, open the quick settings panel, tap the pencil (edit) and drag the \"{name}\" tile into the panel."
+    tileAddedMsg = "Shortcut added!"
+    tileCancel = "Cancel"
+    refreshRateNowLabel = "Current screen rate: {v} Hz"
+    dpiReading = "Reading current density..."
+    emergencyResetTitle = "Emergency mode"
+    emergencyResetDesc = "When you restart or power-cycle the phone, this setting goes back to normal by itself, so you never get stuck on a bad setting."
+    updateMenuTitle = "Update"
+    updateMenuDesc = "Check for and install new app versions."
+    updateInstalledLabel = "Installed version"
+    updateCheckButton = "Check for updates"
+    updateChecking = "Checking..."
+    updateUpToDate = "You are on the latest version."
+    updateAvailableMsg = "New version {v} available."
+    updateNowButton = "Update now"
+    updateDownloading = "Downloading update..."
+    updateInstalling = "Installing..."
+    updateAwaiting = "Confirm the installation in the Android window."
+    updateContinue = "Continue installation"
+    updateAutoTitle = "Update automatically"
+    updateAutoDesc = "When the app opens, it looks for a new version on GitHub and installs it. With Shizuku active the install is silent; otherwise Android asks for confirmation."
+    updateNotesLabel = "What is new"
+    updateAllowInstall = "Allow installing apps from this source"
+    updateOpenPage = "Open releases page"
+    updateErrNetwork = "No internet connection."
+    updateErrRate = "Too many GitHub requests. Try again later."
+    updateErrNoRelease = "No release published yet."
+    updateErrInvalid = "Invalid GitHub response."
+    updateErrStorage = "Not enough space to install."
+    updateErrSignature = "Android refused the APK (different signature or version)."
+    updateErrBlocked = "The installation was blocked by the system."
+    updateErrNoApk = "This release has no APK attached."
+    updateErrOther = "Could not install."
+    graphicsApplyingTitle = "Applying graphics mode"
+    graphicsApplyingDesc = "Please wait a moment..."
+    refreshRateLockLabel = "Lock at"
+    refreshRateSupportedNote = "Rates your device supports: {v}"
+    dpiTitle = "Density (DPI)"
+    dpiHubDesc = "Interface size for the whole phone or per app."
+    dpiDesc = "Changes pixel density: lower values make everything smaller (more fits on screen) and higher values make everything bigger."
+    dpiGlobalSection = "Whole phone"
+    dpiCurrent = "Current: {v} dpi (device default: {d})"
+    dpiDefaultChip = "Default"
+    dpiCustomLabel = "Custom"
+    dpiApply = "Apply"
+    dpiPerAppSection = "Per app"
+    dpiPerAppDesc = "Tap an app to set a DPI just for it. It applies while the app is open and goes back to normal when you leave."
+    dpiWarn = "Per app, the density switches when the app opens and closes, and the screen may flicker."
+    dpiConfirmTitle = "Keep this density?"
+    dpiConfirmDesc = "If you do not confirm, it goes back to the previous value in {s}s."
+    dpiKeep = "Keep"
+    dpiRevert = "Revert"
+    debloatSystemWarnTitle = "Danger: system apps"
+    debloatSystemWarnBody = "Removing system apps can break phone features such as calls, internet, camera or even booting. Only do it if you know what you are removing. You can restore from Restore backup, but at your own risk. Do you really want to show system apps?"
+    debloatSystemWarnConfirm = "Yes, at my own risk"
+    debloatSystemWarnCancel = "Cancel"
+    debloatSystemEmptyHint = "No apps installed by you here. Turn on \"System apps\" to see system apps."
+    hwuiTestTitle = "Test current renderer"
+    hwuiTestDesc = "Reads the real value from the system so you can confirm Vulkan or OpenGL."
+    hwuiTestButton = "Test"
+    hwuiTestVulkan = "Vulkan active (skiavk)."
+    hwuiTestOpenGl = "OpenGL active (skiagl)."
+    hwuiTestAuto = "No value set: Android uses the device default (Auto)."
+    hwuiTestError = "Could not read it. Connect Shizuku and try again."
+    hwuiTestNote = "Apps that are already open only use the new renderer after restarting."
+    shizukuDogTitle = "Watchdog mode"
+    shizukuDogDesc = "Watches and reconnects Shizuku automatically so the connection does not drop. Uses a persistent notification."
+    debloatProtectedLabel = "सुरक्षित"
+    debloatProtectedNote = "डिवाइस के काम करने के लिए ज़रूरी - हटाने के लिए लॉक किया गया।"
+    debloatSelectedCount = { n: Int -> "$n चयनित" }
+    debloatBulkRemoveButton = "चयनित हटाएँ"
+    debloatProcessing = "प्रक्रिया जारी है..."
+    debloatErrorGeneric = "कार्य पूरा नहीं हो सका। Shizuku जांचें और फिर से प्रयास करें।"
+    aboutDebloatDesc = "जोखिम के अनुसार वर्गीकृत सिस्टम ऐप्स (ब्लोटवेयर) हटाता है, और हटाए गए ऐप्स को हमेशा बैकअप के रूप में रखता है ताकि आप जब चाहें उन्हें पुनर्स्थापित कर सकें।"
+    termsPerformanceDebloatAddendum = """
 
-    settingsTitle = "Definições",
-    settingsSubtitle = "Ajuste as preferências do sistema e opções de integração.",
-    systemIntegration = "Integração do Sistema",
-    shizukuStatus = "Estado do Shizuku",
-    shizukuStatusDesc = "Acesso a APIs protegidas do sistema.",
-    shizukuActive = "Ativo",
-    shizukuInactive = "Inativo",
-    shizukuAuthorize = "Autorizar",
-    shizukuInstall = "Instalar",
-    includeSystemApps = "Incluir aplicações do sistema",
-    languageSection = "Idioma",
-    langPortuguese = "Português (Brasil)",
-    langEnglish = "Inglês",
-    langSpanish = "Espanhol",
-    langRomanian = "Romeno",
-    langFrench = "Francês",
-    langChinese = "Chinês",
-    langJapanese = "Japonês",
-    langKorean = "Coreano",
-    langHindi = "Hindi",
-    langPortugal = "Português (Portugal)",
-    scheduleTitle = "Agendar",
-    scheduleSubtitle = "Crie grupos com as aplicações que quiser e programe o horário que preferir para se otimizarem sozinhas.",
-    scheduleWarningTitle = "Atenção: depuração sem fios",
-    scheduleWarningDesc = "Se ativar o Shizuku por depuração sem fios, os horários podem atrasar quando o telemóvel entra em suspensão profunda (a ligação do Shizuku pode cair). A app tenta novamente automaticamente a cada 15 minutos. Com root ou cabo USB, isto não acontece.",
-    scheduleExactAlarmWarningTitle = "Permissão de alarme exato necessária",
-    scheduleExactAlarmWarningDesc = "Para os horários funcionarem no minuto certo (não só a cada ~15 min), o Android exige uma permissão extra a partir da versão 12.",
-    scheduleExactAlarmWarningButton = "Conceder permissão",
-    scheduleGroupsSection = "Grupos",
-    scheduleCreateGroupButton = "Criar grupo",
-    scheduleGroupsEmpty = "Ainda não há grupos. Crie um com o nome que quiser para começar.",
-    scheduleGroupNamePlaceholder = "Escolha um nome para o grupo",
-    scheduleAppsCount = { n -> "$n aplicação/aplicações" },
-    scheduleListSection = "Horários",
-    scheduleCreateButton = "Criar horário",
-    scheduleNeedsGroupFirst = "Crie um grupo primeiro para poder agendar um horário.",
-    scheduleListEmpty = "Ainda não há horários programados.",
-    scheduleEveryDay = "Todos os dias",
-    scheduleNamePlaceholder = "Escolha um nome para este horário",
-    scheduleTimeLabel = "Hora",
-    scheduleDaysLabel = "Dias da semana",
-    scheduleDaysHint = "Deixe tudo por marcar para executar todos os dias.",
-    scheduleModeLabel = "Modo de otimização",
-    scheduleSecondsLabel = "Segundos",
-    scheduleEnabledLabel = "Horário ativado",
-    scheduleSaveButton = "Guardar horário",
-    scheduleHistorySection = "Histórico",
-    scheduleHistoryEmpty = "Ainda não há execuções programadas.",
-    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erro(s)" else "$ok ok" },
-    scheduleClearHistoryButton = "Limpar",
-    appearance = "Aparência",
-    darkMode = "Modo Escuro",
-    lightMode = "Modo Claro",
-    aboutSection = "Sobre",
-    aboutShizukuTitle = "Shizuku",
-    shizukuExplanation = "Permite que o OtimizadorDroid execute operações de otimização avançadas sem precisar de root direto.",
-    appVersionLabel = "Versão da aplicação",
-    manageInShizukuApp = "Gerir na aplicação Shizuku",
-    shizukuBatteryButton = "Isentar bateria para o Shizuku",
-    shizukuBatteryDesc = "Em depuração sem fios, o Shizuku pode desligar-se quando o telemóvel entra em suspensão profunda. Isentar também a sua bateria ajuda a manter a ligação.",
-    languageMenuDesc = "Escolher o idioma da aplicação",
-    appearanceMenuDesc = "Tema, cores e efeitos visuais",
-    aboutMenuDesc = "Modos de otimização, Shizuku e versão",
-    backAction = "Voltar",
-    liquidGlassToggle = "Efeito Vidro",
-    liquidGlassDesc = "Fundo animado e vidro translúcido. Desative para um visual mais simples e leve.",
-    glassOpacityLabel = { pct -> "Transparência do vidro: $pct%" },
-    glassOpacityDesc = "Arraste para deixar os cartões mais transparentes (mais vidro) ou mais sólidos (mais leve para o telemóvel).",
-    addAppButton = "Adicionar app",
-    addAppDialogTitle = "Encontrar aplicação",
-    addAppSearchPlaceholder = "Pesquisar por nome...",
-    addAppEmpty = "Nenhuma aplicação encontrada.",
-    refreshAppsButton = "Atualizar",
-    addAppConfirmButton = { n -> "Adicionar à lista ($n)" },
-    completedStatus = "Concluído",
-    termsSection = "Termos de Utilização e Responsabilidade",
-    termsMenuDesc = "Riscos, limitações e responsabilidade do utilizador",
+परफॉर्मेंस मोड और सिस्टम ऐप्स अनइंस्टॉल करें
+ये दोनों सुविधाएं ऊपर बताई गई उसी Shizuku एक्सेस का उपयोग करके Android सिस्टम सेटिंग्स बदलती हैं और पहले से इंस्टॉल ऐप्स हटा सकती हैं। सिस्टम ऐप्स हटाना वापस किया जा सकता है ("हटाए गए" में सुरक्षित रहता है और पुनर्स्थापित किया जा सकता है), लेकिन कुछ परफॉर्मेंस समायोजन और जोखिम भरा चिह्नित ऐप्स को हटाना, लापरवाही से इस्तेमाल करने पर डिवाइस की स्थिरता को प्रभावित कर सकता है। अपने जोखिम पर उपयोग करें।"""
+}
+
+val PortugalStrings = Strings().apply {
+    navHome = "Início"
+    navOptimize = "Otimizar"
+    navSchedule = "Agendar"
+    navSettings = "Definições"
+    topBarTitle = "Droid Optimizer"
+
+    systemStatus = "Estado do Sistema"
+    readyToOptimize = "Pronto a Otimizar"
+    waitingShizukuPermission = "A aguardar permissão do Shizuku"
+    shizukuNotFound = "Shizuku não encontrado"
+    shizukuDisabled = "Shizuku desativado"
+    shizukuConnecting = "A ligar ao Shizuku..."
+    appsDetected = { count -> "$count aplicações detetadas" }
+    grantShizukuAccess = "Conceder acesso via Shizuku"
+    modeSpeedNormalTitle = "Otimização Rápida"
+    modeSpeedNormalDesc = "Otimização baseada na utilização, configuração rápida e desempenho equilibrado."
+    aboutSpeedNormalDesc = "Utiliza o modo speed-profile predefinido do ART: guiado pelo perfil real de utilização da aplicação, compila apenas os trechos \"ativos\" identificados enquanto a usa. Mais rápido de gerar - é o que o próprio Android já faz sozinho em segundo plano normalmente."
+    modeSpeedCompleteTitle = "Otimização Completa"
+    modeSpeedCompleteDesc = "Otimização máxima, com tempo de compilação mais longo e melhor desempenho em execução."
+    aboutSpeedCompleteDesc = "Utiliza o modo speed: compilação AOT completa e agressiva, recompila a aplicação inteira de uma vez (não depende do perfil de utilização). Demora mais, mas maximiza o desempenho porque nada fica interpretado/just-in-time depois."
+    modeExtremeTitle = "Otimização Extrema"
+    modeExtremeDesc = "O máximo que o Android consegue extrair de performance - compila absolutamente tudo, sem exceção."
+    aboutExtremeDesc = "Usa o modo everything: o filtro de compilação mais agressivo do ART, força a compilação AOT de literalmente todos os métodos, inclusive os que o próprio modo speed normalmente salta (métodos muito grandes, por exemplo). Demora mais do que o modo Completo, mas espreme o último pouco de desempenho possível."
+    optimizeNow = "Otimizar Agora"
+
+    globalStatus = "ESTADO GLOBAL"
+    percentCompleted = { pct -> "$pct% Concluído" }
+    processing = "A processar"
+    paused = "Em pausa"
+    stopped = "Parado"
+    optimizingCount = { done, total -> "A otimizar $done de $total aplicações..." }
+    newOptimization = "Nova Otimização"
+    pauseOptimization = "Pausar Otimização"
+    startOptimization = "Iniciar Otimização"
+    statusOptimized = { mode -> "Otimizado ($mode)" }
+    statusSkipped = "Ignorado (já otimizado)"
+    statusError = "Erro de compilação"
+    statusOptimizing = "A compilar..."
+    statusWaiting = "Em fila..."
+    statusPending = "A aguardar..."
+    appDetailPackage = "Pacote"
+    appDetailMode = "Modo utilizado"
+    appDetailTimestamp = "Otimizado em"
+    appDetailLog = "Resultado do comando (pm compile)"
+    appDetailNoLog = "Ainda não foi otimizado - sem resultado de comando para mostrar."
+    appDetailClose = "Fechar"
+    selectedCount = { n -> "$n selecionado(s)" }
+    cancelSelection = "Cancelar"
+    optimizeSelected = { n -> "Otimizar Selecionados ($n)" }
+    addToExceptions = "Adicionar à lista de exceções"
+    removeFromExceptions = "Remover da lista de exceções"
+    excludedLabel = "Não será otimizado"
+    exceptionListButton = { n -> "Exceções ($n)" }
+    exceptionListTitle = "Lista de Exceções"
+    exceptionListEmpty = "Nenhuma aplicação na lista de exceções."
+    removeAction = "Remover"
+    addSelectionToExceptions = "Adicionar seleção às exceções"
+    removeSelectedExceptions = "Remover Selecionados"
+    exceptionSelectedCount = { n -> "$n selecionado(s)" }
+    removeSelectionFromList = "Remover da lista"
+    restrictedAppsButton = "Aplicações Restritas"
+    restrictedAppsCount = { n -> "Aplicações Restritas ($n)" }
+    systemAppsButton = "Aplicações do Sistema"
+    searchAppsButton = "Pesquisar"
+    selectAllButton = "Selecionar tudo"
+    deselectAllButton = "Desmarcar tudo"
+
+    settingsTitle = "Definições"
+    settingsSubtitle = "Ajuste as preferências do sistema e opções de integração."
+    systemIntegration = "Integração do Sistema"
+    shizukuStatus = "Estado do Shizuku"
+    shizukuStatusDesc = "Acesso a APIs protegidas do sistema."
+    shizukuActive = "Ativo"
+    shizukuInactive = "Inativo"
+    shizukuAuthorize = "Autorizar"
+    shizukuInstall = "Instalar"
+    includeSystemApps = "Incluir aplicações do sistema"
+    languageSection = "Idioma"
+    langPortuguese = "Português (Brasil)"
+    langEnglish = "Inglês"
+    langSpanish = "Espanhol"
+    langRomanian = "Romeno"
+    langFrench = "Francês"
+    langChinese = "Chinês"
+    langJapanese = "Japonês"
+    langKorean = "Coreano"
+    langHindi = "Hindi"
+    langPortugal = "Português (Portugal)"
+    scheduleTitle = "Agendar"
+    scheduleSubtitle = "Crie grupos com as aplicações que quiser e programe o horário que preferir para se otimizarem sozinhas."
+    scheduleWarningTitle = "Atenção: depuração sem fios"
+    scheduleWarningDesc = "Se ativar o Shizuku por depuração sem fios, os horários podem atrasar quando o telemóvel entra em suspensão profunda (a ligação do Shizuku pode cair). A app tenta novamente automaticamente a cada 15 minutos. Com root ou cabo USB, isto não acontece."
+    scheduleExactAlarmWarningTitle = "Permissão de alarme exato necessária"
+    scheduleExactAlarmWarningDesc = "Para os horários funcionarem no minuto certo (não só a cada ~15 min), o Android exige uma permissão extra a partir da versão 12."
+    scheduleExactAlarmWarningButton = "Conceder permissão"
+    scheduleGroupsSection = "Grupos"
+    scheduleCreateGroupButton = "Criar grupo"
+    scheduleGroupsEmpty = "Ainda não há grupos. Crie um com o nome que quiser para começar."
+    scheduleGroupNamePlaceholder = "Escolha um nome para o grupo"
+    scheduleAppsCount = { n -> "$n aplicação/aplicações" }
+    scheduleListSection = "Horários"
+    scheduleCreateButton = "Criar horário"
+    scheduleNeedsGroupFirst = "Crie um grupo primeiro para poder agendar um horário."
+    scheduleListEmpty = "Ainda não há horários programados."
+    scheduleEveryDay = "Todos os dias"
+    scheduleNamePlaceholder = "Escolha um nome para este horário"
+    scheduleTimeLabel = "Hora"
+    scheduleDaysLabel = "Dias da semana"
+    scheduleDaysHint = "Deixe tudo por marcar para executar todos os dias."
+    scheduleModeLabel = "Modo de otimização"
+    scheduleSecondsLabel = "Segundos"
+    scheduleEnabledLabel = "Horário ativado"
+    scheduleSaveButton = "Guardar horário"
+    scheduleHistorySection = "Histórico"
+    scheduleHistoryEmpty = "Ainda não há execuções programadas."
+    scheduleHistoryResult = { ok, err -> if (err > 0) "$ok ok, $err erro(s)" else "$ok ok" }
+    scheduleClearHistoryButton = "Limpar"
+    appearance = "Aparência"
+    darkMode = "Modo Escuro"
+    lightMode = "Modo Claro"
+    aboutSection = "Sobre"
+    aboutShizukuTitle = "Shizuku"
+    shizukuExplanation = "Permite que o OtimizadorDroid execute operações de otimização avançadas sem precisar de root direto."
+    appVersionLabel = "Versão da aplicação"
+    manageInShizukuApp = "Gerir na aplicação Shizuku"
+    shizukuBatteryButton = "Isentar bateria para o Shizuku"
+    shizukuBatteryDesc = "Em depuração sem fios, o Shizuku pode desligar-se quando o telemóvel entra em suspensão profunda. Isentar também a sua bateria ajuda a manter a ligação."
+    languageMenuDesc = "Escolher o idioma da aplicação"
+    appearanceMenuDesc = "Tema, cores e efeitos visuais"
+    aboutMenuDesc = "Modos de otimização, Shizuku e versão"
+    backAction = "Voltar"
+    liquidGlassToggle = "Efeito Vidro"
+    liquidGlassDesc = "Fundo animado e vidro translúcido. Desative para um visual mais simples e leve."
+    glassOpacityLabel = { pct -> "Transparência do vidro: $pct%" }
+    glassOpacityDesc = "Arraste para deixar os cartões mais transparentes (mais vidro) ou mais sólidos (mais leve para o telemóvel)."
+    addAppButton = "Adicionar app"
+    addAppDialogTitle = "Encontrar aplicação"
+    addAppSearchPlaceholder = "Pesquisar por nome..."
+    addAppEmpty = "Nenhuma aplicação encontrada."
+    refreshAppsButton = "Atualizar"
+    addAppConfirmButton = { n -> "Adicionar à lista ($n)" }
+    completedStatus = "Concluído"
+    termsSection = "Termos de Utilização e Responsabilidade"
+    termsMenuDesc = "Riscos, limitações e responsabilidade do utilizador"
     termsBody = """O OtimizadorDroid executa operações reais no sistema Android através do Shizuku, incluindo a recompilação de aplicações (pm compile) com privilégios elevados de shell. Ao utilizar esta aplicação, reconhece que:
 
 • As Otimizações Completa e Extrema podem demorar algum tempo e consumir bateria/CPU durante a recompilação - a Extrema especialmente, por recompilar literalmente tudo, sem exceção.
 • Embora o Android trate estas operações de forma segura, interromper o processo a meio pode deixar a otimização de uma aplicação temporariamente incompleta (sem dano permanente).
 • Excluir uma aplicação do sistema por engano não afeta o seu funcionamento - a exclusão apenas impede a recompilação, nunca desinstala nem desativa nada.
 • Esta aplicação não está afiliada à Google, ao Android Open Source Project nem ao projeto Shizuku.
-• A utilização é da inteira responsabilidade do utilizador. O programador não se responsabiliza por eventuais instabilidades, lentidão temporária ou qualquer outro efeito secundário resultante da utilização desta aplicação.""",
-    termsAcceptButton = "OK, compreendo e aceito",
-    termsGateTitle = "Antes de começar",
-    debugLogToggle = "Registar registo de depuração",
-    debugLogDesc = "Ative antes de reproduzir um problema e desative depois. Depois, utilize \"Exportar registos\" abaixo para guardar tudo num ficheiro .txt.",
-    debugLogSection = "Registo de Depuração",
-    debugLogMenuDesc = "Ative para diagnosticar problemas e exporte o resultado",
-    debugLogRecordingIndicator = "A registar",
-    notificationPermissionTitle = "Notificações",
-    notificationPermissionDesc = "O OtimizadorDroid executa mesmo a otimização em segundo plano, mesmo com o ecrã desligado. Para que possa acompanhar o progresso, precisamos da sua permissão para mostrar uma notificação.",
-    notificationPermissionContinue = "Continuar",
-    batteryOptimizationButton = "Otimização de Bateria",
-    batteryOptimizationDesc = "Alguns telemóveis (Xiaomi, Samsung, etc.) terminam a aplicação durante a otimização com o ecrã desligado, mesmo com a notificação ativa. Isente aqui para que o processo termine de forma fiável.",
-    batteryOptimizationActive = "Ativada",
-    batteryOptimizationInactive = "Desativada",
-    batteryOptimizationActivate = "Ativar",
-    keepScreenOnToggle = "Manter o ecrã ligado durante a otimização",
-    keepScreenOnDesc = "O ecrã pode escurecer e parecer desligado depois de alguns segundos, só para poupar bateria - mas o telemóvel não bloqueia nem entra em suspensão profunda de verdade, por isso a otimização continua a funcionar normalmente. Recomendado para telemóveis que não funcionam bem com o ecrã bloqueado. A maioria não precisa disto.",
-    keepScreenOnMenuDesc = "Evitar que a otimização pare com o ecrã apagado",
-    screenDimDelayLabel = { s -> "Escurecer depois de $s segundos" },
-    screenDimDelayDesc = "Depois desse tempo, o ecrã fica preto imediatamente - mas o aparelho continua acordado, sem bloquear nem adormecer de verdade.",
-    screenDimOnlyWhileOptimizingWarning = "Atenção: esta funcionalidade só funciona enquanto a aplicação está de facto a otimizar - não mantém o ecrã ligado fora disso.",
-    exportLogsButton = "Exportar registo de depuração e erro",
-    logsSavedMessage = { filename -> "Registo guardado em $filename" },
-    logsSaveFailed = "Não foi possível guardar o registo.",
-    exportFolderDefault = "Guarda na pasta Transferências por predefinição.",
-    changeDownloadFolderButton = "Mudar a pasta de Transferências",
-    exportFolderCustom = { name -> "A guardar em: $name" },
-    exportFolderReset = "Repor pasta Transferências predefinida",
-    openLogFolderButton = "Abrir pasta do registo",
-    privacySection = "Política de Privacidade",
-    privacyMenuDesc = "O que a aplicação acede, guarda e nunca partilha",
+• A utilização é da inteira responsabilidade do utilizador. O programador não se responsabiliza por eventuais instabilidades, lentidão temporária ou qualquer outro efeito secundário resultante da utilização desta aplicação."""
+    termsAcceptButton = "OK, compreendo e aceito"
+    termsGateTitle = "Antes de começar"
+    debugLogToggle = "Registar registo de depuração"
+    debugLogDesc = "Ative antes de reproduzir um problema e desative depois. Depois, utilize \"Exportar registos\" abaixo para guardar tudo num ficheiro .txt."
+    debugLogSection = "Registo de Depuração"
+    debugLogMenuDesc = "Ative para diagnosticar problemas e exporte o resultado"
+    debugLogRecordingIndicator = "A registar"
+    notificationPermissionTitle = "Notificações"
+    notificationPermissionDesc = "O OtimizadorDroid executa mesmo a otimização em segundo plano, mesmo com o ecrã desligado. Para que possa acompanhar o progresso, precisamos da sua permissão para mostrar uma notificação."
+    notificationPermissionContinue = "Continuar"
+    batteryOptimizationButton = "Otimização de Bateria"
+    batteryOptimizationDesc = "Alguns telemóveis (Xiaomi, Samsung, etc.) terminam a aplicação durante a otimização com o ecrã desligado, mesmo com a notificação ativa. Isente aqui para que o processo termine de forma fiável."
+    batteryOptimizationActive = "Ativada"
+    batteryOptimizationInactive = "Desativada"
+    batteryOptimizationActivate = "Ativar"
+    keepScreenOnToggle = "Manter o ecrã ligado durante a otimização"
+    keepScreenOnDesc = "O ecrã pode escurecer e parecer desligado depois de alguns segundos, só para poupar bateria - mas o telemóvel não bloqueia nem entra em suspensão profunda de verdade, por isso a otimização continua a funcionar normalmente. Recomendado para telemóveis que não funcionam bem com o ecrã bloqueado. A maioria não precisa disto."
+    keepScreenOnMenuDesc = "Evitar que a otimização pare com o ecrã apagado"
+    screenDimDelayLabel = { s -> "Escurecer depois de $s segundos" }
+    screenDimDelayDesc = "Depois desse tempo, o ecrã fica preto imediatamente - mas o aparelho continua acordado, sem bloquear nem adormecer de verdade."
+    screenDimOnlyWhileOptimizingWarning = "Atenção: esta funcionalidade só funciona enquanto a aplicação está de facto a otimizar - não mantém o ecrã ligado fora disso."
+    exportLogsButton = "Exportar registo de depuração e erro"
+    logsSavedMessage = { filename -> "Registo guardado em $filename" }
+    logsSaveFailed = "Não foi possível guardar o registo."
+    exportFolderDefault = "Guarda na pasta Transferências por predefinição."
+    changeDownloadFolderButton = "Mudar a pasta de Transferências"
+    exportFolderCustom = { name -> "A guardar em: $name" }
+    exportFolderReset = "Repor pasta Transferências predefinida"
+    openLogFolderButton = "Abrir pasta do registo"
+    privacySection = "Política de Privacidade"
+    privacyMenuDesc = "O que a aplicação acede, guarda e nunca partilha"
     privacyBody = """POLÍTICA DE PRIVACIDADE DO OTIMIZADORDROID
 
 1. Dados a que a aplicação acede
 O OtimizadorDroid acede à lista de aplicações instaladas no seu telemóvel (nome e identificador de pacote) através do sistema Android, para montar a lista de aplicações que podem ser otimizadas. Também gera e guarda, para cada aplicação, o seu estado de otimização (se já foi compilada, quando, com que modo, e o resultado em texto do comando de compilação).
 
 2. Onde estes dados ficam
-Todos os dados acima ficam guardados exclusivamente no seu telemóvel, numa base de dados local e nas preferências próprias da aplicação. O OtimizadorDroid não tem servidor próprio, não solicita permissão de internet e nunca envia automaticamente nenhum destes dados para fora do seu dispositivo.
+Todos os dados acima ficam guardados exclusivamente no seu telemóvel, numa base de dados local e nas preferências próprias da aplicação. O OtimizadorDroid não tem servidor próprio, não envia estes dados para fora do dispositivo; a permissão de internet serve só para atualizações no GitHub.
 
 3. Registo de depuração e registo de erro
 Ao ativar manualmente "Registar registo de depuração" (nas Definições), a aplicação passa a registar localmente, num ficheiro de texto, os comandos executados e as suas respostas, incluindo os nomes de pacote das aplicações otimizadas e informações do próprio dispositivo (marca, modelo e versão do Android), apenas para ajudar a diagnosticar problemas específicos desse dispositivo. Da mesma forma, se a aplicação encerrar inesperadamente, um registo técnico do erro é guardado automaticamente num ficheiro local. Estes ficheiros só saem do seu telemóvel se o próprio, manualmente, tocar em exportar e partilhar o ficheiro com alguém - a aplicação nunca os envia sozinha.
@@ -2593,21 +4994,21 @@ O OtimizadorDroid não partilha, vende nem transmite nenhum dos seus dados a ter
 Para realizar a otimização, o OtimizadorDroid liga-se ao Shizuku, um projeto de código aberto de terceiros, não afiliado ao programador desta aplicação. Essa ligação ocorre inteiramente no seu próprio dispositivo, sem envolver a internet, e serve apenas para que o Shizuku execute, com a permissão que lhe concedeu, o comando de otimização solicitado.
 
 6. Permissões da aplicação
-Consultar aplicações instaladas (montar a lista), notificações (mostrar o progresso), executar em primeiro plano e impedir que o ecrã se desligue (para que a otimização não seja interrompida), e ignorar a otimização de bateria (opcional, à sua escolha). A aplicação NÃO solicita câmara, microfone, contactos, localização, SMS, chamadas ou internet.
+Consultar aplicações instaladas (montar a lista), notificações (mostrar o progresso), executar em primeiro plano e impedir que o ecrã se desligue (para que a otimização não seja interrompida), e ignorar a otimização de bateria (opcional, à sua escolha). A aplicação NÃO solicita câmara, microfone, contactos, localização, SMS, chamadas. A internet serve só para verificar e transferir atualizações no GitHub, e a permissão de instalar pacotes serve para instalar essas atualizações.
 
 7. Os seus direitos
 Como todos os dados ficam apenas no seu telemóvel, tem controlo total: pode limpar a cache/dados da aplicação através das definições do Android a qualquer momento, apagando tudo o que foi guardado localmente. Desinstalar a aplicação remove também todos os dados.
 
 8. Alterações
-Esta política pode ser atualizada caso a aplicação passe a aceder a novos dados no futuro; a versão mais recente estará sempre disponível aqui, dentro da aplicação.""",
-    dataSafetySection = "Segurança dos Dados",
+Esta política pode ser atualizada caso a aplicação passe a aceder a novos dados no futuro; a versão mais recente estará sempre disponível aqui, dentro da aplicação."""
+    dataSafetySection = "Segurança dos Dados"
     dataSafetyBody = """RESUMO DE SEGURANÇA DOS DADOS
 
 • Recolha de dados: o OtimizadorDroid não recolhe nenhum dado pessoal (nome, e-mail, telefone, localização, contactos, fotografias, etc.).
 
 • Dados processados no dispositivo: lista de aplicações instaladas e estado de otimização - processados e guardados apenas localmente, nunca enviados para fora do telemóvel.
 
-• Ligação à internet: a aplicação não solicita permissão de internet e não consegue ligar-se a nenhum servidor.
+• Ligação à internet: usada apenas para verificar e transferir atualizações da aplicação no GitHub (github.com). Nenhum dado seu é enviado.
 
 • Partilha com terceiros: nenhuma. Não existem SDKs de publicidade, análise ou rastreio.
 
@@ -2617,8 +5018,8 @@ Esta política pode ser atualizada caso a aplicação passe a aceder a novos dad
 
 • Registos técnicos (depuração/erro): só existem se os ativar manualmente. Quando ativos, também regista as ações realizadas na aplicação (como adicionar/remover aplicações da lista ou das restritas) e informações do próprio dispositivo (marca, modelo e versão do Android), apenas para ajudar a diagnosticar problemas específicos desse dispositivo. Fica guardado localmente, e só sai do dispositivo se o próprio exportar e partilhar o ficheiro.
 
-Este resumo reflete exatamente o comportamento do código da aplicação e pode ser usado como referência ao preencher a secção "Segurança dos dados" da Google Play Console.""",
-    shizukuInfoSection = "Sobre o Shizuku",
+Este resumo reflete exatamente o comportamento do código da aplicação e pode ser usado como referência ao preencher a secção "Segurança dos dados" da Google Play Console."""
+    shizukuInfoSection = "Sobre o Shizuku"
     shizukuInfoBody = """O QUE É O SHIZUKU
 
 O Shizuku é um projeto de código aberto de terceiros que permite que aplicações comuns executem operações do sistema Android que normalmente exigiriam root - como recompilar aplicações (comando `pm compile`) - utilizando o mesmo nível de acesso que o computador tem quando ligado por ADB.
@@ -2633,8 +5034,248 @@ Como funciona na prática
 Esta ligação ocorre inteiramente no seu dispositivo, sem internet envolvida. O OtimizadorDroid só recebe de volta o resultado em texto desse comando (por exemplo, sucesso ou erro), nada mais.
 
 Responsabilidade
-O Shizuku tem o seu próprio código, política de privacidade e termos - recomendamos consultar diretamente o projeto Shizuku para detalhes sobre o seu funcionamento interno. O OtimizadorDroid é responsável apenas pela forma como utiliza a API pública do Shizuku, conforme descrito acima.""",
-)
+O Shizuku tem o seu próprio código, política de privacidade e termos - recomendamos consultar diretamente o projeto Shizuku para detalhes sobre o seu funcionamento interno. O OtimizadorDroid é responsável apenas pela forma como utiliza a API pública do Shizuku, conforme descrito acima."""
+
+    navPerformance = "Desempenho"
+    navDebloat = "Remover"
+
+    performanceTitle = "Modo Desempenho"
+    performanceSystemSection = "Ajustes do Sistema"
+    performanceRendererTitle = "Renderização Gráfica"
+    performanceRendererDesc = "Escolhe o backend gráfico (HWUI) que desenha a interface das aplicações. Automático deixa o Android decidir; forçar um dos dois pode mudar a fluidez e o consumo de bateria consoante o aparelho."
+    performanceRendererAuto = "Automático"
+    performanceRendererOpenGl = "OpenGL (Compatibilidade)"
+    performanceRendererVulkan = "Vulkan (Desempenho)"
+    performanceRefreshRateTitle = "Taxa de Atualização"
+    performanceRefreshRateDesc = "Define o limite de Hz do ecrã. Poupança de Bateria fixa-a em 60Hz; Máxima Suavidade eleva-a ao máximo suportado pelo aparelho."
+    performanceRefreshAuto = "Automática"
+    performanceRefreshBattery = "Poupança de Bateria"
+    performanceRefreshSmooth = "Máxima Suavidade"
+    performancePerAppSection = "Ajustes por Aplicação"
+    performanceAngleTitle = "Driver Gráfico"
+    performanceAngleDesc = "Força a aplicação selecionada a usar o driver gráfico ANGLE em vez do driver nativo do aparelho - pode ajudar jogos com engasgos ou falhas visuais específicas."
+    performancePriorityTitle = "Prioridade em 2º Plano"
+    performancePriorityDesc = "Mantém a aplicação selecionada fora da hibernação do sistema (Doze/App Standby), para continuar a responder rapidamente mesmo em segundo plano."
+    performanceSearchApps = "Procurar aplicação..."
+    performanceNoApps = "Nenhuma aplicação encontrada."
+    performanceShizukuRequiredNote = "Estes ajustes exigem o Shizuku ligado - conceda o acesso no ecrã Início para os aplicar."
+    performanceHubHwuiDesc = "Renderizador, caches e sobreposições de hardware."
+    performanceHubGraphicsApi = "Modo API Gráfica"
+    performanceHubGraphicsApiDesc = "Força cada app a usar ANGLE ou o controlador gráfico nativo."
+    performanceHubRefreshRateDesc = "Taxa mínima e máxima do sistema, e uma taxa específica por app."
+    performanceHubThreads = "Threads por App"
+    performanceHubThreadsDesc = "Prioridade de agendamento de cada app em segundo plano."
+    hwuiResetTitle = "Repor ajustes de HWUI"
+    hwuiResetDesc = "Devolve o renderizador à predefinição do sistema."
+    hwuiResetButton = "Repor"
+    hwuiRestartUiTitle = "Reiniciar a interface do sistema"
+    hwuiRestartUiDesc = "Reinicia a System UI para que a mudança de renderizador valha também lá."
+    hwuiRestartUiButton = "Reiniciar"
+    graphicsApiTitle = "Modo API Gráfica"
+    graphicsApiDesc = "Força as apps a usar ANGLE (tradução para Vulkan) ou o controlador nativo GLES/Vulkan."
+    graphicsApiDefault = "Predefinição"
+    graphicsApiNative = "Nativo"
+    graphicsApiAngle = "ANGLE"
+    refreshRatePerAppSection = "Taxa de atualização por app"
+    refreshRatePerAppDesc = "Escolha uma taxa para cada app - aplicada ao abrir e revertida ao sair dela."
+    refreshRateSystemDefault = "Taxa do sistema"
+    refreshRateMinLabel = "Taxa mínima"
+    refreshRateMaxLabel = "Taxa máxima"
+    hwuiApplyingTitle = "A aplicar o motor de renderização..."
+    hwuiApplyingDesc = "Aguarde um momento. O ecrã pode piscar durante a troca."
+    debloatFilterTags = "Etiquetas"
+    debloatFilterSystemApps = "Apps do sistema"
+    debloatTagsSearch = "Pesquisar etiqueta..."
+    debloatTagsInfoTitle = "Sobre as etiquetas"
+    debloatTagsInfoIntro = "Cada app tem uma etiqueta colorida que indica o quanto é seguro removê-lo. Quanto mais quente a cor, maior o risco."
+    debloatLegendSystem = "Ícone do Android: indica que o app é do sistema, ou seja, já veio instalado no aparelho."
+    debloatSystemAppLabel = "App do sistema"
+    debloatUserAppLabel = "Instalado por você"
+    debloatSelectWarnTitle = "Atenção antes de selecionar"
+    debloatSelectWarnBody = { app -> "Você está selecionando \"$app\" para ser removido do aparelho. Ele sai apenas do seu perfil de usuário e pode ser restaurado depois na aba Restaurar backup, mas tenha certeza de que não precisa dele. Veja a etiqueta dele abaixo:" }
+    debloatSelectWarnConfirm = "Entendi, selecionar"
+    debloatChangedInfo = "Aqui ficam os apps que você removeu. Toque em Restaurar para trazer um app de volta ao aparelho."
+    debloatColorGreen = "Verde"
+    debloatColorBlue = "Azul"
+    debloatColorOrange = "Laranja"
+    debloatColorRed = "Vermelho"
+    debloatColorGray = "Cinza"
+    permGateTitle = "Permissões do aplicativo"
+    permGateDesc = "Ative as permissões abaixo para o OtimizadorDroid funcionar por completo. Você pode ativar uma por uma ou, com o Shizuku autorizado, todas de uma vez."
+    permSectionTitle = "Permissões"
+    permShizukuTitle = "Shizuku"
+    permShizukuDesc = "Necessário para otimizar, desinstalar apps do sistema e ajustar o desempenho, sem root."
+    permNotificationsTitle = "Notificações"
+    permNotificationsDesc = "Mostra o progresso da otimização enquanto o app está em segundo plano."
+    permBatteryTitle = "Sem restrição de bateria"
+    permBatteryDesc = "Evita que o sistema interrompa a otimização com a tela desligada."
+    permExactAlarmTitle = "Alarmes e lembretes"
+    permExactAlarmDesc = "Permite que as otimizações agendadas comecem no horário exato."
+    permGranted = "Ativada"
+    permEnable = "Ativar"
+    permViaShizukuTitle = "Ativar tudo de uma vez"
+    permViaShizukuDesc = "O Shizuku concede notificações, bateria e alarmes exatos de uma só vez, sem abrir várias telas."
+    permViaShizukuNeedsShizuku = "Para usar esta opção, primeiro autorize o Shizuku na primeira linha da lista."
+    permEnableAllViaShizuku = "Ativar todas pelo Shizuku"
+    permGranting = "Ativando permissões..."
+    permContinue = "Continuar"
+    permContinueNote = "Você pode continuar agora e ativar o que faltar depois."
+    termsScrollHint = "Role até o final do texto para poder aceitar."
+    debloatSelectAll = "Selecionar todos"
+    debloatSelectAllWarnBody = { n -> "Você vai selecionar ${n} apps desta etiqueta de uma só vez. Eles serão removidos do seu perfil de usuário e poderão ser restaurados depois na aba Restaurar backup. Confira a lista antes de remover." }
+    debloatResultTitle = "Resultado da remoção"
+    debloatResultRemoved = { n -> "${n} app(s) removido(s) com sucesso. Eles estão na aba Restaurar backup, onde você pode restaurá-los." }
+    debloatResultFailedHeader = "Não foi possível remover:"
+    debloatEssentialLabel = "Essencial do sistema"
+    debloatEssentialNote = "Essencial para o funcionamento do aparelho. Removê-lo pode travar o celular, e por isso pedimos uma confirmação extra."
+    debloatUserAppRemoveNote = "Este app foi instalado por você: a remoção é definitiva e ele não poderá ser restaurado pela aba Restaurar backup."
+    threadsTitle = "Threads por App"
+    threadsDesc = "Prioridade de agendamento em segundo plano de cada app, via App Standby do Android."
+    threadsRootNote = "Fixar núcleos de CPU (big.LITTLE) exige root e não está disponível aqui - só a prioridade abaixo é aplicada."
+    threadsPriorityHigh = "Alta"
+    threadsPriorityNormal = "Normal"
+    threadsPriorityLow = "Baixa"
+    aboutPerformanceDesc = "Reúne ajustes avançados de sistema (motor gráfico, taxa de atualização, driver gráfico e prioridade em segundo plano por aplicação) - tudo via Shizuku, sem precisar de root."
+
+    debloatTitle = "Desinstalar Aplicações do Sistema"
+    debloatSearchApps = "Procurar aplicação do sistema..."
+    debloatSectionRemoved = "Removidas (Cópia de Segurança)"
+    debloatRemovedEmpty = "Ainda não foi removida nenhuma aplicação."
+    debloatRemoveButton = "Remover"
+    debloatRestoreButton = "Restaurar"
+    debloatCategoryRecommended = "Recomendado"
+    debloatCategoryAdvanced = "Avançado"
+    debloatCategoryExpert = "Cuidado"
+    debloatCategoryRisky = "Arriscado"
+    debloatCategoryUnknown = "Sem classificação"
+    debloatCategoryDescRecommended = "Bloatware conhecido - seguro de remover para a maioria das pessoas."
+    debloatCategoryDescAdvanced = "Remove uma função real, mas substituível por outra aplicação."
+    debloatCategoryDescExpert = "Só remova se tiver a certeza do que esta aplicação faz."
+    debloatCategoryDescRisky = "Pode comprometer funções centrais do aparelho - remova por sua conta e risco."
+    debloatCategoryDescUnknown = "Ainda não está na nossa lista com curadoria - trate com a mesma cautela da etiqueta Cuidado."
+    debloatConfirmRemoveTitle = "Remover aplicação?"
+    debloatConfirmRemoveMessage = { app -> "Remover \"$app\"? Fica guardada em Removidas (Cópia de Segurança) e pode ser restaurada a qualquer momento." }
+    debloatConfirmRestoreMessage = { app -> "Restaurar \"$app\" para o aparelho?" }
+    debloatRiskyWarningTitle = "Atenção: aplicação de risco"
+    debloatRiskyWarningBody = "Aplicações marcadas como Arriscado fazem parte de funções centrais do Android. Remover uma delas pode bloquear o sistema, o ecrã ou até impedir o aparelho de iniciar normalmente. Só continue se souber exatamente o que está a fazer."
+    debloatRiskyWarningCheckbox = "Compreendo os riscos e assumo a responsabilidade"
+    debloatConfirmButton = "Confirmar"
+    debloatCancelButton = "Cancelar"
+    debloatStatusRemoved = "Removida"
+    debloatFilterRisk = "Risco"
+    debloatFilterStatus = "Estado"
+    debloatFilterAll = "Todos"
+    debloatFilterHideProtected = "Ocultar protegidos"
+    debloatFilterChanged = "Restaurar backup"
+    whatsNewTitle = "Novidades"
+    whatsNewButton = "Novidades"
+    whatsNewClose = "Entendi"
+    whatsNewBody = "## Modo Desempenho\n• Renderização Gráfica: escolha Automático, OpenGL ou Vulkan e teste com um botão que lê o renderizador real.\n• Modo API Gráfica por aplicativo, com tela de “aplicando” ao trocar.\n• Limpar Memória: fecha, força a parada e tira dos Recentes os apps abertos em segundo plano.\n• Limpar Cache: apaga o cache de todos os apps de uma vez e mostra o espaço liberado.\n• Taxa de Atualização com mínima e máxima, geral ou por app, e leitura da taxa atual da tela.\n• Densidade (DPI) no celular todo ou por app, com contagem de 10 segundos para reverter.\n• Modo de emergência: ao reiniciar, renderização e API gráfica voltam ao normal.\n• Atalhos no Quick Settings: segure Renderização Gráfica ou Limpar Memória para adicionar.\n\n## Desinstalar Apps do Sistema\n• Catálogo grande (Canta, UAD-ng e App Manager) com etiquetas Recomendado, Avançado, Cuidado, Arriscado e Sem classificação.\n• Apps do sistema vêm desmarcados por padrão e pedem confirmação de risco para aparecer.\n• Restaurar backup dos apps removidos.\n• Funciona também no Android 17.\n\n## Shizuku\n• Modo cão: reativa o Shizuku sozinho para ele não cair (vem ligado por padrão).\n• Reconexão muito mais rápida quando o Shizuku cai.\n\n## Atualização\n• Menu de atualização nas Configurações, com atualização automática e instalação silenciosa pelo Shizuku.\n• Aviso por notificação e na página inicial quando sai uma versão nova."
+    cleanCacheTitle = "Limpar Cache"
+    cleanCacheHubDesc = "Apaga o cache de todos os apps de uma vez"
+    cleanCacheDesc = "Apaga os arquivos temporários (cache) de todos os apps de uma vez e libera espaço. Seus dados, contas e configurações não são apagados, mas alguns apps podem abrir um pouco mais devagar na primeira vez."
+    cleanCacheButton = "Limpar cache de todos os apps"
+    cleanCacheWorking = "Limpando cache..."
+    cleanCacheDone = "Pronto! Espaço liberado: {v}"
+    cleanCacheNone = "Concluído. O sistema não informou espaço liberado (o cache já estava limpo)."
+    emergencyOffWarnTitle = "⚠ Não recomendado!"
+    emergencyOffWarnDesc = "O modo de emergência é a sua proteção: se um ajuste de renderização ou de API gráfica deixar o celular travado, bugado ou com tela preta, basta reiniciar e tudo volta ao normal. Sem ele, o ajuste PERMANECE depois de reiniciar e você pode ficar preso em um problema. Desativar é por sua conta e risco."
+    emergencyOffContinue = "Continuar"
+    emergencyOffKeep = "Manter ativado"
+    emergencyOffSureTitle = "Tem certeza mesmo?"
+    emergencyOffSureDesc = "Se der qualquer problema, a responsabilidade é sua e você vai ter que se virar para resolver. Não diga que não avisamos! 😅"
+    emergencyOffConfirm = "Sim, desativar"
+    cleanMemTitle = "Limpar Memória"
+    cleanMemHubDesc = "Fecha os apps abertos em segundo plano"
+    cleanMemDesc = "Mostra os apps que você instalou e que estão abertos em segundo plano. Ao limpar, todos são fechados e a parada deles é forçada. Apps do sistema não são mexidos."
+    cleanMemButton = "Limpar tudo"
+    cleanMemWorking = "Limpando..."
+    cleanMemRefresh = "Atualizar"
+    cleanMemEmpty = "Nenhum app seu está aberto em segundo plano agora."
+    cleanMemCount = "{n} apps em segundo plano"
+    cleanMemDone = "{n} apps encerrados"
+    tileAddTitle = "Adicionar ao Quick Settings"
+    tileAddDesc = "Quer colocar o atalho \"{name}\" no painel de configurações rápidas?"
+    tileAddAction = "Adicionar"
+    tileAddManual = "No seu Android, abra o painel de configurações rápidas, toque no lápis (editar) e arraste o atalho \"{name}\" para o painel."
+    tileAddedMsg = "Atalho adicionado!"
+    tileCancel = "Cancelar"
+    refreshRateNowLabel = "Taxa atual da tela: {v} Hz"
+    dpiReading = "Lendo a densidade atual..."
+    emergencyResetTitle = "Modo de emergência"
+    emergencyResetDesc = "Ao reiniciar ou desligar e ligar o celular, esta configuração volta ao normal sozinha, para nunca ficar preso em um ajuste ruim."
+    updateMenuTitle = "Atualização"
+    updateMenuDesc = "Verifique e instale versões novas do app."
+    updateInstalledLabel = "Versão instalada"
+    updateCheckButton = "Verificar atualização"
+    updateChecking = "Verificando..."
+    updateUpToDate = "Você já está na versão mais recente."
+    updateAvailableMsg = "Nova versão {v} disponível."
+    updateNowButton = "Atualizar agora"
+    updateDownloading = "Baixando atualização..."
+    updateInstalling = "Instalando..."
+    updateAwaiting = "Confirme a instalação na janela do Android."
+    updateContinue = "Continuar instalação"
+    updateAutoTitle = "Atualizar automaticamente"
+    updateAutoDesc = "Ao abrir o app, procura versão nova no GitHub e já instala. Com o Shizuku ativo a instalação é silenciosa; sem ele o Android pede uma confirmação."
+    updateNotesLabel = "Novidades"
+    updateAllowInstall = "Permitir instalar apps desta fonte"
+    updateOpenPage = "Abrir página de versões"
+    updateErrNetwork = "Sem conexão com a internet."
+    updateErrRate = "Muitas consultas ao GitHub. Tente de novo mais tarde."
+    updateErrNoRelease = "Nenhuma versão publicada ainda."
+    updateErrInvalid = "Resposta inválida do GitHub."
+    updateErrStorage = "Sem espaço para instalar."
+    updateErrSignature = "O Android recusou o APK (assinatura ou versão diferente)."
+    updateErrBlocked = "A instalação foi bloqueada pelo sistema."
+    updateErrNoApk = "Esta versão não tem APK anexado."
+    updateErrOther = "Não foi possível instalar."
+    graphicsApplyingTitle = "Aplicando modo gráfico"
+    graphicsApplyingDesc = "Aguarde um instante..."
+    refreshRateLockLabel = "Fixar em"
+    refreshRateSupportedNote = "Taxas que seu aparelho suporta: {v}"
+    dpiTitle = "Densidade (DPI)"
+    dpiHubDesc = "Tamanho da interface no celular todo ou por app."
+    dpiDesc = "Muda a densidade de pixels: valores menores deixam tudo menor (cabe mais na tela) e valores maiores deixam tudo maior."
+    dpiGlobalSection = "Celular todo"
+    dpiCurrent = "Atual: {v} dpi (padrão do aparelho: {d})"
+    dpiDefaultChip = "Padrão"
+    dpiCustomLabel = "Personalizado"
+    dpiApply = "Aplicar"
+    dpiPerAppSection = "Por aplicativo"
+    dpiPerAppDesc = "Toque em um app para definir um DPI só para ele. O valor é aplicado enquanto o app estiver aberto e volta ao normal ao sair."
+    dpiWarn = "Por app, a densidade troca ao abrir e ao fechar o app, e a tela pode piscar."
+    dpiConfirmTitle = "Manter esta densidade?"
+    dpiConfirmDesc = "Se não confirmar, volta ao valor anterior em {s}s."
+    dpiKeep = "Manter"
+    dpiRevert = "Voltar"
+    debloatSystemWarnTitle = "Perigo: apps do sistema"
+    debloatSystemWarnBody = "Remover apps do sistema pode quebrar funções do celular, como ligações, internet, câmera ou até a inicialização. Faça isso só se souber o que está removendo. Você pode restaurar pela aba Restaurar backup, mas por sua conta e risco. Deseja mesmo mostrar os apps do sistema?"
+    debloatSystemWarnConfirm = "Sim, por minha conta e risco"
+    debloatSystemWarnCancel = "Cancelar"
+    debloatSystemEmptyHint = "Nenhum app instalado por você aqui. Ative \"Apps do sistema\" para ver os apps do sistema."
+    hwuiTestTitle = "Testar renderizador atual"
+    hwuiTestDesc = "Lê o valor real no sistema para você conferir se está em Vulkan ou OpenGL."
+    hwuiTestButton = "Testar"
+    hwuiTestVulkan = "Vulkan ativo (skiavk)."
+    hwuiTestOpenGl = "OpenGL ativo (skiagl)."
+    hwuiTestAuto = "Sem valor definido: o Android usa o padrão do aparelho (Automático)."
+    hwuiTestError = "Não foi possível ler. Conecte o Shizuku e tente de novo."
+    hwuiTestNote = "Apps já abertos só passam a usar o novo renderizador depois de reiniciar."
+    shizukuDogTitle = "Modo cão"
+    shizukuDogDesc = "Vigia e reconecta o Shizuku sozinho para a conexão não cair. Usa uma notificação fixa."
+    debloatProtectedLabel = "Protegido"
+    debloatProtectedNote = "Essencial para o funcionamento do aparelho - bloqueado para remoção."
+    debloatSelectedCount = { n: Int -> "$n selecionado(s)" }
+    debloatBulkRemoveButton = "Remover selecionados"
+    debloatProcessing = "A processar..."
+    debloatErrorGeneric = "Não foi possível concluir a operação. Verifique o Shizuku e tente novamente."
+    aboutDebloatDesc = "Remove aplicações de sistema (bloatware) categorizadas por risco, guardando sempre as removidas como cópia de segurança para restaurar quando quiser."
+    termsPerformanceDebloatAddendum = """
+
+Modo Desempenho e Desinstalar Aplicações do Sistema
+Estas duas áreas alteram definições do sistema Android e podem remover aplicações pré-instaladas usando o mesmo acesso do Shizuku já descrito acima. A remoção de aplicações do sistema é reversível (fica guardada em "Removidas" para restaurar), mas alguns ajustes de desempenho e a remoção de aplicações marcadas como Arriscado podem afetar a estabilidade do aparelho se usados sem cuidado. Use por sua conta e risco."""
+}
 
 fun stringsFor(languageCode: String): Strings = when (languageCode) {
     "en" -> EnglishStrings

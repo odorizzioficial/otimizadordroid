@@ -12,9 +12,18 @@ import com.otimizadordroid.data.db.AppEntity
 import com.otimizadordroid.data.db.AppGroupEntity
 import com.otimizadordroid.data.db.GroupMembershipEntity
 import com.otimizadordroid.data.db.OptimizationStatus
+import com.otimizadordroid.data.db.DebloatRemovedEntity
+import com.otimizadordroid.data.debloat.DebloatAppInfo
+import com.otimizadordroid.data.debloat.DebloatResult
 import com.otimizadordroid.data.repository.AppRepository
 import com.otimizadordroid.data.repository.AppSettings
 import com.otimizadordroid.data.repository.CompileMode
+import com.otimizadordroid.data.repository.DebloatRepository
+import com.otimizadordroid.data.repository.GraphicsApiMode
+import com.otimizadordroid.data.repository.HwuiRenderer
+import com.otimizadordroid.data.repository.PerformanceRepository
+import com.otimizadordroid.data.repository.PerformanceSettings
+import com.otimizadordroid.data.repository.RefreshRange
 import com.otimizadordroid.data.repository.ScheduleRepository
 import com.otimizadordroid.data.repository.SettingsRepository
 import com.otimizadordroid.shizuku.DebugLog
@@ -49,13 +58,26 @@ class OptimizerViewModel(
     application: Application,
     private val appRepository: AppRepository,
     private val settingsRepository: SettingsRepository,
-    private val scheduleRepository: ScheduleRepository
+    private val scheduleRepository: ScheduleRepository,
+    private val performanceRepository: PerformanceRepository,
+    private val debloatRepository: DebloatRepository
 ) : AndroidViewModel(application) {
     val settings: StateFlow<AppSettings> = settingsRepository.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AppSettings())
 
     val shizukuState: StateFlow<ShizukuState> = ShizukuManager.state
     val debugLogEnabled: StateFlow<Boolean> = DebugLog.enabled
+
+    // ---- Modo Desempenho ----
+    val performanceSettings: StateFlow<PerformanceSettings> = performanceRepository.settings
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PerformanceSettings())
+
+    // ---- Desinstalar Apps do Sistema ----
+    private val _debloatApps = MutableStateFlow<List<DebloatAppInfo>>(emptyList())
+    val debloatApps: StateFlow<List<DebloatAppInfo>> = _debloatApps
+
+    val debloatRemoved: StateFlow<List<DebloatRemovedEntity>> = debloatRepository.observeRemoved()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     // Truly unfiltered - backs the "+" picker so a user can find and re-add ANY app,
     // including ones hidden from the main list by "Incluir apps do sistema", the
@@ -119,6 +141,96 @@ class OptimizerViewModel(
                 .flatMapLatest { includeSystem -> appRepository.observeApps(includeSystem) }
                 .collect { list -> _apps.value = list }
         }
+        refreshDebloatApps()
+    }
+
+    /** Re-scans installed system apps for "Desinstalar Apps do Sistema" - called at
+     *  startup and again right after a remove/restore, since PackageManager itself
+     *  is the source of truth for which system apps are currently installed (see
+     *  DebloatRepository's comment on why that's also how the backup works). */
+    fun refreshDebloatApps() {
+        viewModelScope.launch {
+            _debloatApps.value = debloatRepository.scanSystemApps()
+        }
+    }
+
+    fun setHwuiRenderer(mode: HwuiRenderer) = viewModelScope.launch {
+        DebugLog.log("setHwuiRenderer: $mode")
+        performanceRepository.setHwuiRenderer(mode)
+    }
+
+    fun setRefreshRateGlobal(range: RefreshRange) = viewModelScope.launch {
+        DebugLog.log("setRefreshRateGlobal: $range")
+        performanceRepository.setRefreshRateGlobal(range)
+    }
+
+    fun resetHwuiRenderer() = viewModelScope.launch {
+        DebugLog.log("resetHwuiRenderer")
+        performanceRepository.resetHwuiRenderer()
+    }
+
+    suspend fun readCurrentRefreshRate(): Int? = performanceRepository.readCurrentRefreshRate()
+    fun setEmergencyReset(on: Boolean) = viewModelScope.launch { performanceRepository.setEmergencyReset(on) }
+    suspend fun readSupportedRefreshRates(): List<Int> = performanceRepository.readSupportedRefreshRates()
+    suspend fun readDensity(): Pair<Int, Int>? = performanceRepository.readDensity()
+
+    fun setDpiGlobal(dpi: Int?) = viewModelScope.launch {
+        DebugLog.log("setDpiGlobal: $dpi")
+        performanceRepository.setDpiGlobal(dpi)
+    }
+
+    fun setDpiOverride(packageName: String, dpi: Int?) = viewModelScope.launch {
+        DebugLog.log("setDpiOverride($packageName): $dpi")
+        performanceRepository.setDpiOverride(packageName, dpi, performanceSettings.value.dpiOverrides)
+    }
+
+    suspend fun readHwuiRenderer(): String = performanceRepository.readHwuiRenderer()
+
+    fun restartSystemUi() = viewModelScope.launch {
+        DebugLog.log("restartSystemUi")
+        performanceRepository.restartSystemUi()
+    }
+
+    fun setGraphicsApiMode(packageName: String, mode: GraphicsApiMode) = viewModelScope.launch {
+        DebugLog.log("setGraphicsApiMode($packageName): $mode")
+        performanceRepository.setGraphicsApiMode(packageName, mode, performanceSettings.value.graphicsApiOverrides)
+    }
+
+    fun setRefreshRateOverride(packageName: String, range: RefreshRange?) = viewModelScope.launch {
+        DebugLog.log("setRefreshRateOverride($packageName): $range")
+        performanceRepository.setRefreshRateOverride(packageName, range, performanceSettings.value.refreshRateOverrides)
+    }
+
+    private val _debloatResult = MutableStateFlow<DebloatResult?>(null)
+    val debloatResult: StateFlow<DebloatResult?> = _debloatResult
+
+    fun dismissDebloatResult() { _debloatResult.value = null }
+
+    fun removeDebloatApp(app: DebloatAppInfo) = removeDebloatApps(listOf(app))
+
+    /** Removes each app through Shizuku and reports what really happened - a removal only
+     *  counts when the shell answers "Success", otherwise the raw answer is shown to the
+     *  user instead of silently pretending it worked. One list refresh at the end. */
+    fun removeDebloatApps(apps: List<DebloatAppInfo>) = viewModelScope.launch {
+        DebugLog.log("removeDebloatApps: ${apps.map { it.packageName }}")
+        var ok = 0
+        val failed = mutableListOf<Pair<String, String>>()
+        apps.forEach { app ->
+            val out = debloatRepository.removeApp(app.packageName, app.appName, app.category)
+            if (out.contains("Success")) ok++ else failed += app.appName to out.trim().take(300)
+        }
+        refreshDebloatApps()
+        _debloatResult.value = DebloatResult(ok, failed)
+    }
+
+    fun restoreDebloatApp(entity: DebloatRemovedEntity) = viewModelScope.launch {
+        DebugLog.log("restoreDebloatApp: ${entity.packageName}")
+        debloatRepository.restoreApp(entity.packageName)
+        refreshDebloatApps()
+    }
+
+    fun unlockRiskyDebloat() = viewModelScope.launch {
+        settingsRepository.setRiskyDebloatUnlocked(true)
     }
 
     fun selectMode(mode: CompileMode) {
@@ -419,6 +531,22 @@ class OptimizerViewModel(
     fun setKeepScreenOnDuringOptimization(enabled: Boolean) = viewModelScope.launch { settingsRepository.setKeepScreenOnDuringOptimization(enabled) }
     fun setScreenDimDelaySeconds(seconds: Int) = viewModelScope.launch { settingsRepository.setScreenDimDelaySeconds(seconds) }
     fun acceptTerms() = viewModelScope.launch { settingsRepository.setHasAcceptedTerms(true) }
+    fun markWhatsNewSeen() = viewModelScope.launch { settingsRepository.setWhatsNewSeen(com.otimizadordroid.AppInfo.VERSION) }
+    fun setAutoUpdate(on: Boolean) = viewModelScope.launch { settingsRepository.setAutoUpdate(on) }
+    fun setShizukuDogMode(on: Boolean) = viewModelScope.launch { settingsRepository.setShizukuDogMode(on) }
+    fun markPermissionsGateSeen() = viewModelScope.launch { settingsRepository.setHasSeenPermissionsGate(true) }
+
+    /** Grants every permission the app can use in one go through Shizuku's shell - the
+     *  same real commands an `adb shell` would run. Each one is independent, so a
+     *  command that doesn't apply on this Android version (e.g. notification grant
+     *  below Android 13) just fails quietly without blocking the others. */
+    fun grantAllPermissionsViaShizuku(packageName: String, onDone: () -> Unit) = viewModelScope.launch {
+        DebugLog.log("grantAllPermissionsViaShizuku($packageName)")
+        ShizukuManager.runCommand("pm grant $packageName android.permission.POST_NOTIFICATIONS")
+        ShizukuManager.runCommand("appops set $packageName SCHEDULE_EXACT_ALARM allow")
+        ShizukuManager.runCommand("dumpsys deviceidle whitelist +$packageName")
+        onDone()
+    }
 
     // ---- Groups & Schedules ("Agendar" tab) ----
 
@@ -487,11 +615,13 @@ class OptimizerViewModel(
         private val application: Application,
         private val appRepository: AppRepository,
         private val settingsRepository: SettingsRepository,
-        private val scheduleRepository: ScheduleRepository
+        private val scheduleRepository: ScheduleRepository,
+        private val performanceRepository: PerformanceRepository,
+        private val debloatRepository: DebloatRepository
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return OptimizerViewModel(application, appRepository, settingsRepository, scheduleRepository) as T
+            return OptimizerViewModel(application, appRepository, settingsRepository, scheduleRepository, performanceRepository, debloatRepository) as T
         }
     }
 }

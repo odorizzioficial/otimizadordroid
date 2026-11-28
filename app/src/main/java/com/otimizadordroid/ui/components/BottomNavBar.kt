@@ -13,8 +13,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -28,6 +30,8 @@ import androidx.compose.ui.unit.dp
 enum class FluxDestination(val route: String) {
     HOME("home"),
     OPTIMIZE("optimize"),
+    PERFORMANCE("performance"),
+    DEBLOAT("debloat"),
     SCHEDULE("schedule"),
     SETTINGS("settings")
 }
@@ -35,6 +39,8 @@ enum class FluxDestination(val route: String) {
 private fun iconFor(dest: FluxDestination): ImageVector = when (dest) {
     FluxDestination.HOME -> Icons.Filled.Dashboard
     FluxDestination.OPTIMIZE -> Icons.Filled.RocketLaunch
+    FluxDestination.PERFORMANCE -> Icons.Filled.Speed
+    FluxDestination.DEBLOAT -> Icons.Filled.DeleteSweep
     FluxDestination.SCHEDULE -> Icons.Filled.CalendarMonth
     FluxDestination.SETTINGS -> Icons.Filled.Settings
 }
@@ -62,7 +68,7 @@ fun BottomNavBar(
                     MaterialTheme.colorScheme.surfaceContainerHigh
                 }
             )
-            .padding(horizontal = 12.dp, vertical = 12.dp),
+            .padding(horizontal = 4.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -87,7 +93,7 @@ private fun RowScope.NavItem(dest: FluxDestination, contentDescription: String, 
             .clip(CircleShape)
             .background(bg)
             .clickable { onClick() }
-            .padding(14.dp),
+            .padding(10.dp),
         contentAlignment = Alignment.Center
     ) {
         Icon(imageVector = iconFor(dest), contentDescription = contentDescription, tint = fg)

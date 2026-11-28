@@ -30,7 +30,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import kotlinx.coroutines.launch
+import com.otimizadordroid.shizuku.ShizukuManager
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -82,6 +85,8 @@ fun HomeScreen(
                 onCycle = { newCode -> onLanguageChange(newCode) }
             )
         }
+
+        UpdateBanner(strings)
 
         // Hero status card - kept as compact as it reasonably can be (smaller text,
         // tighter internal spacing) so all 3 mode cards below it still fit on screen
@@ -315,6 +320,65 @@ private fun ModeCard(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(text = description, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+
+/** Aviso na página inicial quando há versão nova (ou enquanto ela baixa/instala). */
+@Composable
+private fun UpdateBanner(strings: Strings) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val ui by com.otimizadordroid.update.UpdateManager.state.collectAsState()
+    val u = ui
+    val info = when (u) {
+        is com.otimizadordroid.update.UpdateUi.Available -> u.info
+        is com.otimizadordroid.update.UpdateUi.InstallFailed -> u.info
+        is com.otimizadordroid.update.UpdateUi.Downloading -> u.info
+        is com.otimizadordroid.update.UpdateUi.Installing -> u.info
+        is com.otimizadordroid.update.UpdateUi.AwaitingConfirmation -> u.info
+        else -> return
+    }
+    val busy = u is com.otimizadordroid.update.UpdateUi.Downloading || u is com.otimizadordroid.update.UpdateUi.Installing ||
+        u is com.otimizadordroid.update.UpdateUi.AwaitingConfirmation
+    GlassCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 20.dp) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                strings.updateAvailableMsg.replace("{v}", info.version),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            when {
+                u is com.otimizadordroid.update.UpdateUi.Downloading -> {
+                    val pct = if (u.total > 0) " " + (u.downloaded * 100 / u.total) + "%" else ""
+                    Text(strings.updateDownloading + pct, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                u is com.otimizadordroid.update.UpdateUi.Installing ->
+                    Text(strings.updateInstalling, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                u is com.otimizadordroid.update.UpdateUi.AwaitingConfirmation ->
+                    Text(strings.updateAwaiting, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                u is com.otimizadordroid.update.UpdateUi.InstallFailed ->
+                    Text(strings.updateErrOther + (if (u.detail.isNotBlank()) " (" + u.detail + ")" else ""), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }
+            if (!busy) {
+                GlowButton(text = strings.updateNowButton, onClick = {
+                    val shizukuOk = ShizukuManager.state.value == ShizukuState.AUTHORIZED
+                    if (!shizukuOk && !com.otimizadordroid.update.UpdateManager.canInstallPackages(context)) {
+                        runCatching {
+                            context.startActivity(
+                                android.content.Intent(
+                                    android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                    android.net.Uri.parse("package:" + context.packageName)
+                                ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                            )
+                        }
+                    } else {
+                        scope.launch { com.otimizadordroid.update.UpdateManager.install(context, info) }
+                    }
+                })
             }
         }
     }

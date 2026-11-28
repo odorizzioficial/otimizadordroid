@@ -16,8 +16,8 @@ class Converters {
 }
 
 @Database(
-    entities = [AppEntity::class, AppGroupEntity::class, GroupMembershipEntity::class, ScheduleHistoryEntity::class],
-    version = 9,
+    entities = [AppEntity::class, AppGroupEntity::class, GroupMembershipEntity::class, ScheduleHistoryEntity::class, DebloatRemovedEntity::class],
+    version = 10,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -26,6 +26,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun appDao(): AppDao
     abstract fun appGroupDao(): AppGroupDao
     abstract fun scheduleHistoryDao(): ScheduleHistoryDao
+    abstract fun debloatDao(): DebloatDao
 
     companion object {
         @Volatile private var INSTANCE: AppDatabase? = null
